@@ -13,7 +13,6 @@
 - Some actions won't require dependencies via `__construct` and they can use just the `handle()` method.
 
 <code-snippet name="Example action class" lang="php">
-
 <?php
 
 declare(strict_types=1);
@@ -32,14 +31,687 @@ final readonly class CreateFavorite
         return $this->favorites->add($user, $favorite);
     }
 }
-
+?>
 </code-snippet>
+
+=== .ai/app.queries rules ===
+
+# Query Classes Pattern (Anti-Scopes Decision)
+
+## Context
+
+Laravel scopes are the framework's recommended approach for reusable query logic in Eloquent models. However, using scopes in models creates several challenges:
+
+1. **Discoverability Problem**: A scope is declared as `scopeOfUser()` in the model but called as `->ofUser()` in code, making it difficult to trace where query logic originates
+2. **Codebase Navigation**: Searching for "scopeOfUser" doesn't find its usage, requiring searches for "ofUser" which matches many unrelated results
+3. **Testability**: Scopes require database operations for testing
+4. **Organization**: Query logic scattered across multiple models
+5. **Reusability**: No central place to find and reuse query patterns
+
+We adopt the **Query Class Pattern** as an alternative to Laravel scopes. Query classes encapsulate read operations in dedicated classes that return Eloquent Builders or raw query results.
+
+### Core Principles
+
+1. **All read operations** go through Query classes
+2. **No scopes** in models for reusable query logic
+3. **Centralized location**: `app/Modules/{Module}/Queries/` or `app/Legacy/Queries/`
+4. **Fluent interface**: Methods return `$this` for chaining
+5. **Explicit contracts**: Clear return types for testability
+6. **Extensible via adapter pattern**: Base queries can be extended
+
+### Why `__invoke()` Method?
+
+The `__invoke()` method is used for query initialization to keep the constructor available for dependency injection and extensibility:
+
+<code-snippet name="UserQuery __invoke example" lang="php">
+final class UserQuery
+{
+    private Builder $builder;
+
+    public function __construct(
+        private UserRepository $repository,  // Constructor for DI
+    ) {}
+
+    public function __invoke(): self
+    {
+        $this->builder = $this->repository->query();
+
+        return clone $this;
+    }
+}
+</code-snippet>
+
+**Benefits:**
+1. **Constructor reserved for dependencies** - Can inject repositories, services, or other queries
+2. **Adapter pattern support** - Base queries can be injected and extended
+3. **Clear separation** - Construction vs initialization are distinct concerns
+4. **Testability** - Easy to mock dependencies in constructor while testing initialization
+
+**Usage:**
+
+<code-snippet name="UserQuery usage" lang="php">
+$query = new UserQuery($repository);  // Constructor for DI
+($query)()->byEmail('test@example.com')->first();  // Initialization via __invoke()
+</code-snippet>
+
+> **Note:** The `return clone $this;` in `__invoke()` prevents the builder from being shared between query instances. Without cloning, subsequent calls would modify the same builder instance.
+
+## Implementation
+
+### Basic Query Class
+
+**Location**: `app/Legacy/Queries/LeadQuery.php`
+
+<code-snippet name="LeadQuery" lang="php">
+namespace App\Legacy\Queries;
+
+use App\Legacy\Enums\LeadStatus;
+use App\Legacy\Models\Lead;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+
+final class LeadQuery
+{
+    private Builder $builder;
+
+    public function __invoke(): self
+    {
+        $this->builder = Lead::query();
+
+        return clone $this;
+    }
+
+    public function byEmail(string $email): self
+    {
+        $this->builder->where('email', $email);
+
+        return $this;
+    }
+
+    public function bySsn(?string $ssn): self
+    {
+        $this->builder->where('ssn', $ssn);
+
+        return $this;
+    }
+
+    public function status(LeadStatus $status): self
+    {
+        $this->builder->where('status', $status);
+
+        return $this;
+    }
+
+    public function builder(): Builder
+    {
+        return $this->builder;
+    }
+
+    public function first(): ?Lead
+    {
+        /** @var Lead|null */
+        return $this->builder->first();
+    }
+
+    /**
+     * @return Collection<int, Lead>
+     */
+    public function get(): Collection
+    {
+        /** @var Collection<int, Lead> */
+        return $this->builder->get();
+    }
+}
+</code-snippet>
+
+### Usage in Actions
+
+<code-snippet name="FindLeadByEmail action usage" lang="php">
+final readonly class FindLeadByEmail
+{
+    public function __construct(
+        private LeadQuery $leadQuery,
+    ) {}
+
+    public function handle(string $email): ?Lead
+    {
+        return ($this->leadQuery)()
+            ->byEmail($email)
+            ->first();
+    }
+}
+</code-snippet>
+
+### Using DB Facade Query Builder
+
+For raw queries without Eloquent models:
+
+<code-snippet name="DailyMetricsQuery" lang="php">
+namespace App\Modules\Analytics\Queries;
+
+use Illuminate\Database\Query\Builder;
+
+final class DailyMetricsQuery
+{
+    private Builder $builder;
+
+    public function __construct()
+    {
+        $this->builder = \Illuminate\Support\Facades\DB::table('metrics');
+    }
+
+    public function forDate(\Carbon\Carbon $date): self
+    {
+        $this->builder->whereDate('created_at', $date);
+
+        return $this;
+    }
+
+    public function byCountry(string $country): self
+    {
+        $this->builder->where('country', $country);
+
+        return $this;
+    }
+
+    public function builder(): Builder
+    {
+        return $this->builder;
+    }
+
+    public function sum(string $column): int
+    {
+        return (int) $this->builder->sum($column);
+    }
+}
+</code-snippet>
+
+### Adapter Pattern for Query Extension
+
+Extend base queries for specific use cases:
+
+<code-snippet name="NewUsersOfLastWeekQuery" lang="php">
+namespace App\Modules\Member\Queries;
+
+use Illuminate\Database\Eloquent\Builder;
+
+final class NewUsersOfLastWeekQuery
+{
+    public function __construct(
+        private UserQuery $userQuery,
+    ) {}
+
+    public function builder(): Builder
+    {
+        return ($this->userQuery)()
+            ->createdAfter(now()->subWeek())
+            ->builder();
+    }
+
+    public function get(): \Illuminate\Database\Eloquent\Collection
+    {
+        return $this->builder()->get();
+    }
+}
+</code-snippet>
+
+## Testability
+
+Query classes can be tested without database operations by testing the query builder:
+
+<code-snippet name="LeadQueryTest" lang="php">
+namespace Tests\Legacy\Unit\Queries;
+
+use App\Legacy\Queries\LeadQuery;
+use Tests\Legacy\LegacyTestCase;
+
+final class LeadQueryTest extends LegacyTestCase
+{
+    public function test_by_email_filters_correctly(): void
+    {
+        $query = new LeadQuery();
+        $builder = ($query)()->byEmail('test@example.com')->builder();
+
+        $wheres = $builder->getQuery()->wheres;
+
+        expect($wheres)->toHaveCount(1);
+        expect($wheres[0]['type'])->toBe('Basic');
+        expect($wheres[0]['column'])->toBe('email');
+        expect($wheres[0]['value'])->toBe('test@example.com');
+    }
+}
+</code-snippet>
+
+## Consequences
+
+### Positive
+
+- **Discoverability**: All queries for a model in one location
+- **Testability**: Test query logic without database
+- **Reusability**: Inject and compose queries for different use cases
+- **Navigation**: Search finds both declaration and usage
+- **Adapter Pattern**: Easy to extend base queries for specific needs
+- **Separation of Concerns**: Read logic separate from models
+- **IDE Support**: Clear method signatures and return types
+
+### Negative
+
+- **More Files**: One file per query type instead of methods on model
+- **Learning Curve**: New pattern to learn for developers familiar with scopes
+- **Migration Effort**: Existing scopes need to be refactored
+
+=== .ai/database.migrations rules ===
+
+# Database Migration Guidelines
+
+- **Column Order for CREATE TABLE**: ALWAYS use this exact order: `id()` first, then `timestamps()`, then all other columns
+- **Column Order for ALTER TABLE**: Do NOT use `after()` method - simply add columns without position specification (using `after()` breaks PostgreSQL compatibility)
+- **NEVER implement the `down()` method** - this application does not roll back migrations, always remove it
+- Use `php artisan migrate:fresh --seed` to reset the database
+- **NO default values in migrations** - default values are business logic, NOT database constraints
+- Implement defaults in Model's `$attributes` property, Model's `booted()` method, Action classes, or Data Objects
+- **ALWAYS use `foreignIdFor(Model::class)`** for foreign key columns
+- Use the second parameter to customize column name: `foreignIdFor(User::class, 'invited_by_id')->constrained('users')`
+- **NEVER add cascade constraints** - no `->onDelete('cascade')` or `->onUpdate('cascade')`
+- Handle deletions explicitly in the application layer using Actions (cascading can lead to unintended data loss)
+- When modifying a column, MUST include ALL attributes previously defined, otherwise they will be dropped
+
+    <code-snippet name="Correct CREATE TABLE column order" lang="php">
+        Schema::create('users', function (Blueprint $table) {
+        $table->id();
+        $table->timestamps();
+        $table->string('name');
+        $table->string('email')->unique();
+        $table->boolean('is_active');
+        });
+    </code-snippet>
+
+    <code-snippet name="Correct ALTER TABLE migration without after()" lang="php">
+        Schema::table('users', function (Blueprint $table) {
+        $table->string('phone')->nullable();
+        // ✅ CORRECT - no after() method for PostgreSQL compatibility
+        });
+    </code-snippet>
+
+    <code-snippet name="Correct migration structure without down()" lang="php">
+        return new class extends Migration
+        {
+        public function up(): void
+        {
+        Schema::create('invitations', function (Blueprint $table) {
+        $table->id();
+        $table->timestamps();
+        $table->string('email');
+        $table->foreignIdFor(User::class, 'invited_by_id')->constrained('users');
+        $table->foreignIdFor(Role::class);
+        $table->timestamp('accepted_at')->nullable();
+        });
+        }
+        };
+    </code-snippet>
+
+    <code-snippet name="CORRECT - Default in Model attributes" lang="php">
+        class User extends Model
+        {
+        protected $attributes = [
+        'is_active' => true, // ✅ Simple defaults belong here
+        ];
+        }
+    </code-snippet>
+
+    <code-snippet name="CORRECT - Context-dependent default in Action" lang="php">
+        class CreateUser
+        {
+        public function handle(string $email, string $name, ?int $roleId = null): User
+        {
+        return User::query()->create([
+        'email' => $email,
+        'name' => $name,
+        'role_id' => $roleId ?? Role::query()->where('name', 'employee')->first()->id,
+        // ✅ Business logic belongs in Actions
+        ]);
+        }
+        }
+    </code-snippet>
+
+    <code-snippet name="Correct foreign keys without cascade" lang="php">
+        Schema::create('invitations', function (Blueprint $table) {
+        $table->id();
+        $table->timestamps();
+        $table->foreignIdFor(User::class, 'invited_by_id')->constrained('users');
+        // ✅ Explicit table name when column name differs
+        $table->foreignIdFor(Role::class);
+        // ✅ Auto-infers 'role_id' and 'roles' table
+        // ❌ NO ->onDelete('cascade') or ->onUpdate('cascade')
+        });
+    </code-snippet>
+
+    <code-snippet name="Column modification preserving all attributes" lang="php">
+        Schema::table('users', function (Blueprint $table) {
+        $table->string('email')->unique()->nullable()->change();
+        // ✅ MUST include ALL previous attributes or they will be lost
+        });
+    </code-snippet>
 
 === .ai/general rules ===
 
 # General Guidelines
 
+Kasana is a household operations management app that helps individuals and families organize cleaning schedules and chores. It uses AI to generate personalized cleaning plans during onboarding, making setup fast and frictionless.
+Domain: kasana.app
+Target audience: Singles, couples, families, roommates — anyone managing a shared or solo living space.
+
 - Don't include any superfluous PHP Annotations, except ones that start with `@` for typing variables.
+
+=== .ai/tests rules ===
+
+# Testing Guidelines
+
+## General Testing Principles
+
+- **Full test coverage required** - Test happy paths, failure paths, edge cases
+- **All tests must pass before committing**
+- use `composer test:lint` to check code style
+- Use `composer test` to run all the test suite
+- **ALWAYS use `test('description', function () { ... });` syntax** - NEVER use `it()`.
+
+## Test Structure
+
+### Flat Test Organization
+
+**ALWAYS use flat structure** - NO nested subdirectories:
+- ✅ Correct: `tests/Unit/Actions/CreateLocationTest.php`
+- ❌ Wrong: `tests/Unit/Actions/Location/CreateLocationTest.php`
+- Exception: Organizing by type is allowed (Models/, Actions/, Enums/)
+- Exception: For multi-tenant applications, use Landlord/ and Tenant/ subdirectories under Feature/ and Browser/ to scope tests appropriately (e.g., tests/Feature/Tenant/UserProfileControllerTest.php).
+
+### Test File Naming
+
+- Test files end with `Test.php`
+- Match the class being tested: `CreateLocation` → `CreateLocationTest`
+- Place in appropriate directory: Unit/, Feature/, or Browser/
+
+### Test Naming Convention
+
+**ALWAYS use imperative mood for test names** - describe what the code does, not what "it" does:
+
+    <code-snippet name="Imperative Mood Test Names" lang="php">
+        // ✅ CORRECT - Imperative mood (commands)
+        test('creates user with valid data', function (): void { ... });
+        test('validates required email field', function (): void { ... });
+        test('transforms arrays to JSON strings', function (): void { ... });
+        test('handles null values correctly', function (): void { ... });
+        test('preserves user id when updating', function (): void { ... });
+
+        // ❌ WRONG - "It" statements
+        test('it creates user with valid data', function (): void { ... });
+        test('it validates required email field', function (): void { ... });
+        test('it transforms arrays to JSON strings', function (): void { ... });
+        test('it handles null values correctly', function (): void { ... });
+    </code-snippet>
+
+**Why imperative mood?**
+- More concise and readable
+- Matches Pest/PHPUnit conventions
+- Focuses on behavior, not the subject
+- Cleaner test output
+
+## Dependency Injection in Tests
+
+### Actions - Use Container Resolution with beforeEach
+
+**ALWAYS resolve Actions from container** - NEVER use `new`:
+
+<code-snippet name="Action Test with beforeEach" lang="php">
+<?php
+use App\Actions\UpdateHousehold;
+use App\Data\UpdateHouseholdData;
+use App\Models\Household;
+use Illuminate\Validation\ValidationException;
+
+beforeEach(function (): void {
+    $this->updateHousehold = app(UpdateHousehold::class);
+});
+
+test('updates organization with all fields', function (): void {
+    /** @var Household $household */
+    $household = Household::factory()
+        ->create();
+
+    $data = UpdateHouseholdData::from([
+        'name' => 'New Name',
+    ]);
+
+    $result = $this->updateHousehold->handle($organization, $data);
+
+    expect($result->name)->toBe('New Name');
+});
+?>
+</code-snippet>
+
+❌ **WRONG - Don't use new:**
+```php
+test('updates organization', function (): void {
+$action = new UpdateHousehold(); // ❌ Missing dependencies!
+// ...
+});
+```
+
+✅ **CORRECT - Use app() in beforeEach:**
+```php
+beforeEach(function (): void {
+$this->updateHousehold = app(UpdateHousehold::class); // ✅ Container resolves dependencies
+});
+```
+
+### Why Container Resolution?
+
+1. **Automatic Dependency Injection** - Container resolves constructor dependencies
+2. **Consistency** - Same resolution as production code
+3. **Testing Real Behavior** - Tests actual dependency wiring
+4. **Refactoring Safety** - Adding dependencies doesn't break tests
+
+### Processors, Validators & Other Classes
+
+**Same pattern applies to ALL container-resolved classes** (Processors, Validators, Services, etc.):
+
+### Reusable Test Data in beforeEach
+
+**If models, actions, or other resources are reused across multiple tests, ALWAYS define them in `beforeEach`:**
+
+    <code-snippet name="Reusable Resources in beforeEach" lang="php">
+        beforeEach(
+        /**
+        * @throws Throwable
+        */
+        function (): void {
+        /** @var Country $country */
+        $this->country = Country::factory()->createQuietly();
+
+        /** @var CreateOffice $action */
+        $this->action = app(CreateOffice::class);
+        });
+
+        test('creates office', function (): void {
+        $data = CreateOfficeData::from([
+        'country_id' => $this->country->id,  // ✅ Reusing from beforeEach
+        'name' => 'HQ',
+        ]);
+
+        $office = $this->action->handle($data);  // ✅ Reusing from beforeEach
+
+        expect($office->name)->toBe('HQ');
+        });
+    </code-snippet>
+
+**When NOT to use beforeEach:**
+- Data specific to a single test
+- Variations that differ per test
+- One-off test scenarios
+
+## Test Conventions
+
+### Type Hints & Exception Annotations
+
+**ALWAYS type hint all variables and add @throws annotations before closures:**
+
+```php
+test('example',
+/**
+* @throws Throwable
+*/
+function (): void {  // ✅ @throws annotation BEFORE closure
+/** @var User $user */  // ✅ Type hint
+$user = User::factory()->createQuietly();
+
+expect($user->id)->toBeInt();
+});
+```
+
+**For `beforeEach` hooks:**
+```php
+beforeEach(
+/**
+* @throws Throwable
+*/
+function (): void {  // ✅ @throws annotation BEFORE closure
+/** @var CreateOffice $action */
+$this->action = app(CreateOffice::class);
+});
+```
+
+**Why add @throws Throwable?**
+- Tests can throw exceptions (database errors, validation failures, etc.)
+- Makes exception handling explicit
+- Helps static analysis tools understand test behavior
+- Required for consistency across all test files
+- **MUST be placed before the closure**, not before the test() or beforeEach() call
+
+### Factory Methods
+
+- **ALWAYS use `createQuietly()`** - Prevents events from firing
+- **Use `fresh()`** for records from migrations/seeders
+- **Pass data explicitly** - Don't rely on factory defaults in tests
+
+    <code-snippet name="Factory Usage in Tests" lang="php">
+        // Create models
+        /** @var User $user */
+        $user = User::factory()->createQuietly(['name' => 'Test']);
+
+        // Retrieve seeded records
+        /** @var Role $role */
+        $role = Role::query()
+        ->where('name', 'employee')
+        ->first()
+        ?->fresh();
+    </code-snippet>
+
+### Assertions
+
+- **Chain expect() methods** for cleaner tests
+- Use specific assertions: `assertOk()`, `assertForbidden()` not `assertStatus()`
+- **Import all classes** - Never use fully qualified names inline
+
+    <code-snippet name="Chained Expect" lang="php">
+        expect($result->name)
+        ->toBe('Test Name')
+        ->and($result->email)
+        ->toBe('test@example.com')
+        ->and($result->active)
+        ->toBeTrue();
+    </code-snippet>
+
+## Exception Testing
+
+**Use Pest's `->throws()` method:**
+
+    <code-snippet name="Exception Testing" lang="php">
+        test('validates required field', function () {
+        $data = [];
+
+        CreateUserData::validateAndCreate($data);
+        })->throws(ValidationException::class, 'email');
+    </code-snippet>
+
+❌ **WRONG - Don't wrap in expect():**
+```php
+expect(fn() => CreateUserData::validateAndCreate([]))
+->toThrow(ValidationException::class); // ❌
+```
+
+## Authentication in Tests
+
+**Use `$this->actingAs()`** for authentication:
+
+```php
+test('authorized user can access', function (): void {
+/** @var User $user */
+$user = User::factory()->createQuietly();
+$user->assignRole('owner');
+
+$this->actingAs($user);  // ✅ Correct
+
+$response = $this->get(route('admin.settings'));
+
+$response->assertOk();
+});
+```
+
+## Browser Tests (Pest v4)
+
+### Using visit()
+
+**Use `visit()` function** (no `$this->`):
+
+```php
+test('page renders correctly', function (): void {
+/** @var User $user */
+$user = User::factory()->createQuietly();
+
+$this->actingAs($user);
+
+$page = visit('/dashboard');  // ✅ No $this->
+
+$page->assertSee('Welcome');
+});
+```
+
+### Global Configuration
+
+- `RefreshDatabase` applied globally in `tests/Pest.php`
+- Don't add `uses(RefreshDatabase::class)` in individual tests
+
+## Test Organization
+
+### New Tests First
+
+**Place newly written tests at the TOP of the file:**
+
+```php
+// ✅ New test here
+test('new feature works', function (): void {
+// ...
+});
+
+// Existing tests below
+test('existing feature works', function (): void {
+// ...
+});
+```
+
+### Running Tests
+
+- To run style checks: `composer test:lint`.
+- To run all tests: `composer test`.
+- To run all tests in a file: `php artisan test --compact tests/Feature/ExampleTest.php`.
+- To filter on a particular test name: `php artisan test --compact --filter=testName` (recommended after making a change to a related file).
+- At the end of each work session, run the full test suite to ensure everything passes.
+
+### Before Every Commit
+
+**ALWAYS run:**
+- `composer test:lint` to check code style
+- `composer test` to run the full test suite
 
 === foundation rules ===
 
@@ -63,6 +735,12 @@ This application is a Laravel application and its main Laravel ecosystems packag
 - pestphp/pest (PEST) - v4
 - phpunit/phpunit (PHPUNIT) - v12
 - rector/rector (RECTOR) - v2
+- @inertiajs/react (INERTIA) - v2
+- react (REACT) - v19
+- tailwindcss (TAILWINDCSS) - v4
+- @laravel/vite-plugin-wayfinder (WAYFINDER) - v0
+- eslint (ESLINT) - v9
+- prettier (PRETTIER) - v3
 
 ## Skills Activation
 
@@ -70,6 +748,8 @@ This project has domain-specific skills available. You MUST activate the relevan
 
 - `wayfinder-development` — Activates whenever referencing backend routes in frontend components. Use when importing from @/actions or @/routes, calling Laravel routes from TypeScript, or working with Wayfinder route functions.
 - `pest-testing` — Tests applications using the Pest 4 PHP framework. Activates when writing tests, creating unit or feature tests, adding assertions, testing Livewire components, browser testing, debugging test failures, working with datasets or mocking; or when the user mentions test, spec, TDD, expects, assertion, coverage, or needs to verify functionality works.
+- `inertia-react-development` — Develops Inertia.js v2 React client-side applications. Activates when creating React pages, forms, or navigation; using &lt;Link&gt;, &lt;Form&gt;, useForm, or router; working with deferred props, prefetching, or polling; or when user mentions React with Inertia, React pages, React forms, or React navigation.
+- `tailwindcss-development` — Styles applications using Tailwind CSS v4 utilities. Activates when adding styles, restyling components, working with gradients, spacing, layout, flex, grid, responsive design, dark mode, colors, typography, or borders; or when the user mentions CSS, styling, classes, Tailwind, restyle, hero section, cards, buttons, or any visual/UI changes.
 - `developing-with-fortify` — Laravel Fortify headless authentication backend development. Activate when implementing authentication features including login, registration, password reset, email verification, two-factor authentication (2FA/TOTP), profile updates, headless auth, authentication scaffolding, or auth guards in Laravel applications.
 
 ## Conventions
@@ -181,6 +861,13 @@ protected function isAccessible(User $user, ?string $path = null): bool
 - The application is served by Laravel Herd and will be available at: `https?://[kebab-case-project-dir].test`. Use the `get-absolute-url` tool to generate valid URLs for the user.
 - You must not run any commands to make the site available via HTTP(S). It is always available through Laravel Herd.
 
+=== tests rules ===
+
+# Test Enforcement
+
+- Every change must be programmatically tested. Write a new test or update an existing test, then run the affected tests to make sure they pass.
+- Run the minimum number of tests needed to ensure code quality and speed. Use `php artisan test --compact` with a specific filename or filter.
+
 === inertia-laravel/core rules ===
 
 # Inertia
@@ -188,6 +875,7 @@ protected function isAccessible(User $user, ?string $path = null): bool
 - Inertia creates fully client-side rendered SPAs without modern SPA complexity, leveraging existing server-side patterns.
 - Components live in `resources/js/Pages` (unless specified in `vite.config.js`). Use `Inertia::render()` for server-side routing instead of Blade views.
 - ALWAYS use `search-docs` tool for version-specific Inertia documentation and updated code examples.
+- IMPORTANT: Activate `inertia-react-development` when working with Inertia client-side patterns.
 
 === inertia-laravel/v2 rules ===
 
@@ -305,6 +993,20 @@ Wayfinder generates TypeScript functions for Laravel routes. Import from `@/acti
 - Do NOT delete tests without approval.
 - CRITICAL: ALWAYS use `search-docs` tool for version-specific Pest documentation and updated code examples.
 - IMPORTANT: Activate `pest-testing` every time you're working with a Pest or testing-related task.
+
+=== inertia-react/core rules ===
+
+# Inertia + React
+
+- IMPORTANT: Activate `inertia-react-development` when working with Inertia React client-side patterns.
+
+=== tailwindcss/core rules ===
+
+# Tailwind CSS
+
+- Always use existing Tailwind conventions; check project patterns before adding new ones.
+- IMPORTANT: Always use `search-docs` tool for version-specific Tailwind CSS documentation and updated code examples. Never rely on training data.
+- IMPORTANT: Activate `tailwindcss-development` every time you're working with a Tailwind CSS or styling-related task.
 
 === laravel/fortify rules ===
 

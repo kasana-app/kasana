@@ -9,7 +9,8 @@
 - Wrap complex operations in `DB::transaction()` within actions when multiple models are involved.
 - Some actions won't require dependencies via `__construct` and they can use just the `handle()` method.
 
-@boostsnippet('Example action class', 'php')
+@verbatim
+<code-snippet name="Example action class" lang="php">
 <?php
 
 declare(strict_types=1);
@@ -28,4 +29,6 @@ final readonly class CreateFavorite
         return $this->favorites->add($user, $favorite);
     }
 }
-@endboostsnippet
+?>
+</code-snippet>
+@endverbatim
