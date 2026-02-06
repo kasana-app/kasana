@@ -12,11 +12,9 @@ beforeEach(
      * @throws Throwable
      */
     function (): void {
-        /** @var Household $household */
         $this->household = Household::factory()->createQuietly();
 
-        /** @var CreateRooms $action */
-        $this->action = app(CreateRooms::class);
+        $this->action = resolve(CreateRooms::class);
     }
 );
 
@@ -158,6 +156,6 @@ test('all rooms have icons',
             'pets' => ['cats' => 1],
         ]);
 
-        expect($rooms->every(fn (Room $room) => ! empty($room->icon)))->toBeTrue();
+        expect($rooms->every(fn (Room $room): bool => ! empty($room->icon)))->toBeTrue();
     }
 );

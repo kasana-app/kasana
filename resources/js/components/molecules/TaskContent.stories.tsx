@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Heading } from '../atoms/Heading';
 import { TaskCheckbox } from '../atoms/TaskCheckbox';
 import { TaskContent } from './TaskContent';

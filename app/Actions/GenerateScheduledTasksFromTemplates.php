@@ -6,7 +6,7 @@ namespace App\Actions;
 
 use Illuminate\Support\Facades\DB;
 
-final readonly class GenerateScheduledTasksFromTemplatesAction
+final readonly class GenerateScheduledTasksFromTemplates
 {
     /**
      * Execute the action.

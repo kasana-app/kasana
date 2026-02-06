@@ -6,7 +6,7 @@ namespace App\Actions;
 
 use Illuminate\Support\Facades\DB;
 
-final readonly class CompleteOnboardingAction
+final readonly class CompleteOnboarding
 {
     /**
      * Execute the action.

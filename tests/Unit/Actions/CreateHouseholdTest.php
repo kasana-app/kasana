@@ -11,8 +11,7 @@ beforeEach(
      * @throws Throwable
      */
     function (): void {
-        /** @var CreateHousehold $action */
-        $this->action = app(CreateHousehold::class);
+        $this->action = resolve(CreateHousehold::class);
     }
 );
 

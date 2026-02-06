@@ -6,7 +6,7 @@ namespace App\Actions;
 
 use Illuminate\Support\Facades\DB;
 
-final readonly class DeleteIncompleteHouseholdAction
+final readonly class DeleteIncompleteHousehold
 {
     /**
      * Execute the action.

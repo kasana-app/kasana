@@ -10,8 +10,8 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('households', function (Blueprint $table): void {
-            $table->timestamp('onboarding_completed_at')
+        Schema::table('households', function (Blueprint $blueprint): void {
+            $blueprint->timestamp('onboarding_completed_at')
                 ->nullable()
                 ->after('home_type');
         });

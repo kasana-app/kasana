@@ -141,7 +141,10 @@ export const TaskCard: React.FC<TaskCardProps> = ({
     };
 
     // Handle swipe end
-    const handleDragEnd = (_: any, info: { offset: { x: number } }) => {
+    const handleDragEnd = (
+        _: MouseEvent | TouchEvent | PointerEvent,
+        info: { offset: { x: number } },
+    ) => {
         const threshold = 100;
 
         if (info.offset.x > threshold && !completed) {
