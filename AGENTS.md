@@ -34,9 +34,19 @@ final readonly class CreateFavorite
 ?>
 </code-snippet>
 
+=== .ai/app.models rules ===
+
+# App/Models guidelines
+
+- Models are unguarded by default, so you can mass assign any attributes without needing to specify them in a `$fillable` property.
+- **ALWAYS** cast all attributes.
+- **ALWAYS** use uuids for primary keys, and use the trai `HasUuids`.
+
 === .ai/app.queries rules ===
 
-# Query Classes Pattern (Anti-Scopes Decision)
+# App/Queries guidelines
+
+## Query Classes Pattern (Anti-Scopes Decision)
 
 ## Context
 
@@ -304,6 +314,7 @@ final class LeadQueryTest extends LegacyTestCase
 
 # Database Migration Guidelines
 
+- **Identifiers**: Use `uuid()` for primary keys instead of `id()` to ensure global uniqueness and better security
 - **Column Order for CREATE TABLE**: ALWAYS use this exact order: `id()` first, then `timestamps()`, then all other columns
 - **Column Order for ALTER TABLE**: Do NOT use `after()` method - simply add columns without position specification (using `after()` breaks PostgreSQL compatibility)
 - **NEVER implement the `down()` method** - this application does not roll back migrations, always remove it
@@ -318,7 +329,7 @@ final class LeadQueryTest extends LegacyTestCase
 
     <code-snippet name="Correct CREATE TABLE column order" lang="php">
         Schema::create('users', function (Blueprint $table) {
-        $table->id();
+        $table->uuid()->primary;
         $table->timestamps();
         $table->string('name');
         $table->string('email')->unique();

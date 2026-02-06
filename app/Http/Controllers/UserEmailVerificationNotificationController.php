@@ -21,13 +21,13 @@ final readonly class UserEmailVerificationNotificationController
             : Inertia::render('user-email-verification-notification/create', ['status' => $request->session()->get('status')]);
     }
 
-    public function store(#[CurrentUser] User $user, CreateUserEmailVerificationNotification $action): RedirectResponse
+    public function store(#[CurrentUser] User $user, CreateUserEmailVerificationNotification $createUserEmailVerificationNotification): RedirectResponse
     {
         if ($user->hasVerifiedEmail()) {
             return redirect()->intended(route('dashboard', absolute: false));
         }
 
-        $action->handle($user);
+        $createUserEmailVerificationNotification->handle($user);
 
         return back()->with('status', 'verification-link-sent');
     }

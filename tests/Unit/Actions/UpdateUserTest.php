@@ -5,55 +5,70 @@ declare(strict_types=1);
 use App\Actions\UpdateUser;
 use App\Models\User;
 
-it('may update a user', function (): void {
-    $user = User::factory()->create([
-        'name' => 'Old Name',
-        'email' => 'old@email.com',
-    ]);
+it('may update a user',
+    /**
+     * @throws Exception
+     */
+    function (): void {
+        /** @var User $user */
+        $user = User::factory()->create([
+            'name' => 'Old Name',
+            'email' => 'old@email.com',
+        ]);
 
-    $action = app(UpdateUser::class);
+        $updateUser = resolve(UpdateUser::class);
 
-    $action->handle($user, [
-        'name' => 'New Name',
-    ]);
+        $updateUser->handle($user, [
+            'name' => 'New Name',
+        ]);
 
-    expect($user->refresh()->name)->toBe('New Name')
-        ->and($user->email)->toBe('old@email.com');
-});
+        expect($user->refresh()->name)->toBe('New Name')
+            ->and($user->email)->toBe('old@email.com');
+    });
 
-it('resets email verification when email changes', function (): void {
-    $user = User::factory()->create([
-        'email' => 'old@email.com',
-        'email_verified_at' => now(),
-    ]);
+it('resets email verification when email changes',
+    /**
+     * @throws Exception
+     */
+    function (): void {
+        /** @var User $user */
+        $user = User::factory()->create([
+            'email' => 'old@email.com',
+            'email_verified_at' => now(),
+        ]);
 
-    expect($user->email_verified_at)->not->toBeNull();
+        expect($user->email_verified_at)->not->toBeNull();
 
-    $action = app(UpdateUser::class);
+        $updateUser = resolve(UpdateUser::class);
 
-    $action->handle($user, [
-        'email' => 'new@email.com',
-    ]);
+        $updateUser->handle($user, [
+            'email' => 'new@email.com',
+        ]);
 
-    expect($user->refresh()->email)->toBe('new@email.com')
-        ->and($user->email_verified_at)->toBeNull();
-});
+        expect($user->refresh()->email)->toBe('new@email.com')
+            ->and($user->email_verified_at)->toBeNull();
+    });
 
-it('keeps email verification when email stays the same', function (): void {
-    $verifiedAt = now();
+it('keeps email verification when email stays the same',
+    /**
+     * @throws Exception
+     */
+    function (): void {
+        $verifiedAt = now();
 
-    $user = User::factory()->create([
-        'email' => 'same@email.com',
-        'email_verified_at' => $verifiedAt,
-    ]);
+        /** @var User $user */
+        $user = User::factory()->create([
+            'email' => 'same@email.com',
+            'email_verified_at' => $verifiedAt,
+        ]);
 
-    $action = app(UpdateUser::class);
+        $updateUser = resolve(UpdateUser::class);
 
-    $action->handle($user, [
-        'email' => 'same@email.com',
-        'name' => 'Updated Name',
-    ]);
+        $updateUser->handle($user, [
+            'email' => 'same@email.com',
+            'name' => 'Updated Name',
+        ]);
 
-    expect($user->refresh()->email_verified_at)->not->toBeNull()
-        ->and($user->name)->toBe('Updated Name');
-});
+        expect($user->refresh()->email_verified_at)->not->toBeNull()
+            ->and($user->name)->toBe('Updated Name');
+    });

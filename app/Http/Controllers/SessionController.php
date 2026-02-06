@@ -22,22 +22,22 @@ final readonly class SessionController
         ]);
     }
 
-    public function store(CreateSessionRequest $request): RedirectResponse
+    public function store(CreateSessionRequest $createSessionRequest): RedirectResponse
     {
-        $user = $request->validateCredentials();
+        $user = $createSessionRequest->validateCredentials();
 
         if ($user->hasEnabledTwoFactorAuthentication()) {
-            $request->session()->put([
+            $createSessionRequest->session()->put([
                 'login.id' => $user->getKey(),
-                'login.remember' => $request->boolean('remember'),
+                'login.remember' => $createSessionRequest->boolean('remember'),
             ]);
 
             return to_route('two-factor.login');
         }
 
-        Auth::login($user, $request->boolean('remember'));
+        Auth::login($user, $createSessionRequest->boolean('remember'));
 
-        $request->session()->regenerate();
+        $createSessionRequest->session()->regenerate();
 
         return redirect()->intended(route('dashboard', absolute: false));
     }

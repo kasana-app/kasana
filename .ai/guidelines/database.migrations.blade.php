@@ -1,5 +1,6 @@
 # Database Migration Guidelines
 
+- **Identifiers**: Use `uuid()` for primary keys instead of `id()` to ensure global uniqueness and better security
 - **Column Order for CREATE TABLE**: ALWAYS use this exact order: `id()` first, then `timestamps()`, then all other columns
 - **Column Order for ALTER TABLE**: Do NOT use `after()` method - simply add columns without position specification (using `after()` breaks PostgreSQL compatibility)
 - **NEVER implement the `down()` method** - this application does not roll back migrations, always remove it
@@ -15,7 +16,7 @@
 @verbatim
     <code-snippet name="Correct CREATE TABLE column order" lang="php">
         Schema::create('users', function (Blueprint $table) {
-        $table->id();
+        $table->uuid()->primary;
         $table->timestamps();
         $table->string('name');
         $table->string('email')->unique();

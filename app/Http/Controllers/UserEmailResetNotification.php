@@ -21,10 +21,10 @@ final readonly class UserEmailResetNotification
     }
 
     public function store(
-        CreateUserEmailResetNotificationRequest $request,
-        CreateUserEmailResetNotification $action
+        CreateUserEmailResetNotificationRequest $createUserEmailResetNotificationRequest,
+        CreateUserEmailResetNotification $createUserEmailResetNotification
     ): RedirectResponse {
-        $action->handle(['email' => $request->string('email')->value()]);
+        $createUserEmailResetNotification->handle(['email' => $createUserEmailResetNotificationRequest->string('email')->value()]);
 
         return back()->with('status', __('A reset link will be sent if the account exists.'));
     }

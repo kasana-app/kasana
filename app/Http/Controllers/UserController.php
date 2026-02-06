@@ -22,31 +22,31 @@ final readonly class UserController
         return Inertia::render('user/create');
     }
 
-    public function store(CreateUserRequest $request, CreateUser $action): RedirectResponse
+    public function store(CreateUserRequest $createUserRequest, CreateUser $createUser): RedirectResponse
     {
         /** @var array<string, mixed> $attributes */
-        $attributes = $request->safe()->except('password');
+        $attributes = $createUserRequest->safe()->except('password');
 
-        $user = $action->handle(
+        $user = $createUser->handle(
             $attributes,
-            $request->string('password')->value(),
+            $createUserRequest->string('password')->value(),
         );
 
         Auth::login($user);
 
-        $request->session()->regenerate();
+        $createUserRequest->session()->regenerate();
 
         return redirect()->intended(route('dashboard', absolute: false));
     }
 
-    public function destroy(DeleteUserRequest $request, #[CurrentUser] User $user, DeleteUser $action): RedirectResponse
+    public function destroy(DeleteUserRequest $deleteUserRequest, #[CurrentUser] User $user, DeleteUser $deleteUser): RedirectResponse
     {
         Auth::logout();
 
-        $action->handle($user);
+        $deleteUser->handle($user);
 
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        $deleteUserRequest->session()->invalidate();
+        $deleteUserRequest->session()->regenerateToken();
 
         return to_route('home');
     }

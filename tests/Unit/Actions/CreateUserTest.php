@@ -7,20 +7,24 @@ use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Event;
 
-it('may create a user', function (): void {
-    Event::fake([Registered::class]);
+it('may create a user',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        Event::fake([Registered::class]);
 
-    $action = app(CreateUser::class);
+        $createUser = resolve(CreateUser::class);
 
-    $user = $action->handle([
-        'name' => 'Test User',
-        'email' => 'example@email.com',
-    ], 'password');
+        $user = $createUser->handle([
+            'name' => 'Test User',
+            'email' => 'example@email.com',
+        ], 'password');
 
-    expect($user)->toBeInstanceOf(User::class)
-        ->and($user->name)->toBe('Test User')
-        ->and($user->email)->toBe('example@email.com')
-        ->and($user->password)->not->toBe('password');
+        expect($user)->toBeInstanceOf(User::class)
+            ->and($user->name)->toBe('Test User')
+            ->and($user->email)->toBe('example@email.com')
+            ->and($user->password)->not->toBe('password');
 
-    Event::assertDispatched(Registered::class);
-});
+        Event::assertDispatched(Registered::class);
+    });

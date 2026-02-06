@@ -22,9 +22,9 @@ final readonly class UserTwoFactorAuthenticationController implements HasMiddlew
             : [];
     }
 
-    public function show(ShowUserTwoFactorAuthenticationRequest $request, #[CurrentUser] User $user): Response
+    public function show(ShowUserTwoFactorAuthenticationRequest $showUserTwoFactorAuthenticationRequest, #[CurrentUser] User $user): Response
     {
-        $request->ensureStateIsValid();
+        $showUserTwoFactorAuthenticationRequest->ensureStateIsValid();
 
         return Inertia::render('user-two-factor-authentication/show', [
             'twoFactorEnabled' => $user->hasEnabledTwoFactorAuthentication(),

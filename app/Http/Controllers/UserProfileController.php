@@ -22,9 +22,9 @@ final readonly class UserProfileController
         ]);
     }
 
-    public function update(UpdateUserRequest $request, #[CurrentUser] User $user, UpdateUser $action): RedirectResponse
+    public function update(UpdateUserRequest $updateUserRequest, #[CurrentUser] User $user, UpdateUser $updateUser): RedirectResponse
     {
-        $action->handle($user, $request->validated());
+        $updateUser->handle($user, $updateUserRequest->validated());
 
         return to_route('user-profile.edit');
     }

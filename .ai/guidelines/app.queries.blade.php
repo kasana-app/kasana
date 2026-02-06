@@ -1,4 +1,6 @@
-# Query Classes Pattern (Anti-Scopes Decision)
+# App/Queries guidelines
+
+## Query Classes Pattern (Anti-Scopes Decision)
 
 ## Context
 

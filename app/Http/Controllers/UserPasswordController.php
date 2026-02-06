@@ -27,14 +27,14 @@ final readonly class UserPasswordController
         ]);
     }
 
-    public function store(CreateUserPasswordRequest $request, CreateUserPassword $action): RedirectResponse
+    public function store(CreateUserPasswordRequest $createUserPasswordRequest, CreateUserPassword $createUserPassword): RedirectResponse
     {
         /** @var array<string, mixed> $credentials */
-        $credentials = $request->only('email', 'password', 'password_confirmation', 'token');
+        $credentials = $createUserPasswordRequest->only('email', 'password', 'password_confirmation', 'token');
 
-        $status = $action->handle(
+        $status = $createUserPassword->handle(
             $credentials,
-            $request->string('password')->value()
+            $createUserPasswordRequest->string('password')->value()
         );
 
         throw_if($status !== Password::PASSWORD_RESET, ValidationException::withMessages([
@@ -49,9 +49,9 @@ final readonly class UserPasswordController
         return Inertia::render('user-password/edit');
     }
 
-    public function update(UpdateUserPasswordRequest $request, #[CurrentUser] User $user, UpdateUserPassword $action): RedirectResponse
+    public function update(UpdateUserPasswordRequest $updateUserPasswordRequest, #[CurrentUser] User $user, UpdateUserPassword $updateUserPassword): RedirectResponse
     {
-        $action->handle($user, $request->string('password')->value());
+        $updateUserPassword->handle($user, $updateUserPasswordRequest->string('password')->value());
 
         return back();
     }

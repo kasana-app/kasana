@@ -5,12 +5,17 @@ declare(strict_types=1);
 use App\Actions\DeleteUser;
 use App\Models\User;
 
-it('may delete a user', function (): void {
-    $user = User::factory()->create();
+it('may delete a user',
+    /**
+     * @throws Exception
+     */
+    function (): void {
+        /** @var User $user */
+        $user = User::factory()->create();
 
-    $action = app(DeleteUser::class);
+        $deleteUser = resolve(DeleteUser::class);
 
-    $action->handle($user);
+        $deleteUser->handle($user);
 
-    expect($user->exists)->toBeFalse();
-});
+        expect($user->exists)->toBeFalse();
+    });
