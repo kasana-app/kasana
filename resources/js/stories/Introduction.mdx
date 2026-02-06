@@ -1,0 +1,102 @@
+# Kasana Design System
+
+Welcome to the Kasana design system documentation. This living style guide documents all UI components, patterns, and design tokens used throughout the application.
+
+## What is Kasana?
+
+Kasana is a household operations management app that helps individuals and families organize cleaning schedules and chores. It uses AI to generate personalized cleaning plans during onboarding, making setup fast and frictionless.
+
+## Design Philosophy
+
+**"Warm productivity"** — Kasana should feel like a trusted friend helping you keep your home together, not a corporate task manager.
+
+### Core Principles
+
+1. **Dark-first, light-ready** - Dark mode is the default, designed first
+2. **Calm confidence** - Reassuring UI that guides without panic
+3. **Earned delight** - Gamification rewards consistency through habit
+4. **Speed over spectacle** - Mobile-first, one-handed operation
+
+## Tech Stack
+
+- **Framework:** React 19 + TypeScript
+- **Styling:** Tailwind CSS v4
+- **Components:** ShadCN UI (Radix UI primitives)
+- **Backend:** Laravel 12 with Inertia.js
+- **Animations:** Framer Motion
+
+## Getting Started
+
+### For Developers
+
+1. **Browse Components** - Explore all UI components in the sidebar
+2. **View Variants** - Each component shows all available variants and states
+3. **Copy Code** - Use the "Show code" feature to copy examples
+4. **Test Themes** - Toggle light/dark mode in the toolbar
+
+### Component Structure
+
+All components follow a consistent pattern:
+
+```tsx
+import { ComponentName } from '@/Components/ui/component-name';
+
+<ComponentName variant="default" size="md">
+    Content
+</ComponentName>;
+```
+
+## Atomic Design Approach
+
+We follow Atomic Design methodology:
+
+- **Atoms** - Basic building blocks (Heading, Text, Icons)
+- **Molecules** - Simple combinations (ProgressBar, TaskStatus)
+- **Organisms** - Complex components (TaskCard, RoomCard)
+- **Templates** - Page layouts (HomeTemplate)
+
+## Path Aliases
+
+- `@/*` - Maps to `resources/js/*`
+- `@/Components/ui/*` - UI components
+- `@/Components/atoms/*` - Atomic components
+- `@/Components/molecules/*` - Molecular components
+- `@/Components/organisms/*` - Organism components
+- `@/lib/*` - Utilities and helpers
+
+## Navigation
+
+- **Design System** - Design tokens, colors, typography
+- **UI** - All reusable UI components
+- **Atoms** - Basic building blocks
+- **Molecules** - Simple combinations
+- **Organisms** - Complex components
+- **Patterns** - Common patterns and layouts
+
+## Current Status
+
+✅ Storybook installed and configured  
+✅ Theme switcher (dark/light mode)  
+✅ Button component documented  
+✅ Colors showcase created  
+⏳ Design tokens to be implemented  
+⏳ Kasana fonts to be loaded  
+⏳ Atomic components to be created
+
+## Implementation Plan
+
+Follow the 12-week implementation plan in:
+
+- `specs/plans/atomic-components-implementation.md`
+
+**Week 1:** Design Tokens (Tailwind config + CSS)  
+**Week 2:** Typography & Icon Atoms  
+**Week 3:** Input Atoms & TaskCheckbox  
+**Week 4+:** Continue with molecules and organisms
+
+## Resources
+
+- [Tailwind CSS v4 Docs](https://tailwindcss.com/docs)
+- [Radix UI Docs](https://www.radix-ui.com/primitives/docs/overview/introduction)
+- [Framer Motion Docs](https://www.framer.com/motion/)
+- [ShadCN UI](https://ui.shadcn.com/)

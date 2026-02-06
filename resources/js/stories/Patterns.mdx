@@ -1,0 +1,161 @@
+# Common Patterns
+
+This guide documents common UI patterns and how to implement them using Kasana components.
+
+## Form Patterns
+
+### Basic Form
+
+```tsx
+import { Label } from '@/Components/ui/label';
+import { Input } from '@/Components/ui/input';
+import { Button } from '@/Components/ui/button';
+
+<form className="space-y-4">
+    <div className="space-y-2">
+        <Label htmlFor="email">Email</Label>
+        <Input id="email" type="email" placeholder="Enter your email" />
+    </div>
+
+    <div className="space-y-2">
+        <Label htmlFor="password">Password</Label>
+        <Input id="password" type="password" />
+    </div>
+
+    <Button type="submit" className="w-full">
+        Submit
+    </Button>
+</form>;
+```
+
+### Form with Validation
+
+```tsx
+<form className="space-y-4">
+    <div className="space-y-2">
+        <Label htmlFor="email">Email</Label>
+        <Input
+            id="email"
+            type="email"
+            aria-invalid={!!errors.email}
+            placeholder="Enter your email"
+        />
+        {errors.email && (
+            <p className="text-sm text-destructive">{errors.email}</p>
+        )}
+    </div>
+
+    <Button type="submit">Submit</Button>
+</form>
+```
+
+## Layout Patterns
+
+### Card Grid
+
+```tsx
+import { Card, CardHeader, CardTitle, CardContent } from '@/Components/ui/card';
+
+<div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <Card>
+        <CardHeader>
+            <CardTitle>Card 1</CardTitle>
+        </CardHeader>
+        <CardContent>Content</CardContent>
+    </Card>
+
+    <Card>
+        <CardHeader>
+            <CardTitle>Card 2</CardTitle>
+        </CardHeader>
+        <CardContent>Content</CardContent>
+    </Card>
+</div>;
+```
+
+## Loading States
+
+### Button Loading
+
+```tsx
+import { Button } from '@/Components/ui/button';
+import { Loader2 } from 'lucide-react';
+
+<Button disabled={isLoading}>
+    {isLoading && <Loader2 className="size-4 animate-spin" />}
+    {isLoading ? 'Loading...' : 'Submit'}
+</Button>;
+```
+
+### Skeleton Loading
+
+```tsx
+import { Skeleton } from '@/Components/ui/skeleton';
+
+<div className="space-y-3">
+    <Skeleton className="h-4 w-full" />
+    <Skeleton className="h-4 w-3/4" />
+    <Skeleton className="h-4 w-1/2" />
+</div>;
+```
+
+## Empty States
+
+```tsx
+import { Button } from '@/Components/ui/button';
+import { Plus } from 'lucide-react';
+
+<div className="flex flex-col items-center justify-center py-12 text-center">
+    <div className="mb-4 rounded-full bg-muted p-6">
+        <Plus className="size-8 text-muted-foreground" />
+    </div>
+    <h3 className="mb-2 text-lg font-semibold">No items yet</h3>
+    <p className="mb-4 text-muted-foreground">
+        Get started by creating your first item.
+    </p>
+    <Button>
+        <Plus className="size-4" />
+        Create Item
+    </Button>
+</div>;
+```
+
+## Kasana-Specific Patterns
+
+### Task Card States
+
+```tsx
+// Default state
+<TaskCard status="default" completed={false} />
+
+// Due today
+<TaskCard status="due-today" completed={false} />
+
+// Overdue
+<TaskCard status="overdue" daysOverdue={2} completed={false} />
+
+// Completed
+<TaskCard status="completed" completed={true} />
+```
+
+### Progress Display
+
+```tsx
+// Circular progress ring
+<ProgressRing value={67} color="terracotta" />
+
+// Linear progress bar
+<ProgressBar value={75} color="sage" />
+
+// Streak badge
+<StreakBadge days={14} animated />
+```
+
+## Best Practices
+
+1. **Use semantic HTML** - Button, nav, main, etc.
+2. **Always label inputs** - Use Label component
+3. **Show validation errors** - Use aria-invalid and error text
+4. **Provide loading states** - Don't leave users wondering
+5. **Handle empty states** - Guide users to first action
+6. **Use consistent spacing** - Follow spacing scale (4px increments)

@@ -1,0 +1,10 @@
+{
+    "extends": "../tsconfig.json",
+    "compilerOptions": {
+        "jsx": "react-jsx",
+        "moduleResolution": "bundler",
+        "esModuleInterop": true
+    },
+    "include": ["../resources/js/**/*", "./**/*"],
+    "exclude": ["../node_modules", "../vendor", "../storage", "../public"]
+}

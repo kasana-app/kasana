@@ -7,22 +7,36 @@
         "dev": "vite",
         "lint": "eslint . --fix && prettier --write resources/",
         "test:lint": "eslint . && prettier --check resources/",
-        "test:types": "tsc --noEmit"
+        "test:types": "tsc --noEmit",
+        "storybook": "storybook dev -p 6006",
+        "build-storybook": "storybook build"
     },
     "devDependencies": {
+        "@chromatic-com/storybook": "^5.0.0",
         "@eslint/js": "^9.39.2",
         "@laravel/vite-plugin-wayfinder": "^0.1.7",
+        "@storybook/addon-a11y": "^10.2.7",
+        "@storybook/addon-docs": "^10.2.7",
+        "@storybook/addon-onboarding": "^10.2.7",
+        "@storybook/addon-vitest": "^10.2.7",
+        "@storybook/react-vite": "^10.2.7",
         "@types/node": "^25.2.1",
+        "@vitest/browser-playwright": "^4.0.18",
+        "@vitest/coverage-v8": "^4.0.18",
         "eslint": "^9.39.2",
         "eslint-config-prettier": "^10.1.8",
         "eslint-plugin-react": "^7.37.5",
         "eslint-plugin-react-hooks": "^7.0.1",
+        "eslint-plugin-storybook": "^10.2.7",
+        "framer-motion": "^11.18.2",
         "npm-check-updates": "^19.3.2",
         "playwright": "^1.58.1",
         "prettier": "^3.8.1",
         "prettier-plugin-organize-imports": "^4.3.0",
         "prettier-plugin-tailwindcss": "^0.7.2",
-        "typescript-eslint": "^8.54.0"
+        "storybook": "^10.2.7",
+        "typescript-eslint": "^8.54.0",
+        "vitest": "^4.0.18"
     },
     "dependencies": {
         "@headlessui/react": "^2.2.9",

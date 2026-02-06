@@ -1,0 +1,167 @@
+# Accessibility Guidelines
+
+Kasana is committed to creating an accessible experience for all users. All components follow WCAG 2.1 AA standards.
+
+## Core Principles
+
+1. **Perceivable** - Information must be presentable to all users
+2. **Operable** - Interface must be operable by all users
+3. **Understandable** - Information and operation must be understandable
+4. **Robust** - Content must be robust enough for assistive technologies
+
+## Keyboard Navigation
+
+All interactive elements must be keyboard accessible:
+
+- **Tab** - Move to next focusable element
+- **Shift + Tab** - Move to previous focusable element
+- **Enter / Space** - Activate buttons and links
+- **Escape** - Close modals and dropdowns
+- **Arrow Keys** - Navigate menus and lists
+
+### Focus Management
+
+```tsx
+// Always show focus indicators
+className="focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]"
+
+// Skip to main content
+<a href="#main-content" className="sr-only focus:not-sr-only">
+  Skip to main content
+</a>
+```
+
+## Semantic HTML
+
+Use semantic HTML elements for better screen reader support:
+
+```tsx
+// ✅ Good - Semantic HTML
+<button onClick={handleClick}>Click me</button>
+<nav>Navigation content</nav>
+<main>Main content</main>
+
+// ❌ Bad - Non-semantic
+<div onClick={handleClick}>Click me</div>
+<div>Navigation content</div>
+<div>Main content</div>
+```
+
+## ARIA Attributes
+
+### Labels
+
+All form inputs must have associated labels:
+
+```tsx
+import { Label } from '@/Components/ui/label';
+import { Input } from '@/Components/ui/input';
+
+// ✅ Good
+<div>
+  <Label htmlFor="email">Email</Label>
+  <Input id="email" type="email" />
+</div>
+
+// ❌ Bad - No label
+<Input type="email" placeholder="Email" />
+```
+
+### Error States
+
+Indicate validation errors accessibly:
+
+```tsx
+<div>
+    <Label htmlFor="email">Email</Label>
+    <Input
+        id="email"
+        type="email"
+        aria-invalid={!!error}
+        aria-describedby={error ? 'email-error' : undefined}
+    />
+    {error && (
+        <p id="email-error" className="text-sm text-destructive" role="alert">
+            {error}
+        </p>
+    )}
+</div>
+```
+
+## Color Contrast
+
+All text must meet WCAG AA contrast ratios:
+
+- **Normal text (< 18px):** 4.5:1 minimum
+- **Large text (≥ 18px or ≥ 14px bold):** 3:1 minimum
+- **Interactive elements:** 3:1 minimum
+
+Our color system is designed to meet these requirements:
+
+```tsx
+// ✅ Good contrast
+<div className="bg-background text-foreground">High contrast text</div>
+<div className="bg-primary text-primary-foreground">High contrast button</div>
+
+// ⚠️ Check contrast
+<div className="bg-muted text-muted-foreground">Lower contrast (intentional)</div>
+```
+
+## Screen Reader Support
+
+### Live Regions
+
+Announce dynamic content changes:
+
+```tsx
+// Success messages
+<div role="status" aria-live="polite" className="sr-only">
+  {message}
+</div>
+
+// Error messages
+<div role="alert" aria-live="assertive" className="sr-only">
+  {error}
+</div>
+```
+
+### Screen Reader Only Content
+
+```tsx
+// Using Tailwind's sr-only utility
+<span className="sr-only">Additional context for screen readers</span>
+
+// Show on focus (for skip links)
+<a href="#main" className="sr-only focus:not-sr-only">
+  Skip to main content
+</a>
+```
+
+## Testing Checklist
+
+- [ ] All interactive elements are keyboard accessible
+- [ ] Focus indicators are visible
+- [ ] Color contrast meets WCAG AA standards
+- [ ] All images have alt text
+- [ ] Form inputs have labels
+- [ ] Error messages are announced to screen readers
+- [ ] Modal focus is trapped and restored
+- [ ] Content structure uses semantic HTML
+- [ ] ARIA attributes are used correctly
+- [ ] Tested with screen reader (VoiceOver, NVDA, JAWS)
+
+## Tools
+
+- **axe DevTools** - Browser extension for accessibility testing
+- **Lighthouse** - Built into Chrome DevTools
+- **WAVE** - Web accessibility evaluation tool
+- **Screen Readers:**
+    - macOS: VoiceOver (Cmd + F5)
+    - Windows: NVDA (free), JAWS
+    - Mobile: VoiceOver (iOS), TalkBack (Android)
+
+## Resources
+
+- [WCAG 2.1 Guidelines](https://www.w3.org/WAI/WCAG21/quickref/)
+- [MDN Accessibility](https://developer.mozilla.org/en-US/docs/Web/Accessibility)
+- [Radix UI Accessibility](https://www.radix-ui.com/primitives/docs/overview/accessibility)
