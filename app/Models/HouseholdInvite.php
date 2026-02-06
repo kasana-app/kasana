@@ -15,17 +15,17 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property string $id
- * @property string $household_id
- * @property string $invited_by
- * @property string $email
- * @property string $token
- * @property HouseholdRole $role
- * @property InviteStatus $status
- * @property CarbonImmutable|null $accepted_at
- * @property CarbonImmutable $expires_at
- * @property CarbonImmutable $created_at
- * @property CarbonImmutable $updated_at
+ * @property-read string $id
+ * @property-read string $household_id
+ * @property-read string $invited_by
+ * @property-read string $email
+ * @property-read string $token
+ * @property-read HouseholdRole $role
+ * @property-read InviteStatus $status
+ * @property-read CarbonImmutable|null $accepted_at
+ * @property-read CarbonImmutable $expires_at
+ * @property-read CarbonImmutable $created_at
+ * @property-read CarbonImmutable $updated_at
  * @property-read Household $household
  * @property-read User $invitedBy
  * @property-read bool $is_expired
