@@ -129,64 +129,64 @@
 
 /* Light Theme (Secondary) */
 :root {
-    --background: var(--stone-50);
-    --foreground: var(--stone-900);
+    --background: #fafaf9;
+    --foreground: #1c1917;
 
     --card: white;
-    --card-foreground: var(--stone-900);
+    --card-foreground: #1c1917;
 
     --popover: white;
-    --popover-foreground: var(--stone-900);
+    --popover-foreground: #1c1917;
 
-    --primary: var(--terracotta-600);
+    --primary: #c9593a;
     --primary-foreground: white;
 
-    --secondary: var(--sage-500);
+    --secondary: #5a7d5d;
     --secondary-foreground: white;
 
-    --muted: var(--stone-100);
-    --muted-foreground: var(--stone-600);
+    --muted: #f5f5f4;
+    --muted-foreground: #57534e;
 
-    --accent: var(--stone-100);
-    --accent-foreground: var(--stone-900);
+    --accent: #f5f5f4;
+    --accent-foreground: #1c1917;
 
     --destructive: #dc4a4a;
     --destructive-foreground: white;
 
-    --border: var(--stone-200);
-    --input: var(--stone-200);
-    --ring: var(--terracotta-600);
+    --border: #e7e5e4;
+    --input: #e7e5e4;
+    --ring: #c9593a;
 }
 
 /* Dark Theme (Default) - Kasana Philosophy */
 .dark {
-    --background: var(--stone-950);
-    --foreground: var(--stone-100);
+    --background: #0c0a09;
+    --foreground: #f5f5f4;
 
-    --card: var(--stone-900);
-    --card-foreground: var(--stone-100);
+    --card: #1c1917;
+    --card-foreground: #f5f5f4;
 
-    --popover: var(--stone-800);
-    --popover-foreground: var(--stone-100);
+    --popover: #292524;
+    --popover-foreground: #f5f5f4;
 
-    --primary: var(--terracotta-500);
+    --primary: #dc7046;
     --primary-foreground: white;
 
-    --secondary: var(--sage-400);
-    --secondary-foreground: var(--stone-950);
+    --secondary: #314134;
+    --secondary-foreground: #e4ebe4;
 
-    --muted: var(--stone-800);
-    --muted-foreground: var(--stone-400);
+    --muted: #292524;
+    --muted-foreground: #a8a29e;
 
-    --accent: var(--stone-800);
-    --accent-foreground: var(--stone-100);
+    --accent: #292524;
+    --accent-foreground: #f5f5f4;
 
     --destructive: #dc4a4a;
     --destructive-foreground: white;
 
-    --border: var(--stone-700);
-    --input: var(--stone-700);
-    --ring: var(--terracotta-500);
+    --border: #44403c;
+    --input: #44403c;
+    --ring: #dc7046;
 }
 
 /* Kasana Animations */

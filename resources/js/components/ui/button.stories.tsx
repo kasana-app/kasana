@@ -172,3 +172,87 @@ export const AllSizes: Story = {
     </div>
   ),
 };
+
+/**
+ * Light vs Dark mode comparison for all button variants
+ * Ensures proper contrast in both themes
+ */
+export const ThemeComparison: Story = {
+  render: () => (
+    <div className="grid grid-cols-2 gap-8 p-8">
+      {/* Light Mode */}
+      <div className="space-y-4">
+        <h2 className="text-xl font-semibold">Light Mode</h2>
+        <div className="space-y-3 rounded-lg border border-border bg-background p-6">
+          <Button variant="default" className="w-full">Default (Primary)</Button>
+          <Button variant="secondary" className="w-full">Secondary</Button>
+          <Button variant="outline" className="w-full">Outline</Button>
+          <Button variant="ghost" className="w-full">Ghost</Button>
+          <Button variant="destructive" className="w-full">Destructive</Button>
+          <Button variant="link" className="w-full">Link</Button>
+        </div>
+      </div>
+
+      {/* Dark Mode */}
+      <div className="dark space-y-4">
+        <h2 className="text-xl font-semibold">Dark Mode</h2>
+        <div className="space-y-3 rounded-lg border border-border bg-background p-6">
+          <Button variant="default" className="w-full">Default (Primary)</Button>
+          <Button variant="secondary" className="w-full">Secondary</Button>
+          <Button variant="outline" className="w-full">Outline</Button>
+          <Button variant="ghost" className="w-full">Ghost</Button>
+          <Button variant="destructive" className="w-full">Destructive</Button>
+          <Button variant="link" className="w-full">Link</Button>
+        </div>
+      </div>
+    </div>
+  ),
+};
+
+/**
+ * Kasana-branded buttons using Terracotta and Sage colors
+ */
+export const KasanaExamples: Story = {
+  render: () => (
+    <div className="space-y-6">
+      {/* Primary Actions */}
+      <div>
+        <h3 className="mb-3 text-sm font-semibold text-muted-foreground">Primary Actions</h3>
+        <div className="flex gap-2">
+          <Button variant="default">Mark Complete</Button>
+          <Button variant="default">Add Task</Button>
+          <Button variant="default">Save Changes</Button>
+        </div>
+      </div>
+
+      {/* Secondary Actions */}
+      <div>
+        <h3 className="mb-3 text-sm font-semibold text-muted-foreground">Secondary Actions</h3>
+        <div className="flex gap-2">
+          <Button variant="secondary">View Details</Button>
+          <Button variant="secondary">Edit Task</Button>
+          <Button variant="outline">Cancel</Button>
+        </div>
+      </div>
+
+      {/* Ghost Buttons (In-context) */}
+      <div>
+        <h3 className="mb-3 text-sm font-semibold text-muted-foreground">Subtle Actions</h3>
+        <div className="flex gap-2">
+          <Button variant="ghost">Skip</Button>
+          <Button variant="ghost">Remind Later</Button>
+          <Button variant="link">Learn more</Button>
+        </div>
+      </div>
+
+      {/* Destructive */}
+      <div>
+        <h3 className="mb-3 text-sm font-semibold text-muted-foreground">Destructive Actions</h3>
+        <div className="flex gap-2">
+          <Button variant="destructive">Delete Task</Button>
+          <Button variant="destructive">Remove Member</Button>
+        </div>
+      </div>
+    </div>
+  ),
+};
