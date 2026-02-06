@@ -7,6 +7,7 @@ use App\Enums\TaskTriggerEvent;
 use App\Models\Household;
 use App\Models\Room;
 use App\Models\ScheduledTask;
+use App\Models\TaskCompletion;
 use App\Models\TaskTemplate;
 use App\Models\User;
 
@@ -306,5 +307,28 @@ test('factory inRoom state sets room',
         $task = ScheduledTask::factory()->inRoom($room)->createQuietly();
 
         expect($task->room_id)->toBe($room->id);
+    }
+);
+
+test('has many task completions',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var ScheduledTask $task */
+        $task = ScheduledTask::factory()->createQuietly();
+
+        /** @var TaskCompletion $completion1 */
+        $completion1 = TaskCompletion::factory()->createQuietly([
+            'scheduled_task_id' => $task->id,
+        ]);
+
+        /** @var TaskCompletion $completion2 */
+        $completion2 = TaskCompletion::factory()->createQuietly([
+            'scheduled_task_id' => $task->id,
+        ]);
+
+        expect($task->completions)->toHaveCount(2)
+            ->and($task->completions->pluck('id')->toArray())->toContain($completion1->id, $completion2->id);
     }
 );
