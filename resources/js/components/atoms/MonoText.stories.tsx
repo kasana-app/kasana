@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MonoText } from './MonoText';
 
 const meta = {
@@ -72,6 +72,8 @@ export const Default: Story = {
  * All sizes from xs (12px) to 5xl (48px)
  */
 export const AllSizes: Story = {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    args: { children: '' } as any,
     render: () => (
         <div className="space-y-6">
             <div>
@@ -144,6 +146,8 @@ export const AllSizes: Story = {
  * Font weights for different emphasis
  */
 export const AllWeights: Story = {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    args: { children: '' } as any,
     render: () => (
         <div className="space-y-3">
             <div>
@@ -178,6 +182,8 @@ export const AllWeights: Story = {
  * Color variants for different contexts
  */
 export const AllVariants: Story = {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    args: { children: '' } as any,
     render: () => (
         <div className="space-y-3">
             <div>
@@ -236,6 +242,8 @@ export const AllVariants: Story = {
  * Tabular nums demonstration - perfect alignment for changing numbers
  */
 export const TabularNums: Story = {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    args: { children: '' } as any,
     render: () => (
         <div className="space-y-4">
             <div>
@@ -277,6 +285,8 @@ export const TabularNums: Story = {
  * Real-world Kasana examples
  */
 export const KasanaExamples: Story = {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    args: { children: '' } as any,
     render: () => (
         <div className="space-y-8">
             {/* Streak Counter */}

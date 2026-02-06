@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Text } from './Text';
 
 const meta = {
@@ -65,6 +65,8 @@ export const Default: Story = {
  * All text sizes from xs (12px) to 2xl (24px)
  */
 export const AllSizes: Story = {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    args: { children: '' } as any,
     render: () => (
         <div className="space-y-4">
             <div>
@@ -124,6 +126,8 @@ export const AllSizes: Story = {
  * Font weights: normal (400), medium (500), semibold (600), bold (700)
  */
 export const AllWeights: Story = {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    args: { children: '' } as any,
     render: () => (
         <div className="space-y-2">
             <Text weight="normal">Normal Weight (400) — Default body text</Text>
@@ -142,6 +146,8 @@ export const AllWeights: Story = {
  * Color variants for different use cases
  */
 export const AllVariants: Story = {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    args: { children: '' } as any,
     render: () => (
         <div className="space-y-3">
             <Text variant="default">Default — Standard foreground color</Text>
@@ -162,6 +168,8 @@ export const AllVariants: Story = {
  * Render as different HTML elements
  */
 export const AsElement: Story = {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    args: { children: '' } as any,
     render: () => (
         <div className="space-y-4">
             <div>
@@ -199,6 +207,8 @@ export const AsElement: Story = {
  * Real-world Kasana examples
  */
 export const KasanaExamples: Story = {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    args: { children: '' } as any,
     render: () => (
         <div className="space-y-8">
             {/* Task Card Example */}

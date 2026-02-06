@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Heading } from './Heading';
 
 const meta = {
@@ -41,6 +41,8 @@ type Story = StoryObj<typeof meta>;
  * Uses Outfit font family for warm, modern feel
  */
 export const AllLevels: Story = {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    args: { children: '' } as any,
     render: () => (
         <div className="space-y-6">
             <div>
@@ -135,6 +137,8 @@ export const CardTitle: Story = {
  * Colored headings using Kasana palette
  */
 export const ColoredHeadings: Story = {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    args: { children: '' } as any,
     render: () => (
         <div className="space-y-4">
             <Heading level={2} className="text-terracotta-500">
@@ -161,6 +165,8 @@ export const ColoredHeadings: Story = {
  * Visual level can differ from semantic HTML level for accessibility
  */
 export const SemanticVsVisual: Story = {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    args: { children: '' } as any,
     render: () => (
         <div className="space-y-4">
             <div>
@@ -189,6 +195,8 @@ export const SemanticVsVisual: Story = {
  * Real-world Kasana examples
  */
 export const KasanaExamples: Story = {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    args: { children: '' } as any,
     render: () => (
         <div className="space-y-8">
             {/* Celebration */}

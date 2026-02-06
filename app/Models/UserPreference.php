@@ -21,6 +21,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read NotificationPreferencesData $notification_preferences
  * @property-read CarbonImmutable $created_at
  * @property-read CarbonImmutable $updated_at
+ * @property-read User $user
+ * @property-read Household|null $defaultHousehold
  */
 final class UserPreference extends Model
 {

@@ -9,6 +9,7 @@ use App\Enums\HouseholdType;
 use Carbon\CarbonImmutable;
 use Database\Factories\HouseholdFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -19,10 +20,19 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $id
  * @property string $name
  * @property HouseholdType $type
- * @property ?string $address
- * @property ?array<int, mixed> $settings
+ * @property string|null $address
+ * @property array<int, mixed>|null $settings
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable $updated_at
+ * @property-read Collection<int, User> $users
+ * @property-read Collection<int, User> $owners
+ * @property-read Collection<int, User> $admins
+ * @property-read Collection<int, User> $members
+ * @property-read Collection<int, User> $cleaners
+ * @property-read Collection<int, User> $propertyManagers
+ * @property-read Collection<int, UserPreference> $userPreferences
+ * @property-read bool $is_vacation
+ * @property-read bool $is_short_term_rental
  */
 final class Household extends Model
 {
