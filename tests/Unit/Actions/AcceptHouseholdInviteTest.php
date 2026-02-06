@@ -132,7 +132,7 @@ test('handles transaction rollback on error',
 
         // Force an error by using invalid data
         try {
-            \Illuminate\Support\Facades\DB::table('household_user')->insert([
+            Illuminate\Support\Facades\DB::table('household_user')->insert([
                 'household_id' => $invite->household_id,
                 'user_id' => $user->id,
                 'role' => 999, // Invalid role
