@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\HomeType;
 use App\Enums\HouseholdRole;
 use App\Enums\HouseholdType;
 use Carbon\CarbonImmutable;
@@ -20,6 +21,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property-read string $id
  * @property-read string $name
  * @property-read HouseholdType $type
+ * @property-read HomeType|null $home_type
  * @property-read string|null $address
  * @property-read array<int, mixed>|null $settings
  * @property-read CarbonImmutable $created_at
@@ -48,6 +50,7 @@ final class Household extends Model
             'id' => 'string',
             'name' => 'string',
             'type' => HouseholdType::class,
+            'home_type' => HomeType::class,
             'address' => 'string',
             'settings' => 'array',
             'created_at' => 'immutable_datetime',
