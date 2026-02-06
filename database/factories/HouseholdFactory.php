@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
+use App\Enums\HomeType;
 use App\Enums\HouseholdType;
 use App\Models\Household;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -27,6 +28,7 @@ final class HouseholdFactory extends Factory
                 fake()->company().' Property',
             ]),
             'type' => fake()->randomElement(HouseholdType::cases()),
+            'home_type' => fake()->boolean(80) ? fake()->randomElement(HomeType::cases()) : null,
             'address' => fake()->boolean(80) ? fake()->address() : null,
             'settings' => [],
         ];

@@ -313,6 +313,7 @@ test('to array excludes hidden fields',
                 'type',
                 'address',
                 'settings',
+                'home_type',
             ]);
     }
 );
