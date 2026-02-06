@@ -117,6 +117,14 @@ final class Household extends Model
     }
 
     /**
+     * @return HasMany<Room, $this>
+     */
+    public function rooms(): HasMany
+    {
+        return $this->hasMany(Room::class);
+    }
+
+    /**
      * @return Attribute<bool, bool>
      */
     public function isVacation(): Attribute
