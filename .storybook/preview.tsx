@@ -45,14 +45,16 @@ const preview: Preview = {
             React.useEffect(() => {
                 const htmlElement = document.documentElement;
                 if (theme === 'light') {
+                    htmlElement.classList.remove('dark');
                     htmlElement.classList.add('light');
                 } else {
                     htmlElement.classList.remove('light');
+                    htmlElement.classList.add('dark');
                 }
             }, [theme]);
 
             return (
-                <div className={theme === 'light' ? 'light' : ''}>
+                <div className={theme === 'dark' ? 'dark' : 'light'}>
                     <Story />
                 </div>
             );
