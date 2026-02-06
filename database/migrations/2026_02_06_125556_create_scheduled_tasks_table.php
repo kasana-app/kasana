@@ -14,25 +14,25 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('scheduled_tasks', function (Blueprint $table): void {
-            $table->uuid('id')->primary();
-            $table->timestamps();
-            $table->foreignIdFor(Household::class)->constrained();
-            $table->foreignIdFor(Room::class)->nullable()->constrained();
-            $table->foreignIdFor(TaskTemplate::class)->nullable()->constrained();
-            $table->foreignIdFor(User::class, 'assigned_to')->nullable()->constrained('users');
-            $table->string('name');
-            $table->text('description')->nullable();
-            $table->integer('frequency');
-            $table->string('recurrence_rule')->nullable();
-            $table->integer('estimated_minutes')->nullable();
-            $table->date('next_due_at');
-            $table->date('last_completed_at')->nullable();
-            $table->boolean('rotation_enabled');
-            $table->json('rotation_members')->nullable();
-            $table->integer('rotation_index');
-            $table->integer('trigger_event')->nullable();
-            $table->boolean('is_active');
+        Schema::create('scheduled_tasks', function (Blueprint $blueprint): void {
+            $blueprint->uuid('id')->primary();
+            $blueprint->timestamps();
+            $blueprint->foreignIdFor(Household::class)->constrained();
+            $blueprint->foreignIdFor(Room::class)->nullable()->constrained();
+            $blueprint->foreignIdFor(TaskTemplate::class)->nullable()->constrained();
+            $blueprint->foreignIdFor(User::class, 'assigned_to')->nullable()->constrained('users');
+            $blueprint->string('name');
+            $blueprint->text('description')->nullable();
+            $blueprint->integer('frequency');
+            $blueprint->string('recurrence_rule')->nullable();
+            $blueprint->integer('estimated_minutes')->nullable();
+            $blueprint->date('next_due_at');
+            $blueprint->date('last_completed_at')->nullable();
+            $blueprint->boolean('rotation_enabled');
+            $blueprint->json('rotation_members')->nullable();
+            $blueprint->integer('rotation_index');
+            $blueprint->integer('trigger_event')->nullable();
+            $blueprint->boolean('is_active');
         });
     }
 };

@@ -10,17 +10,17 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('task_templates', function (Blueprint $table): void {
-            $table->uuid('id')->primary();
-            $table->timestamps();
-            $table->string('name');
-            $table->text('description')->nullable();
-            $table->string('icon')->nullable();
-            $table->integer('suggested_frequency');
-            $table->integer('estimated_minutes')->nullable();
-            $table->integer('room_category')->nullable();
-            $table->integer('task_category')->nullable();
-            $table->boolean('is_active');
+        Schema::create('task_templates', function (Blueprint $blueprint): void {
+            $blueprint->uuid('id')->primary();
+            $blueprint->timestamps();
+            $blueprint->string('name');
+            $blueprint->text('description')->nullable();
+            $blueprint->string('icon')->nullable();
+            $blueprint->integer('suggested_frequency');
+            $blueprint->integer('estimated_minutes')->nullable();
+            $blueprint->integer('room_category')->nullable();
+            $blueprint->integer('task_category')->nullable();
+            $blueprint->boolean('is_active');
         });
     }
 };

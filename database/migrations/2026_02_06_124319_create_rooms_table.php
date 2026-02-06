@@ -11,14 +11,14 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('rooms', function (Blueprint $table): void {
-            $table->uuid('id')->primary();
-            $table->timestamps();
-            $table->foreignIdFor(Household::class)->constrained();
-            $table->string('name');
-            $table->integer('room_category')->nullable(); // RoomCategory enum
-            $table->string('icon')->nullable();
-            $table->integer('sort_order');
+        Schema::create('rooms', function (Blueprint $blueprint): void {
+            $blueprint->uuid('id')->primary();
+            $blueprint->timestamps();
+            $blueprint->foreignIdFor(Household::class)->constrained();
+            $blueprint->string('name');
+            $blueprint->integer('room_category')->nullable(); // RoomCategory enum
+            $blueprint->string('icon')->nullable();
+            $blueprint->integer('sort_order');
         });
     }
 };

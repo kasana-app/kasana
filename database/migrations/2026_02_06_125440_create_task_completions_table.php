@@ -13,15 +13,15 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('task_completions', function (Blueprint $table): void {
-            $table->uuid('id')->primary();
-            $table->timestamps();
-            $table->foreignIdFor(ScheduledTask::class)->constrained();
-            $table->foreignIdFor(User::class, 'completed_by')->constrained('users');
-            $table->foreignIdFor(Household::class)->constrained();
-            $table->text('notes')->nullable();
-            $table->integer('rating')->nullable();
-            $table->timestamp('completed_at');
+        Schema::create('task_completions', function (Blueprint $blueprint): void {
+            $blueprint->uuid('id')->primary();
+            $blueprint->timestamps();
+            $blueprint->foreignIdFor(ScheduledTask::class)->constrained();
+            $blueprint->foreignIdFor(User::class, 'completed_by')->constrained('users');
+            $blueprint->foreignIdFor(Household::class)->constrained();
+            $blueprint->text('notes')->nullable();
+            $blueprint->integer('rating')->nullable();
+            $blueprint->timestamp('completed_at');
         });
     }
 };

@@ -47,7 +47,7 @@ final class RoomFactory extends Factory
 
     public function kitchen(): self
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'name' => 'Kitchen',
             'room_category' => RoomCategory::Kitchen,
         ]);
@@ -55,7 +55,7 @@ final class RoomFactory extends Factory
 
     public function bathroom(): self
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'name' => 'Bathroom',
             'room_category' => RoomCategory::Bathroom,
         ]);
@@ -63,7 +63,7 @@ final class RoomFactory extends Factory
 
     public function bedroom(): self
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'name' => 'Bedroom',
             'room_category' => RoomCategory::Bedroom,
         ]);
@@ -71,7 +71,7 @@ final class RoomFactory extends Factory
 
     public function livingRoom(): self
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'name' => 'Living Room',
             'room_category' => RoomCategory::LivingRoom,
         ]);
