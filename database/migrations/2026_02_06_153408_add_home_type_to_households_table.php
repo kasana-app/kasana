@@ -10,8 +10,8 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('households', function (Blueprint $table): void {
-            $table->integer('home_type')
+        Schema::table('households', function (Blueprint $blueprint): void {
+            $blueprint->integer('home_type')
                 ->nullable()
                 ->after('type');
         });

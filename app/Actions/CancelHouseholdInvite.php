@@ -15,6 +15,9 @@ final readonly class CancelHouseholdInvite
             'status' => InviteStatus::Cancelled,
         ]);
 
-        return $householdInvite->fresh();
+        /** @var HouseholdInvite $fresh */
+        $fresh = $householdInvite->fresh();
+
+        return $fresh;
     }
 }

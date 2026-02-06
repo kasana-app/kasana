@@ -16,6 +16,9 @@ final readonly class ResendHouseholdInvite
             'expires_at' => now()->addDays(7),
         ]);
 
-        return $householdInvite->fresh();
+        /** @var HouseholdInvite $fresh */
+        $fresh = $householdInvite->fresh();
+
+        return $fresh;
     }
 }
