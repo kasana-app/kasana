@@ -17,12 +17,14 @@ final readonly class CreateRooms
      */
     public function handle(Household $household, array $onboardingData): Collection
     {
+        /** @var array<int, array<string, mixed>> $rooms */
         $rooms = [];
+        $sortOrder = 1;
 
         // Standard rooms (always created)
-        $rooms[] = ['name' => 'Kitchen', 'icon' => '🍳', 'room_category' => RoomCategory::Kitchen];
-        $rooms[] = ['name' => 'Living Room', 'icon' => '🛋️', 'room_category' => RoomCategory::LivingRoom];
-        $rooms[] = ['name' => 'Laundry', 'icon' => '🧺', 'room_category' => RoomCategory::Laundry];
+        $rooms[] = ['name' => 'Kitchen', 'icon' => '🍳', 'room_category' => RoomCategory::Kitchen, 'sort_order' => $sortOrder++];
+        $rooms[] = ['name' => 'Living Room', 'icon' => '🛋️', 'room_category' => RoomCategory::LivingRoom, 'sort_order' => $sortOrder++];
+        $rooms[] = ['name' => 'Laundry', 'icon' => '🧺', 'room_category' => RoomCategory::Laundry, 'sort_order' => $sortOrder++];
 
         // Bedrooms
         for ($i = 1; $i <= ($onboardingData['bedrooms'] ?? 0); $i++) {
@@ -30,6 +32,7 @@ final readonly class CreateRooms
                 'name' => $i === 1 ? 'Bedroom' : "Bedroom {$i}",
                 'icon' => '🛏️',
                 'room_category' => RoomCategory::Bedroom,
+                'sort_order' => $sortOrder++,
             ];
         }
 
@@ -39,15 +42,26 @@ final readonly class CreateRooms
                 'name' => $i === 1 ? 'Bathroom' : "Bathroom {$i}",
                 'icon' => '🛁',
                 'room_category' => RoomCategory::Bathroom,
+                'sort_order' => $sortOrder++,
             ];
         }
 
         // Pet area (if pets > 0)
-        $totalPets = array_sum($onboardingData['pets'] ?? []);
+        /** @var array<string, int> $pets */
+        $pets = $onboardingData['pets'] ?? [];
+        $totalPets = array_sum($pets);
         if ($totalPets > 0) {
-            $rooms[] = ['name' => 'Pet Care', 'icon' => '🐾', 'room_category' => RoomCategory::Pet];
+            $rooms[] = ['name' => 'Pet Care', 'icon' => '🐾', 'room_category' => RoomCategory::Pet, 'sort_order' => $sortOrder++];
         }
 
-        return collect($rooms)->map(fn ($room) => $household->rooms()->create($room));
+        $createdRooms = collect($rooms)->map(
+            /** @param array<string, mixed> $room */
+            fn (array $room): Room => $household->rooms()->create($room)
+        );
+
+        /** @var Collection<int, Room> $result */
+        $result = Room::query()->whereIn('id', $createdRooms->pluck('id'))->get();
+
+        return $result;
     }
 }

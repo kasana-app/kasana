@@ -6,7 +6,7 @@ namespace App\Actions;
 
 use Illuminate\Support\Facades\DB;
 
-final readonly class UpdateUserPreferencesAction
+final readonly class UpdateUserPreferences
 {
     /**
      * Execute the action.

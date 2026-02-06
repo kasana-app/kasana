@@ -314,6 +314,7 @@ test('to array excludes hidden fields',
                 'address',
                 'settings',
                 'home_type',
+                'onboarding_completed_at',
             ]);
     }
 );
