@@ -45,6 +45,12 @@ export interface UserMenuProps {
     user: User;
     /** Action handler */
     onAction: (action: 'profile' | 'settings' | 'logout') => void;
+    /** Display variant */
+    variant?: 'compact' | 'full';
+    /** Dropdown direction */
+    dropdownDirection?: 'up' | 'down';
+    /** Dropdown alignment */
+    dropdownAlign?: 'left' | 'right';
     /** Additional className */
     className?: string;
 }
@@ -52,6 +58,9 @@ export interface UserMenuProps {
 export const UserMenu: React.FC<UserMenuProps> = ({
     user,
     onAction,
+    variant = 'compact',
+    dropdownDirection = 'down',
+    dropdownAlign = 'right',
     className,
 }) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -63,28 +72,58 @@ export const UserMenu: React.FC<UserMenuProps> = ({
 
     return (
         <div className={cn('relative', className)}>
-            {/* Avatar Button */}
+            {/* Trigger Button */}
             <button
                 onClick={() => setIsOpen(!isOpen)}
                 className={cn(
-                    'flex h-10 w-10 items-center justify-center rounded-full',
-                    'bg-gradient-to-br from-terracotta-400 to-terracotta-500',
-                    'font-medium text-white shadow-sm',
-                    'transition-all duration-200',
-                    'hover:shadow-md hover:brightness-110',
-                    'dark:shadow-none dark:hover:shadow-none',
+                    'flex items-center gap-3 rounded-lg transition-all duration-200',
+                    variant === 'full'
+                        ? 'w-full justify-between px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-800'
+                        : 'h-10 w-10 justify-center',
                     'focus:ring-2 focus:ring-terracotta-400 focus:ring-offset-2 focus:outline-none',
                     'dark:focus:ring-offset-stone-900',
                 )}
             >
-                {user.avatarUrl ? (
-                    <img
-                        src={user.avatarUrl}
-                        alt={user.name}
-                        className="h-full w-full rounded-full object-cover"
-                    />
-                ) : (
-                    <span className="text-sm">{user.initials}</span>
+                {/* Avatar */}
+                <div
+                    className={cn(
+                        'flex h-10 w-10 shrink-0 items-center justify-center rounded-full',
+                        'bg-gradient-to-br from-terracotta-400 to-terracotta-500',
+                        'font-medium text-white shadow-sm',
+                        variant === 'compact' &&
+                            'hover:shadow-md hover:brightness-110',
+                        'dark:shadow-none dark:hover:shadow-none',
+                    )}
+                >
+                    {user.avatarUrl ? (
+                        <img
+                            src={user.avatarUrl}
+                            alt={user.name}
+                            className="h-full w-full rounded-full object-cover"
+                        />
+                    ) : (
+                        <span className="text-sm">{user.initials}</span>
+                    )}
+                </div>
+
+                {/* User Info (Full variant only) */}
+                {variant === 'full' && (
+                    <div className="flex-1 overflow-hidden text-left">
+                        <Text
+                            size="sm"
+                            weight="medium"
+                            className="truncate text-stone-900 dark:text-stone-100"
+                        >
+                            {user.name}
+                        </Text>
+                        <Text
+                            size="xs"
+                            variant="muted"
+                            className="truncate text-stone-500 dark:text-stone-400"
+                        >
+                            {user.email}
+                        </Text>
+                    </div>
                 )}
             </button>
 
@@ -101,14 +140,26 @@ export const UserMenu: React.FC<UserMenuProps> = ({
                         {/* Menu */}
                         <motion.div
                             className={cn(
-                                'absolute top-full right-0 z-20 mt-2 w-64',
+                                'absolute z-20 w-64',
+                                dropdownAlign === 'right'
+                                    ? 'right-0'
+                                    : 'left-0',
+                                dropdownDirection === 'down'
+                                    ? 'top-full mt-2'
+                                    : 'bottom-full mb-2',
                                 'rounded-xl border border-stone-200/60 bg-white shadow-lg',
                                 'dark:border-stone-700/50 dark:bg-stone-800 dark:shadow-none',
                                 'overflow-hidden',
                             )}
-                            initial={{ opacity: 0, y: -10 }}
+                            initial={{
+                                opacity: 0,
+                                y: dropdownDirection === 'down' ? -10 : 10,
+                            }}
                             animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -10 }}
+                            exit={{
+                                opacity: 0,
+                                y: dropdownDirection === 'down' ? -10 : 10,
+                            }}
                             transition={{ duration: 0.2 }}
                         >
                             {/* User Info */}

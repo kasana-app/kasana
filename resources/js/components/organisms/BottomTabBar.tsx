@@ -115,7 +115,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
                     <button
                         key={tab.id}
                         onClick={() => handleNavigate(tab.path)}
-                        className="flex flex-col items-center gap-1 px-3 py-1 transition-colors duration-150 min-[400px]:px-4"
+                        className="flex flex-col items-center gap-1 px-3 py-1 transition-colors duration-150 active:scale-95 min-[400px]:px-4"
                     >
                         <Icon
                             icon={tab.icon}
@@ -143,7 +143,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
             {/* Achievements tab - visible on larger screens (≥400px) */}
             <button
                 onClick={() => handleNavigate(achievementTab.path)}
-                className="hidden flex-col items-center gap-1 px-4 py-1 transition-colors duration-150 min-[400px]:flex"
+                className="hidden flex-col items-center gap-1 px-4 py-1 transition-colors duration-150 active:scale-95 min-[400px]:flex"
             >
                 <Icon
                     icon={achievementTab.icon}
@@ -170,7 +170,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
             <div className="relative min-[400px]:hidden">
                 <button
                     onClick={() => setMenuOpen(!menuOpen)}
-                    className="flex flex-col items-center gap-1 px-3 py-1 transition-colors duration-150"
+                    className="flex flex-col items-center gap-1 px-3 py-1 transition-colors duration-150 active:scale-95"
                 >
                     <Icon
                         icon={Menu}

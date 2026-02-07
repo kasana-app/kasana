@@ -104,8 +104,11 @@ export const MainNav: React.FC<MainNavProps> = ({
     return (
         <nav
             className={cn(
-                'flex flex-col gap-4 border-b border-stone-200/60 bg-white p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between',
-                'dark:border-stone-700/50 dark:bg-stone-800 dark:shadow-none',
+                // Mobile: horizontal header
+                'flex flex-col gap-4 border-b border-stone-200/60 bg-white p-4 shadow-sm',
+                // Desktop: vertical sidebar
+                'lg:h-screen lg:w-64 lg:flex-col lg:border-r lg:border-b-0',
+                'dark:border-stone-700/50 dark:bg-stone-900 dark:shadow-none',
                 className,
             )}
         >
@@ -130,12 +133,12 @@ export const MainNav: React.FC<MainNavProps> = ({
                 <UserMenu user={currentUser} onAction={onUserAction} />
             </div>
 
-            {/* Desktop: Logo + Nav Links */}
-            <div className="hidden flex-col gap-4 lg:flex lg:flex-row lg:items-center">
+            {/* Desktop: Vertical Sidebar Layout */}
+            <div className="hidden lg:flex lg:h-full lg:flex-col lg:gap-6">
                 {/* Logo (Desktop) */}
                 <button
                     onClick={() => onNavigate('/dashboard')}
-                    className="flex items-center gap-2"
+                    className="flex items-center gap-2 px-2"
                 >
                     <div className="text-2xl">🏡</div>
                     <Text
@@ -147,8 +150,8 @@ export const MainNav: React.FC<MainNavProps> = ({
                     </Text>
                 </button>
 
-                {/* Nav Links */}
-                <div className="flex gap-1">
+                {/* Nav Links - Vertical Stack */}
+                <div className="flex flex-1 flex-col gap-1">
                     {NAV_LINKS.map((link) => {
                         const isActive = currentPath === link.path;
                         const IconComponent = getIconComponent(link.icon);
@@ -158,11 +161,11 @@ export const MainNav: React.FC<MainNavProps> = ({
                                 key={link.path}
                                 onClick={() => onNavigate(link.path)}
                                 className={cn(
-                                    'flex items-center gap-2 rounded-lg px-3 py-2',
+                                    'flex w-full items-center gap-3 rounded-lg px-3 py-2.5',
                                     'transition-colors duration-150',
                                     isActive
-                                        ? 'bg-terracotta-50 text-terracotta-700 dark:bg-terracotta-900/20 dark:text-terracotta-300'
-                                        : 'text-stone-600 hover:bg-stone-100 dark:text-stone-400 dark:hover:bg-stone-700/50',
+                                        ? 'bg-terracotta-500 text-stone-950 dark:bg-terracotta-500 dark:text-stone-950'
+                                        : 'text-stone-600 hover:bg-stone-100 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100',
                                 )}
                             >
                                 <Icon
@@ -170,14 +173,13 @@ export const MainNav: React.FC<MainNavProps> = ({
                                     size="sm"
                                     className={cn(
                                         isActive
-                                            ? 'text-terracotta-700 dark:text-terracotta-300'
-                                            : 'text-stone-500 dark:text-stone-400',
+                                            ? 'text-stone-950 dark:text-stone-950'
+                                            : 'text-stone-500 dark:text-stone-500',
                                     )}
                                 />
                                 <Text
                                     size="sm"
-                                    weight={isActive ? 'medium' : 'normal'}
-                                    className="hidden sm:inline"
+                                    weight={isActive ? 'semibold' : 'normal'}
                                 >
                                     {link.label}
                                 </Text>
@@ -185,51 +187,9 @@ export const MainNav: React.FC<MainNavProps> = ({
                         );
                     })}
                 </div>
-            </div>
 
-            {/* Mobile: Nav Links (below logo) */}
-            <div className="flex gap-1 lg:hidden">
-                {NAV_LINKS.map((link) => {
-                    const isActive = currentPath === link.path;
-                    const IconComponent = getIconComponent(link.icon);
-
-                    return (
-                        <button
-                            key={link.path}
-                            onClick={() => onNavigate(link.path)}
-                            className={cn(
-                                'flex items-center gap-2 rounded-lg px-3 py-2',
-                                'transition-colors duration-150',
-                                isActive
-                                    ? 'bg-terracotta-50 text-terracotta-700 dark:bg-terracotta-900/20 dark:text-terracotta-300'
-                                    : 'text-stone-600 hover:bg-stone-100 dark:text-stone-400 dark:hover:bg-stone-700/50',
-                            )}
-                        >
-                            <Icon
-                                icon={IconComponent}
-                                size="sm"
-                                className={cn(
-                                    isActive
-                                        ? 'text-terracotta-700 dark:text-terracotta-300'
-                                        : 'text-stone-500 dark:text-stone-400',
-                                )}
-                            />
-                            <Text
-                                size="sm"
-                                weight={isActive ? 'medium' : 'normal'}
-                                className="hidden sm:inline"
-                            >
-                                {link.label}
-                            </Text>
-                        </button>
-                    );
-                })}
-            </div>
-
-            {/* Right Section: Household Switcher + User Menu (Desktop) */}
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:gap-4">
-                {/* Household Switcher */}
-                <div className="w-full sm:w-64">
+                {/* Household Switcher (Desktop - Bottom) */}
+                <div className="mt-auto">
                     <HouseholdSwitcher
                         households={households}
                         onSwitch={onSwitchHousehold}
@@ -237,10 +197,23 @@ export const MainNav: React.FC<MainNavProps> = ({
                     />
                 </div>
 
-                {/* User Menu (Desktop) */}
-                <div className="hidden lg:block">
-                    <UserMenu user={currentUser} onAction={onUserAction} />
-                </div>
+                {/* User Menu (Desktop - Bottom) */}
+                <UserMenu
+                    user={currentUser}
+                    onAction={onUserAction}
+                    variant="full"
+                    dropdownDirection="up"
+                    dropdownAlign="left"
+                />
+            </div>
+
+            {/* Mobile: Household Switcher */}
+            <div className="lg:hidden">
+                <HouseholdSwitcher
+                    households={households}
+                    onSwitch={onSwitchHousehold}
+                    onCreateNew={onCreateHousehold}
+                />
             </div>
         </nav>
     );
