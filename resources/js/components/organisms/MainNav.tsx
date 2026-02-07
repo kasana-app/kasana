@@ -1,5 +1,11 @@
 import { cn } from '@/lib/utils';
-import { Calendar, Home, LayoutDashboard, Trophy } from 'lucide-react';
+import {
+    Home,
+    LayoutDashboard,
+    ListTodo,
+    Settings,
+    Trophy,
+} from 'lucide-react';
 import { Icon } from '../atoms/Icon';
 import { Text } from '../atoms/Text';
 import { HouseholdSwitcher, type Household } from './HouseholdSwitcher';
@@ -38,7 +44,7 @@ import { UserMenu, type User } from './UserMenu';
 export interface NavLink {
     path: string;
     label: string;
-    icon: 'home' | 'dashboard' | 'calendar' | 'achievements';
+    icon: 'home' | 'dashboard' | 'tasks' | 'achievements' | 'settings';
 }
 
 export interface MainNavProps {
@@ -61,10 +67,11 @@ export interface MainNavProps {
 }
 
 const NAV_LINKS: NavLink[] = [
-    { path: '/rooms', label: 'Rooms', icon: 'home' },
     { path: '/dashboard', label: 'Dashboard', icon: 'dashboard' },
-    { path: '/schedule', label: 'Schedule', icon: 'calendar' },
+    { path: '/rooms', label: 'Rooms', icon: 'home' },
+    { path: '/tasks', label: 'Tasks', icon: 'tasks' },
     { path: '/achievements', label: 'Achievements', icon: 'achievements' },
+    { path: '/settings', label: 'Settings', icon: 'settings' },
 ];
 
 const getIconComponent = (iconName: string) => {
@@ -73,10 +80,12 @@ const getIconComponent = (iconName: string) => {
             return Home;
         case 'dashboard':
             return LayoutDashboard;
-        case 'calendar':
-            return Calendar;
+        case 'tasks':
+            return ListTodo;
         case 'achievements':
             return Trophy;
+        case 'settings':
+            return Settings;
         default:
             return Home;
     }
@@ -103,7 +112,10 @@ export const MainNav: React.FC<MainNavProps> = ({
             {/* Mobile: Logo + User Menu Row */}
             <div className="flex items-center justify-between lg:hidden">
                 {/* Logo */}
-                <div className="flex items-center gap-2">
+                <button
+                    onClick={() => onNavigate('/dashboard')}
+                    className="flex items-center gap-2"
+                >
                     <div className="text-2xl">🏡</div>
                     <Text
                         size="lg"
@@ -112,7 +124,7 @@ export const MainNav: React.FC<MainNavProps> = ({
                     >
                         Kasana
                     </Text>
-                </div>
+                </button>
 
                 {/* User Menu (Mobile) */}
                 <UserMenu user={currentUser} onAction={onUserAction} />
@@ -121,7 +133,10 @@ export const MainNav: React.FC<MainNavProps> = ({
             {/* Desktop: Logo + Nav Links */}
             <div className="hidden flex-col gap-4 lg:flex lg:flex-row lg:items-center">
                 {/* Logo (Desktop) */}
-                <div className="flex items-center gap-2">
+                <button
+                    onClick={() => onNavigate('/dashboard')}
+                    className="flex items-center gap-2"
+                >
                     <div className="text-2xl">🏡</div>
                     <Text
                         size="lg"
@@ -130,7 +145,7 @@ export const MainNav: React.FC<MainNavProps> = ({
                     >
                         Kasana
                     </Text>
-                </div>
+                </button>
 
                 {/* Nav Links */}
                 <div className="flex gap-1">

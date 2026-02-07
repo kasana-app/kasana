@@ -87,9 +87,9 @@ export const RoomsActive: Story = {
     },
 };
 
-export const ScheduleActive: Story = {
+export const TasksActive: Story = {
     args: {
-        currentPath: '/schedule',
+        currentPath: '/tasks',
         onNavigate: (path) => console.log('Navigate to:', path),
         households: [
             { id: '1', name: 'Home', memberCount: 4, isCurrent: true },
@@ -106,7 +106,7 @@ export const ScheduleActive: Story = {
     parameters: {
         docs: {
             description: {
-                story: 'Schedule nav link is active',
+                story: 'Tasks nav link is active',
             },
         },
     },
@@ -132,6 +132,31 @@ export const AchievementsActive: Story = {
         docs: {
             description: {
                 story: 'Achievements nav link is active',
+            },
+        },
+    },
+};
+
+export const SettingsActive: Story = {
+    args: {
+        currentPath: '/settings',
+        onNavigate: (path) => console.log('Navigate to:', path),
+        households: [
+            { id: '1', name: 'Home', memberCount: 2, isCurrent: true },
+        ],
+        onSwitchHousehold: (id) => console.log('Switch to household:', id),
+        onCreateHousehold: () => console.log('Create new household'),
+        currentUser: {
+            name: 'Alex Rivera',
+            email: 'alex@example.com',
+            initials: 'AR',
+        },
+        onUserAction: (action) => console.log('User action:', action),
+    },
+    parameters: {
+        docs: {
+            description: {
+                story: 'Settings nav link is active',
             },
         },
     },
