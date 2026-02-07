@@ -36,7 +36,7 @@ final readonly class UserController
 
         $createUserRequest->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        return to_route('onboarding.household-type.create');
     }
 
     public function destroy(DeleteUserRequest $deleteUserRequest, #[CurrentUser] User $user, DeleteUser $deleteUser): RedirectResponse

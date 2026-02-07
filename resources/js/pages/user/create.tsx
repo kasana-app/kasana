@@ -1,117 +1,146 @@
 import UserController from '@/actions/App/Http/Controllers/UserController';
-import { login } from '@/routes';
-import { Form, Head } from '@inertiajs/react';
-import { LoaderCircle } from 'lucide-react';
-
-import InputError from '@/components/input-error';
+import { Heading } from '@/components/atoms/Heading';
+import { Input } from '@/components/atoms/Input';
+import { Text } from '@/components/atoms/Text';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import AuthLayout from '@/layouts/auth-layout';
+import { login } from '@/routes';
+import { Form, Head } from '@inertiajs/react';
+import { ChevronLeft, LoaderCircle, Lock, Mail, User } from 'lucide-react';
 
 export default function Register() {
+    const handleBack = () => {
+        window.history.back();
+    };
+
     return (
-        <AuthLayout
-            title="Create an account"
-            description="Enter your details below to create your account"
-        >
+        <>
             <Head title="Register" />
-            <Form
-                {...UserController.store.form()}
-                resetOnSuccess={['password', 'password_confirmation']}
-                disableWhileProcessing
-                className="flex flex-col gap-6"
-            >
-                {({ processing, errors }) => (
-                    <>
-                        <div className="grid gap-6">
-                            <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
-                                <Input
-                                    id="name"
-                                    type="text"
-                                    required
-                                    autoFocus
-                                    tabIndex={1}
-                                    autoComplete="name"
-                                    name="name"
-                                    placeholder="Full name"
-                                />
-                                <InputError
-                                    message={errors.name}
-                                    className="mt-2"
-                                />
-                            </div>
-
-                            <div className="grid gap-2">
-                                <Label htmlFor="email">Email address</Label>
-                                <Input
-                                    id="email"
-                                    type="email"
-                                    required
-                                    tabIndex={2}
-                                    autoComplete="email"
-                                    name="email"
-                                    placeholder="email@example.com"
-                                />
-                                <InputError message={errors.email} />
-                            </div>
-
-                            <div className="grid gap-2">
-                                <Label htmlFor="password">Password</Label>
-                                <Input
-                                    id="password"
-                                    type="password"
-                                    required
-                                    tabIndex={3}
-                                    autoComplete="new-password"
-                                    name="password"
-                                    placeholder="Password"
-                                />
-                                <InputError message={errors.password} />
-                            </div>
-
-                            <div className="grid gap-2">
-                                <Label htmlFor="password_confirmation">
-                                    Confirm password
-                                </Label>
-                                <Input
-                                    id="password_confirmation"
-                                    type="password"
-                                    required
-                                    tabIndex={4}
-                                    autoComplete="new-password"
-                                    name="password_confirmation"
-                                    placeholder="Confirm password"
-                                />
-                                <InputError
-                                    message={errors.password_confirmation}
-                                />
-                            </div>
-
-                            <Button
-                                type="submit"
-                                className="mt-2 w-full"
-                                tabIndex={5}
-                                data-test="register-user-button"
-                            >
-                                {processing && (
-                                    <LoaderCircle className="h-4 w-4 animate-spin" />
-                                )}
+            <div className="flex min-h-svh flex-col items-center justify-center bg-stone-950 p-6 md:p-10">
+                <div className="flex min-h-svh w-full max-w-xl flex-col md:min-h-[600px]">
+                    {/* Header with back button */}
+                    <div className="mb-8 flex items-center gap-4">
+                        <button
+                            onClick={handleBack}
+                            className="-ml-2 p-2"
+                            type="button"
+                        >
+                            <ChevronLeft size={24} className="text-stone-400" />
+                        </button>
+                        <div>
+                            <Heading level={4} className="text-stone-100">
                                 Create account
-                            </Button>
+                            </Heading>
+                            <Text size="sm" className="text-stone-400">
+                                Start your journey to a cleaner home
+                            </Text>
                         </div>
+                    </div>
 
-                        <div className="text-center text-sm text-muted-foreground">
-                            Already have an account?{' '}
-                            <TextLink href={login()} tabIndex={6}>
-                                Log in
-                            </TextLink>
-                        </div>
-                    </>
-                )}
-            </Form>
-        </AuthLayout>
+                    {/* Form - with flex-1 to push button to bottom */}
+                    <Form
+                        {...UserController.store.form()}
+                        resetOnSuccess={['password', 'password_confirmation']}
+                        disableWhileProcessing
+                        className="flex flex-1 flex-col"
+                    >
+                        {({ processing, errors }) => (
+                            <>
+                                <div className="flex flex-col gap-4">
+                                    <Input
+                                        icon={User}
+                                        type="text"
+                                        name="name"
+                                        placeholder="Your name"
+                                        required
+                                        autoFocus
+                                        tabIndex={1}
+                                        autoComplete="name"
+                                        error={errors.name}
+                                    />
+
+                                    <Input
+                                        icon={Mail}
+                                        type="email"
+                                        name="email"
+                                        placeholder="Email address"
+                                        required
+                                        tabIndex={2}
+                                        autoComplete="email"
+                                        error={errors.email}
+                                    />
+
+                                    <Input
+                                        icon={Lock}
+                                        type="password"
+                                        name="password"
+                                        placeholder="Password (8+ characters)"
+                                        required
+                                        tabIndex={3}
+                                        autoComplete="new-password"
+                                        error={errors.password}
+                                    />
+
+                                    <Input
+                                        icon={Lock}
+                                        type="password"
+                                        name="password_confirmation"
+                                        placeholder="Confirm password"
+                                        required
+                                        tabIndex={4}
+                                        autoComplete="new-password"
+                                        error={errors.password_confirmation}
+                                    />
+                                </div>
+
+                                <div className="mt-auto space-y-4">
+                                    <Button
+                                        type="submit"
+                                        className="w-full"
+                                        tabIndex={5}
+                                        disabled={processing}
+                                        data-test="register-user-button"
+                                    >
+                                        {processing && (
+                                            <LoaderCircle className="h-4 w-4 animate-spin" />
+                                        )}
+                                        Create account
+                                    </Button>
+
+                                    <Text
+                                        size="xs"
+                                        className="text-center text-stone-500"
+                                    >
+                                        By creating an account, you agree to our{' '}
+                                        <span className="text-terracotta-400">
+                                            Terms
+                                        </span>{' '}
+                                        and{' '}
+                                        <span className="text-terracotta-400">
+                                            Privacy Policy
+                                        </span>
+                                    </Text>
+
+                                    <div className="text-center">
+                                        <Text
+                                            size="sm"
+                                            className="text-stone-400"
+                                        >
+                                            Already have an account?{' '}
+                                            <TextLink
+                                                href={login()}
+                                                tabIndex={6}
+                                            >
+                                                Log in
+                                            </TextLink>
+                                        </Text>
+                                    </div>
+                                </div>
+                            </>
+                        )}
+                    </Form>
+                </div>
+            </div>
+        </>
     );
 }

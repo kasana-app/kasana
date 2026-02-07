@@ -26,7 +26,7 @@ it('may register a new user', function (): void {
             'password_confirmation' => 'password1234',
         ]);
 
-    $response->assertRedirectToRoute('dashboard');
+    $response->assertRedirectToRoute('onboarding.household-type.create');
 
     $user = User::query()->where('email', 'test@example.com')->first();
 

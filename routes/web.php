@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Onboarding\HouseholdTypeController;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserEmailResetNotification;
@@ -84,4 +85,9 @@ Route::middleware('auth')->group(function (): void {
     // Session...
     Route::post('logout', [SessionController::class, 'destroy'])
         ->name('logout');
+});
+
+Route::middleware(['auth'])->prefix('onboarding')->name('onboarding.')->group(function (): void {
+    Route::get('household-type', [HouseholdTypeController::class, 'create'])
+        ->name('household-type.create');
 });
