@@ -168,7 +168,6 @@ test('users relationship includes pivot data',
         $inviter = User::factory()->createQuietly();
 
         $household->users()->attach($user->id, [
-            'id' => (string) Illuminate\Support\Str::uuid(),
             'role' => HouseholdRole::Member->value,
             'joined_at' => now(),
             'invited_by' => $inviter->id,
@@ -178,7 +177,7 @@ test('users relationship includes pivot data',
 
         expect($household->users)->toHaveCount(1)
             ->and($household->users->first()->pivot)->not->toBeNull()
-            ->and($household->users->first()->pivot->role)->toBe(HouseholdRole::Member->value)
+            ->and($household->users->first()->pivot->role)->toBe(HouseholdRole::Member)
             ->and($household->users->first()->pivot->joined_at)->not->toBeNull()
             ->and($household->users->first()->pivot->invited_by)->toBe($inviter->id);
     }
@@ -200,19 +199,16 @@ test('filters users by role correctly',
         $cleaner = User::factory()->createQuietly();
 
         $household->users()->attach($owner->id, [
-            'id' => (string) Illuminate\Support\Str::uuid(),
             'role' => HouseholdRole::Owner->value,
             'joined_at' => now(),
         ]);
 
         $household->users()->attach($member->id, [
-            'id' => (string) Illuminate\Support\Str::uuid(),
             'role' => HouseholdRole::Member->value,
             'joined_at' => now(),
         ]);
 
         $household->users()->attach($cleaner->id, [
-            'id' => (string) Illuminate\Support\Str::uuid(),
             'role' => HouseholdRole::Cleaner->value,
             'joined_at' => now(),
         ]);

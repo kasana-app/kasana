@@ -69,7 +69,6 @@ test('households relationship includes pivot data',
         $household = Household::factory()->createQuietly();
 
         $user->households()->attach($household->id, [
-            'id' => (string) Illuminate\Support\Str::uuid(),
             'role' => HouseholdRole::Member->value,
             'joined_at' => now(),
             'invited_by' => $inviter->id,
@@ -85,7 +84,7 @@ test('households relationship includes pivot data',
             ->and($user->households->first()->pivot)
             ->not->toBeNull()
             ->and($user->households->first()->pivot->role)
-            ->toBe(HouseholdRole::Member->value)
+            ->toBe(HouseholdRole::Member)
             ->and($user->households->first()->pivot->joined_at)
             ->not->toBeNull()
             ->and($user->households->first()->pivot->invited_by)
@@ -140,19 +139,16 @@ test('can belong to multiple households',
         $household3 = Household::factory()->createQuietly();
 
         $user->households()->attach($household1->id, [
-            'id' => (string) Illuminate\Support\Str::uuid(),
             'role' => HouseholdRole::Owner->value,
             'joined_at' => now(),
         ]);
 
         $user->households()->attach($household2->id, [
-            'id' => (string) Illuminate\Support\Str::uuid(),
             'role' => HouseholdRole::Member->value,
             'joined_at' => now(),
         ]);
 
         $user->households()->attach($household3->id, [
-            'id' => (string) Illuminate\Support\Str::uuid(),
             'role' => HouseholdRole::Cleaner->value,
             'joined_at' => now(),
         ]);
@@ -228,6 +224,7 @@ test('to array excludes hidden fields',
                 'email',
                 'email_verified_at',
                 'two_factor_confirmed_at',
+                'active_household_id',
             ]);
     }
 );
@@ -259,8 +256,8 @@ test('checks if user has oauth provider',
             'provider_id' => 'google-123',
         ]);
 
-        expect($user->hasOAuthProvider(SocialAuthProvider::Google->value))->toBeTrue()
-            ->and($user->hasOAuthProvider(SocialAuthProvider::Apple->value))->toBeFalse();
+        expect($user->oauthProviders()->where('provider', SocialAuthProvider::Google->value)->exists())->toBeTrue()
+            ->and($user->oauthProviders()->where('provider', SocialAuthProvider::Apple->value)->exists())->toBeFalse();
     }
 );
 
@@ -278,14 +275,18 @@ test('gets oauth provider for user',
             'provider_id' => 'google-456',
         ]);
 
-        $oauthProvider = $user->getOAuthProvider(SocialAuthProvider::Google->value);
+        $oauthProvider = $user->oauthProviders()
+            ->where('provider', SocialAuthProvider::Google->value)
+            ->first();
 
         expect($oauthProvider)
             ->toBeInstanceOf(OAuthProvider::class)
             ->and($oauthProvider->provider_id)->toBe('google-456')
             ->and($oauthProvider->provider)->toBe(SocialAuthProvider::Google->value);
 
-        $nonExistent = $user->getOAuthProvider(SocialAuthProvider::Apple->value);
+        $nonExistent = $user->oauthProviders()
+            ->where('provider', SocialAuthProvider::Apple->value)
+            ->first();
 
         expect($nonExistent)->toBeNull();
     }

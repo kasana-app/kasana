@@ -6,6 +6,7 @@ use Rector\Caching\ValueObject\Storage\FileCacheStorage;
 use Rector\Config\RectorConfig;
 use Rector\Naming\Rector\ClassMethod\RenameParamToMatchTypeRector;
 use Rector\Php83\Rector\ClassMethod\AddOverrideAttributeToOverriddenMethodsRector;
+use RectorLaravel\Rector\Class_\AddHasFactoryToModelsRector;
 use RectorLaravel\Rector\ClassMethod\MakeModelAttributesAndScopesProtectedRector;
 use RectorLaravel\Set\LaravelSetList;
 use RectorLaravel\Set\LaravelSetProvider;
@@ -44,6 +45,9 @@ return RectorConfig::configure()
         RenameParamToMatchTypeRector::class => [
             __DIR__.'/app/Filament/*',
         ],
+        AddHasFactoryToModelsRector::class => [
+            __DIR__.'/app/Models/*',
+        ],
     ])
     ->withPreparedSets(
         deadCode: true,
@@ -52,6 +56,7 @@ return RectorConfig::configure()
         privatization: true,
         naming: true,
         earlyReturn: true,
-        strictBooleans: true
     )
-    ->withPhpSets();
+    ->withPhpSets(
+        php84: true
+    );

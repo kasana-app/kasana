@@ -1,6 +1,7 @@
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
+import { HouseholdSwitcher } from '@/components/organisms/HouseholdSwitcher';
 import {
     Sidebar,
     SidebarContent,
@@ -10,6 +11,7 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
+import { useHousehold } from '@/hooks/use-household';
 import { dashboard } from '@/routes';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
@@ -38,6 +40,16 @@ const footerNavItems: NavItem[] = [
 ];
 
 export function AppSidebar() {
+    const { households, switchHousehold, createHousehold } = useHousehold();
+
+    // Transform households data to match HouseholdSwitcher interface
+    const householdSwitcherData = households.map((h) => ({
+        id: h.id,
+        name: h.name,
+        memberCount: h.memberCount,
+        isCurrent: h.isCurrent ?? false,
+    }));
+
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>
@@ -50,6 +62,16 @@ export function AppSidebar() {
                         </SidebarMenuButton>
                     </SidebarMenuItem>
                 </SidebarMenu>
+
+                {householdSwitcherData.length > 0 && (
+                    <div className="px-2 pt-2">
+                        <HouseholdSwitcher
+                            households={householdSwitcherData}
+                            onSwitch={switchHousehold}
+                            onCreateNew={createHousehold}
+                        />
+                    </div>
+                )}
             </SidebarHeader>
 
             <SidebarContent>

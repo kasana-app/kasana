@@ -75,7 +75,7 @@ test('attaches user to household with correct role',
 
         $pivot = $household->users->first()->pivot;
 
-        expect($pivot->role)->toBe($invite->role->value);
+        expect($pivot->role)->toBe($invite->role);
     }
 );
 
@@ -85,7 +85,9 @@ test('records who invited the user',
      */
     function (): void {
         /** @var HouseholdInvite $invite */
-        $invite = HouseholdInvite::factory()->pending()->createQuietly();
+        $invite = HouseholdInvite::factory()
+            ->pending()
+            ->createQuietly();
 
         /** @var User $user */
         $user = User::factory()->createQuietly();

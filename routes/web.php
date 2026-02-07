@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\HouseholdSelectorController;
 use App\Http\Controllers\Onboarding\HouseholdTypeController;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\SocialAuthCallbackController;
@@ -18,11 +19,21 @@ use Inertia\Inertia;
 
 Route::get('/', fn () => Inertia::render('welcome'))->name('home');
 
-Route::middleware(['auth', 'verified'])->group(function (): void {
+Route::middleware(['auth', 'verified', 'household-required'])->group(function (): void {
     Route::get('dashboard', fn () => Inertia::render('dashboard'))->name('dashboard');
+    Route::get('rooms', fn () => Inertia::render('rooms'))->name('rooms');
+    Route::get('tasks', fn () => Inertia::render('tasks'))->name('tasks');
+    Route::get('achievements', fn () => Inertia::render('achievements'))->name('achievements');
+    Route::get('household', fn () => Inertia::render('household'))->name('household');
 });
 
 Route::middleware('auth')->group(function (): void {
+    // Household Selection...
+    Route::get('households/select', [HouseholdSelectorController::class, 'index'])
+        ->name('households.select');
+    Route::patch('households/switch', [HouseholdSelectorController::class, 'update'])
+        ->name('households.switch');
+
     // User...
     Route::delete('user', [UserController::class, 'destroy'])->name('user.destroy');
 

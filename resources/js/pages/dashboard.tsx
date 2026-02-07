@@ -1,36 +1,65 @@
-import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
-import AppLayout from '@/layouts/app-layout';
-import { dashboard } from '@/routes';
-import { type BreadcrumbItem } from '@/types';
+import KasanaAppLayout from '@/layouts/kasana-app-layout';
 import { Head } from '@inertiajs/react';
-
-const breadcrumbs: BreadcrumbItem[] = [
-    {
-        title: 'Dashboard',
-        href: dashboard().url,
-    },
-];
 
 export default function Dashboard() {
     return (
-        <AppLayout breadcrumbs={breadcrumbs}>
+        <>
             <Head title="Dashboard" />
-            <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-                    <div className="border-sidebar-border/70 dark:border-sidebar-border relative aspect-video overflow-hidden rounded-xl border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
+            <KasanaAppLayout title="Dashboard" variant="horizontal">
+                <div className="space-y-6">
+                    <div>
+                        <h1 className="text-3xl font-bold text-white">
+                            Dashboard
+                        </h1>
+                        <p className="mt-2 text-stone-400">
+                            Welcome back! Here's your household overview
+                        </p>
                     </div>
-                    <div className="border-sidebar-border/70 dark:border-sidebar-border relative aspect-video overflow-hidden rounded-xl border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
+
+                    {/* Stats Grid */}
+                    <div className="grid gap-4 md:grid-cols-3">
+                        <div className="rounded-lg border border-stone-800 bg-stone-900 p-6">
+                            <div className="text-sm font-medium text-stone-400">
+                                Tasks Completed
+                            </div>
+                            <div className="mt-2 text-3xl font-bold text-white">
+                                0
+                            </div>
+                        </div>
+                        <div className="rounded-lg border border-stone-800 bg-stone-900 p-6">
+                            <div className="text-sm font-medium text-stone-400">
+                                Active Rooms
+                            </div>
+                            <div className="mt-2 text-3xl font-bold text-white">
+                                0
+                            </div>
+                        </div>
+                        <div className="rounded-lg border border-stone-800 bg-stone-900 p-6">
+                            <div className="text-sm font-medium text-stone-400">
+                                Achievements
+                            </div>
+                            <div className="mt-2 text-3xl font-bold text-white">
+                                0
+                            </div>
+                        </div>
                     </div>
-                    <div className="border-sidebar-border/70 dark:border-sidebar-border relative aspect-video overflow-hidden rounded-xl border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
+
+                    {/* Main Content */}
+                    <div className="rounded-lg border border-stone-800 bg-stone-900 p-12 text-center">
+                        <div className="mx-auto max-w-md space-y-4">
+                            <div className="text-6xl">🏡</div>
+                            <h2 className="text-xl font-semibold text-white">
+                                Welcome to Kasana
+                            </h2>
+                            <p className="text-stone-400">
+                                Your household management system is ready. Get
+                                started by creating tasks and organizing your
+                                rooms.
+                            </p>
+                        </div>
                     </div>
                 </div>
-                <div className="border-sidebar-border/70 dark:border-sidebar-border relative min-h-[100vh] flex-1 overflow-hidden rounded-xl border md:min-h-min">
-                    <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                </div>
-            </div>
-        </AppLayout>
+            </KasanaAppLayout>
+        </>
     );
 }

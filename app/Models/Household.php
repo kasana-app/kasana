@@ -59,17 +59,18 @@ final class Household extends Model
     }
 
     /**
-     * @return BelongsToMany<User, $this>
+     * @return BelongsToMany<User, $this, HouseholdUser>
      */
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class)
+            ->using(HouseholdUser::class)
             ->withPivot('role', 'joined_at', 'invited_by')
             ->withTimestamps();
     }
 
     /**
-     * @return BelongsToMany<User, $this>
+     * @return BelongsToMany<User, $this, HouseholdUser>
      */
     public function owners(): BelongsToMany
     {
@@ -77,7 +78,7 @@ final class Household extends Model
     }
 
     /**
-     * @return BelongsToMany<User, $this>
+     * @return BelongsToMany<User, $this, HouseholdUser>
      */
     public function members(): BelongsToMany
     {
@@ -85,7 +86,7 @@ final class Household extends Model
     }
 
     /**
-     * @return BelongsToMany<User, $this>
+     * @return BelongsToMany<User, $this, HouseholdUser>
      */
     public function cleaners(): BelongsToMany
     {
@@ -93,7 +94,7 @@ final class Household extends Model
     }
 
     /**
-     * @return BelongsToMany<User, $this>
+     * @return BelongsToMany<User, $this, HouseholdUser>
      */
     public function propertyManagers(): BelongsToMany
     {
@@ -101,7 +102,7 @@ final class Household extends Model
     }
 
     /**
-     * @return BelongsToMany<User, $this>
+     * @return BelongsToMany<User, $this, HouseholdUser>
      */
     public function admins(): BelongsToMany
     {

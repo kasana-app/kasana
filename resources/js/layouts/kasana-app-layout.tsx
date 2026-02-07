@@ -4,6 +4,7 @@ import { type Household } from '@/components/organisms/HouseholdSwitcher';
 import { MainNav } from '@/components/organisms/MainNav';
 import { MainNavHorizontal } from '@/components/organisms/MainNavHorizontal';
 import { MobileHeader } from '@/components/organisms/MobileHeader';
+import { useHousehold } from '@/hooks/use-household';
 import { useKasanaNavigation } from '@/hooks/use-kasana-navigation';
 import { type User } from '@/types';
 import { router, usePage } from '@inertiajs/react';
@@ -127,7 +128,17 @@ function KasanaAppLayoutConnected({
 }: Omit<KasanaAppLayoutProps, 'user' | 'currentPath'>) {
     const { props } = usePage<{ auth: { user: User } }>();
     const { currentPath, navigate } = useKasanaNavigation();
+    const { households, currentHouseholdId, switchHousehold, createHousehold } =
+        useHousehold();
     const user = getUserWithInitials(props.auth.user);
+
+    // Transform households to ensure isCurrent is always a boolean
+    const transformedHouseholds = households.map((h) => ({
+        id: h.id,
+        name: h.name,
+        memberCount: h.memberCount,
+        isCurrent: h.isCurrent ?? false,
+    }));
 
     return (
         <KasanaAppLayoutPresentation
@@ -139,6 +150,10 @@ function KasanaAppLayoutConnected({
             showFab={showFab}
             onFabClick={onFabClick}
             fabLabel={fabLabel}
+            households={transformedHouseholds}
+            currentHouseholdId={currentHouseholdId}
+            onSwitchHousehold={switchHousehold}
+            onCreateHousehold={createHousehold}
         >
             {children}
         </KasanaAppLayoutPresentation>
@@ -158,6 +173,10 @@ interface KasanaAppLayoutPresentationProps {
     showFab?: boolean;
     onFabClick?: () => void;
     fabLabel?: string;
+    households?: Household[];
+    currentHouseholdId?: string | null;
+    onSwitchHousehold?: (id: string) => void;
+    onCreateHousehold?: () => void;
 }
 
 function KasanaAppLayoutPresentation({
@@ -170,21 +189,29 @@ function KasanaAppLayoutPresentation({
     showFab,
     onFabClick,
     fabLabel = 'Add',
+    households = [],
+    currentHouseholdId = null,
+    onSwitchHousehold,
+    onCreateHousehold,
 }: KasanaAppLayoutPresentationProps) {
-    // Stub household data (until backend is ready)
-    const households = [] as Household[];
-    const currentHouseholdId = null as string | null;
-
     const switchHousehold = (id: string) => {
-        console.warn(
-            `[KasanaAppLayout] Household switching not implemented yet: ${id}`,
-        );
+        if (onSwitchHousehold) {
+            onSwitchHousehold(id);
+        } else {
+            console.warn(
+                `[KasanaAppLayout] Household switching not implemented yet: ${id}`,
+            );
+        }
     };
 
     const createHousehold = () => {
-        console.warn(
-            '[KasanaAppLayout] Household creation not implemented yet',
-        );
+        if (onCreateHousehold) {
+            onCreateHousehold();
+        } else {
+            console.warn(
+                '[KasanaAppLayout] Household creation not implemented yet',
+            );
+        }
     };
 
     /**

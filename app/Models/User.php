@@ -26,6 +26,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property-read string|null $remember_token
  * @property-read string|null $two_factor_secret
  * @property-read string|null $two_factor_recovery_codes
+ * @property-read string|null $active_household_id
  * @property-read CarbonInterface|null $two_factor_confirmed_at
  * @property-read CarbonInterface $created_at
  * @property-read CarbonInterface $updated_at
@@ -71,11 +72,12 @@ final class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
-     * @return BelongsToMany<Household, $this>
+     * @return BelongsToMany<Household, $this, HouseholdUser>
      */
     public function households(): BelongsToMany
     {
         return $this->belongsToMany(Household::class)
+            ->using(HouseholdUser::class)
             ->withPivot('role', 'joined_at', 'invited_by')
             ->withTimestamps();
     }
@@ -94,20 +96,5 @@ final class User extends Authenticatable implements MustVerifyEmail
     public function oauthProviders(): HasMany
     {
         return $this->hasMany(OAuthProvider::class);
-    }
-
-    public function hasOAuthProvider(string $provider): bool
-    {
-        return $this->oauthProviders()
-            ->where('provider', $provider)
-            ->exists();
-    }
-
-    public function getOAuthProvider(string $provider): ?OAuthProvider
-    {
-        /** @var OAuthProvider|null */
-        return $this->oauthProviders()
-            ->where('provider', $provider)
-            ->first();
     }
 }

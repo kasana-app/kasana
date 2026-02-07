@@ -85,26 +85,25 @@ export const HouseholdSwitcher: React.FC<HouseholdSwitcherProps> = ({
             <button
                 onClick={() => setIsOpen(!isOpen)}
                 className={cn(
-                    'flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3',
-                    'border border-stone-200/60 bg-white shadow-sm',
-                    'dark:border-stone-700/50 dark:bg-stone-800 dark:shadow-none',
+                    'flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2',
+                    'border border-stone-200/60 bg-white',
+                    'dark:border-stone-700/50 dark:bg-stone-800',
                     'transition-all duration-200',
-                    'hover:border-stone-300/80 hover:shadow-md',
-                    'dark:hover:border-stone-600/60 dark:hover:shadow-none',
+                    'hover:bg-stone-50 dark:hover:bg-stone-700/50',
                     'focus:ring-2 focus:ring-terracotta-400 focus:ring-offset-2 focus:outline-none',
                     'dark:focus:ring-offset-stone-900',
                 )}
             >
                 {/* Current Household Info */}
-                <div className="flex flex-1 items-center gap-3">
-                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-stone-100 to-stone-200 text-xl dark:from-stone-700 dark:to-stone-800">
+                <div className="flex flex-1 items-center gap-2 overflow-hidden">
+                    <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-stone-100 to-stone-200 text-lg dark:from-stone-700 dark:to-stone-800">
                         🏠
                     </div>
-                    <div className="flex-1 text-left">
+                    <div className="flex-1 overflow-hidden text-left">
                         <Text
                             size="sm"
                             weight="medium"
-                            className="text-stone-900 dark:text-stone-100"
+                            className="truncate text-stone-900 dark:text-stone-100"
                         >
                             {currentHousehold?.name || 'Select Household'}
                         </Text>
@@ -112,7 +111,7 @@ export const HouseholdSwitcher: React.FC<HouseholdSwitcherProps> = ({
                             <Text
                                 size="xs"
                                 variant="muted"
-                                className="text-stone-500 dark:text-stone-400"
+                                className="truncate text-stone-500 dark:text-stone-400"
                             >
                                 {currentHousehold.memberCount}{' '}
                                 {currentHousehold.memberCount === 1
@@ -180,7 +179,7 @@ export const HouseholdSwitcher: React.FC<HouseholdSwitcherProps> = ({
                                             handleSwitch(household.id)
                                         }
                                         className={cn(
-                                            'flex w-full items-center gap-3 px-4 py-3',
+                                            'flex w-full items-center gap-2 px-3 py-2',
                                             'transition-colors duration-150',
                                             index === 0 && 'rounded-t-[0.7rem]',
                                             household.isCurrent
@@ -188,7 +187,7 @@ export const HouseholdSwitcher: React.FC<HouseholdSwitcherProps> = ({
                                                 : 'hover:bg-stone-50 dark:hover:bg-stone-700/50',
                                         )}
                                     >
-                                        <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-stone-100 to-stone-200 text-xl dark:from-stone-700 dark:to-stone-800">
+                                        <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-stone-100 to-stone-200 text-lg dark:from-stone-700 dark:to-stone-800">
                                             🏠
                                         </div>
                                         <div className="flex-1 text-left">
@@ -233,9 +232,9 @@ export const HouseholdSwitcher: React.FC<HouseholdSwitcherProps> = ({
                             {/* Create New Button */}
                             <button
                                 onClick={handleCreateNew}
-                                className="flex w-full items-center gap-3 rounded-b-xl px-4 py-3 transition-colors duration-150 hover:bg-stone-50 dark:hover:bg-stone-700/50"
+                                className="flex w-full items-center gap-2 rounded-b-xl px-3 py-2 transition-colors duration-150 hover:bg-stone-50 dark:hover:bg-stone-700/50"
                             >
-                                <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-terracotta-100 to-terracotta-200 dark:from-terracotta-700/50 dark:to-terracotta-600/50">
+                                <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-terracotta-100 to-terracotta-200 dark:from-terracotta-700/50 dark:to-terracotta-600/50">
                                     <Icon
                                         icon={Plus}
                                         size="sm"

@@ -8,7 +8,6 @@ use App\Enums\InviteStatus;
 use App\Models\HouseholdInvite;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 final readonly class AcceptHouseholdInvite
 {
@@ -23,7 +22,6 @@ final readonly class AcceptHouseholdInvite
 
             // Attach user to household with the invited role
             $householdInvite->household->users()->attach($user->id, [
-                'id' => Str::uuid()->toString(),
                 'role' => $householdInvite->role,
                 'joined_at' => now(),
                 'invited_by' => $householdInvite->invited_by,

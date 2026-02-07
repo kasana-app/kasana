@@ -11,7 +11,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('household_user', function (Blueprint $blueprint): void {
-            $blueprint->uuid('id')->primary();
             $blueprint->timestamps();
             $blueprint->foreignUuid('user_id')->constrained();
             $blueprint->foreignUuid('household_id')->constrained();
@@ -19,7 +18,7 @@ return new class extends Migration
             $blueprint->timestamp('joined_at');
             $blueprint->foreignUuid('invited_by')->nullable()->constrained('users');
 
-            $blueprint->unique(['user_id', 'household_id']);
+            $blueprint->primary(['user_id', 'household_id']);
         });
     }
 };

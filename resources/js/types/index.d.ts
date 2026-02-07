@@ -10,6 +10,16 @@ export interface BreadcrumbItem {
     href: string;
 }
 
+export interface Household {
+    id: string;
+    name: string;
+    type: string;
+    role: string;
+    role_label: string;
+    memberCount: number;
+    isCurrent?: boolean;
+}
+
 export interface NavGroup {
     title: string;
     items: NavItem[];
@@ -27,6 +37,8 @@ export interface SharedData {
     quote: { message: string; author: string };
     auth: Auth;
     sidebarOpen: boolean;
+    household: Household | null;
+    households: Household[];
     [key: string]: unknown;
 }
 

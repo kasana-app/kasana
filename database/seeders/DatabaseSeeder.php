@@ -11,6 +11,8 @@ final class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+            UserSeeder::class,
+            HouseholdSeeder::class,
             TaskTemplateSeeder::class,
         ]);
     }

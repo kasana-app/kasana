@@ -1,10 +1,10 @@
+import type { SharedData } from '@/types';
+import { router, usePage } from '@inertiajs/react';
+
 /**
- * Household Management Hook (STUB)
+ * Household Management Hook
  *
  * Provides household switching and management utilities.
- *
- * ⚠️ STUB IMPLEMENTATION - Backend not ready yet
- * This hook returns empty data until the household system is implemented.
  *
  * @example
  * ```tsx
@@ -15,42 +15,38 @@
  * }
  * ```
  */
-
-export interface Household {
-    id: string;
-    name: string;
-    role: 'owner' | 'admin' | 'member';
-}
-
 export function useHousehold() {
+    const { household, households } = usePage<SharedData>().props;
+
     /**
      * Switch to a different household
      * @param id - Household ID to switch to
      */
     const switchHousehold = (id: string) => {
-        console.warn(
-            `[useHousehold] Household switching not implemented yet. Attempted to switch to: ${id}`,
+        router.patch(
+            '/households/switch',
+            { household_id: id },
+            {
+                preserveState: false,
+                preserveScroll: true,
+            },
         );
-        // TODO: Implement when backend is ready
-        // router.post('/household/switch', { household_id: id });
     };
 
     /**
      * Create a new household
      */
     const createHousehold = () => {
-        console.warn('[useHousehold] Household creation not implemented yet.');
-        // TODO: Implement when backend is ready
-        // router.visit('/household/create');
+        router.visit('/onboarding/household-type');
     };
 
     return {
         /** List of all households the user belongs to */
-        households: [] as Household[],
+        households,
         /** ID of the currently active household */
-        currentHouseholdId: null as string | null,
+        currentHouseholdId: household?.id ?? null,
         /** Currently active household object */
-        currentHousehold: null as Household | null,
+        currentHousehold: household,
         /** Switch to a different household */
         switchHousehold,
         /** Create a new household */
