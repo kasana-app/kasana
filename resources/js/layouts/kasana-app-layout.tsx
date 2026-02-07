@@ -2,6 +2,7 @@ import { FloatingActionButton } from '@/components/molecules/FloatingActionButto
 import { BottomTabBar } from '@/components/organisms/BottomTabBar';
 import { type Household } from '@/components/organisms/HouseholdSwitcher';
 import { MainNav } from '@/components/organisms/MainNav';
+import { MainNavHorizontal } from '@/components/organisms/MainNavHorizontal';
 import { MobileHeader } from '@/components/organisms/MobileHeader';
 import { useKasanaNavigation } from '@/hooks/use-kasana-navigation';
 import { type User } from '@/types';
@@ -165,6 +166,7 @@ function KasanaAppLayoutPresentation({
     navigate,
     user,
     title,
+    variant,
     showFab,
     onFabClick,
     fabLabel = 'Add',
@@ -202,51 +204,96 @@ function KasanaAppLayoutPresentation({
         }
     };
 
-    return (
-        <div className="flex min-h-screen w-full bg-stone-950">
-            {/* Desktop Navigation - Left Sidebar */}
-            <MainNav
-                currentPath={currentPath}
-                onNavigate={navigate}
-                households={households}
-                onSwitchHousehold={switchHousehold}
-                onCreateHousehold={createHousehold}
-                currentUser={user}
-                onUserAction={handleUserAction}
-                className="hidden lg:flex"
-            />
-
-            {/* Main Content Area */}
-            <div className="flex flex-1 flex-col">
-                {/* Mobile Header */}
-                <MobileHeader
-                    title={title}
-                    currentUser={user}
-                    households={households}
-                    currentHouseholdId={currentHouseholdId || undefined}
-                    onSwitchHousehold={switchHousehold}
-                    onUserAction={handleUserAction}
-                    className="lg:hidden"
-                />
-
-                {/* Page Content */}
-                <main className="flex-1 overflow-x-hidden">{children}</main>
-
-                {/* Mobile Bottom Navigation */}
-                <BottomTabBar
+    // Sidebar variant (vertical sidebar on desktop)
+    if (variant === 'sidebar') {
+        return (
+            <div className="flex min-h-screen w-full bg-stone-950">
+                {/* Desktop Navigation - Left Sidebar */}
+                <MainNav
                     currentPath={currentPath}
                     onNavigate={navigate}
-                    className="lg:hidden"
+                    households={households}
+                    onSwitchHousehold={switchHousehold}
+                    onCreateHousehold={createHousehold}
+                    currentUser={user}
+                    onUserAction={handleUserAction}
+                    className="hidden lg:flex"
                 />
 
-                {/* Floating Action Button (Mobile Only) */}
-                {showFab && onFabClick && (
-                    <FloatingActionButton
-                        onClick={onFabClick}
-                        label={fabLabel}
+                {/* Main Content Area */}
+                <div className="flex flex-1 flex-col">
+                    {/* Mobile Header */}
+                    <MobileHeader
+                        title={title}
+                        currentUser={user}
+                        households={households}
+                        currentHouseholdId={currentHouseholdId || undefined}
+                        onSwitchHousehold={switchHousehold}
+                        onUserAction={handleUserAction}
+                        className="lg:hidden"
                     />
-                )}
+
+                    {/* Page Content */}
+                    <main className="flex-1 overflow-x-hidden">{children}</main>
+
+                    {/* Mobile Bottom Navigation */}
+                    <BottomTabBar
+                        currentPath={currentPath}
+                        onNavigate={navigate}
+                        className="lg:hidden"
+                    />
+
+                    {/* Floating Action Button (Mobile Only) */}
+                    {showFab && onFabClick && (
+                        <FloatingActionButton
+                            onClick={onFabClick}
+                            label={fabLabel}
+                        />
+                    )}
+                </div>
             </div>
+        );
+    }
+
+    // Horizontal variant (horizontal nav on desktop, max-width 7xl)
+    return (
+        <div className="min-h-screen w-full bg-stone-950">
+            {/* Desktop Navigation - Horizontal Top Bar */}
+            <MainNavHorizontal
+                currentPath={currentPath}
+                onNavigate={navigate}
+                currentUser={user}
+                onUserAction={handleUserAction}
+                className="hidden lg:block"
+            />
+
+            {/* Mobile Header */}
+            <MobileHeader
+                title={title}
+                currentUser={user}
+                households={households}
+                currentHouseholdId={currentHouseholdId || undefined}
+                onSwitchHousehold={switchHousehold}
+                onUserAction={handleUserAction}
+                className="lg:hidden"
+            />
+
+            {/* Main Content - Max Width Container */}
+            <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+                {children}
+            </main>
+
+            {/* Mobile Bottom Navigation */}
+            <BottomTabBar
+                currentPath={currentPath}
+                onNavigate={navigate}
+                className="lg:hidden"
+            />
+
+            {/* Floating Action Button (Mobile Only) */}
+            {showFab && onFabClick && (
+                <FloatingActionButton onClick={onFabClick} label={fabLabel} />
+            )}
         </div>
     );
 }

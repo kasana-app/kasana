@@ -308,14 +308,17 @@ export const TabletView: Story = {
     },
 };
 
-export const DesktopView: Story = {
+export const DesktopSidebar: Story = {
     args: {
         title: 'Dashboard',
         user: mockUser,
         currentPath: '/dashboard',
+        variant: 'sidebar',
         children: (
             <div className="space-y-6 p-6">
-                <h2 className="text-xl font-bold text-white">Desktop Layout</h2>
+                <h2 className="text-xl font-bold text-white">
+                    Desktop Sidebar Layout
+                </h2>
                 <p className="text-stone-400">Shows MainNav sidebar on left</p>
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     {[...Array(9)].map((_, i) => (
@@ -335,7 +338,45 @@ export const DesktopView: Story = {
         },
         docs: {
             description: {
-                story: 'Desktop view with MainNav sidebar',
+                story: 'Desktop view with vertical sidebar navigation',
+            },
+        },
+    },
+};
+
+export const DesktopHorizontal: Story = {
+    args: {
+        title: 'Dashboard',
+        user: mockUser,
+        currentPath: '/dashboard',
+        variant: 'horizontal',
+        children: (
+            <div className="space-y-6">
+                <h2 className="text-xl font-bold text-white">
+                    Desktop Horizontal Layout
+                </h2>
+                <p className="text-stone-400">
+                    Shows horizontal nav with max-width 7xl container
+                </p>
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    {[...Array(9)].map((_, i) => (
+                        <div key={i} className="rounded-lg bg-stone-800 p-6">
+                            <div className="mb-4 h-6 w-32 rounded bg-stone-700"></div>
+                            <div className="mb-2 h-24 rounded bg-stone-700"></div>
+                            <div className="h-4 rounded bg-stone-700"></div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        ),
+    },
+    parameters: {
+        viewport: {
+            defaultViewport: 'desktop',
+        },
+        docs: {
+            description: {
+                story: 'Desktop view with horizontal navigation and max-width container',
             },
         },
     },
