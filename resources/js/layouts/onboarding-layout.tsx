@@ -14,7 +14,7 @@ export default function OnboardingLayout({
 }: PropsWithChildren<OnboardingLayoutProps>) {
     return (
         <div className="flex min-h-svh flex-col items-center justify-center bg-stone-950 p-6 md:p-10">
-            <div className="flex min-h-svh w-full max-w-xl flex-col md:min-h-[600px]">
+            <div className="flex min-h-svh w-full max-w-xl flex-col md:min-h-150">
                 {title && (
                     <div className="mb-8 space-y-2 text-center">
                         <Heading level={3} className="text-stone-100">

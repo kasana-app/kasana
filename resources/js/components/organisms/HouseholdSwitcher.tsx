@@ -1,15 +1,14 @@
+import { Icon, Text } from '@/components';
 import { cn } from '@/lib/utils';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ChevronDown, Plus } from 'lucide-react';
-import { useState } from 'react';
-import { Icon } from '../atoms/Icon';
-import { Text } from '../atoms/Text';
+import React, { useState } from 'react';
 
 /**
  * HouseholdSwitcher Component
  *
  * Dropdown menu for switching between user's households.
- * Shows current household, lists all households, and allows creating new ones.
+ * Shows the current household, lists all households, and allows creating new ones.
  *
  * Features:
  * - Current household display with member count
@@ -48,8 +47,12 @@ export interface HouseholdSwitcherProps {
     households: Household[];
     /** Switch household handler */
     onSwitch: (householdId: string) => void;
-    /** Create new household handler */
+    /** Create a new household handler */
     onCreateNew: () => void;
+    /** Dropdown direction */
+    dropdownDirection?: 'up' | 'down';
+    /** Dropdown alignment */
+    dropdownAlign?: 'left' | 'right';
     /** Additional className */
     className?: string;
 }
@@ -58,6 +61,8 @@ export const HouseholdSwitcher: React.FC<HouseholdSwitcherProps> = ({
     households,
     onSwitch,
     onCreateNew,
+    dropdownDirection = 'down',
+    dropdownAlign = 'left',
     className,
 }) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -144,14 +149,26 @@ export const HouseholdSwitcher: React.FC<HouseholdSwitcherProps> = ({
                         {/* Menu */}
                         <motion.div
                             className={cn(
-                                'absolute top-full right-0 left-0 z-20 mt-2',
+                                'absolute z-20',
+                                dropdownDirection === 'down'
+                                    ? 'top-full mt-2'
+                                    : 'bottom-full mb-2',
+                                dropdownAlign === 'left'
+                                    ? 'right-0 left-0'
+                                    : 'right-0 left-0',
                                 'rounded-xl border border-stone-200/60 bg-white shadow-lg',
                                 'dark:border-stone-700/50 dark:bg-stone-800 dark:shadow-none',
                                 'overflow-hidden',
                             )}
-                            initial={{ opacity: 0, y: -10 }}
+                            initial={{
+                                opacity: 0,
+                                y: dropdownDirection === 'down' ? -10 : 10,
+                            }}
                             animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -10 }}
+                            exit={{
+                                opacity: 0,
+                                y: dropdownDirection === 'down' ? -10 : 10,
+                            }}
                             transition={{ duration: 0.2 }}
                         >
                             {/* Household List */}

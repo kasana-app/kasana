@@ -31,7 +31,7 @@ import { type ReactNode } from 'react';
 export interface KasanaAppLayoutProps {
     /** Page content */
     children: ReactNode;
-    /** Page title (shown in mobile header) */
+    /** Page title (shown in the mobile header) */
     title?: string;
     /** Current user (optional - will use usePage if not provided) */
     user?: User;
@@ -262,6 +262,9 @@ function KasanaAppLayoutPresentation({
             <MainNavHorizontal
                 currentPath={currentPath}
                 onNavigate={navigate}
+                households={households}
+                onSwitchHousehold={switchHousehold}
+                onCreateHousehold={createHousehold}
                 currentUser={user}
                 onUserAction={handleUserAction}
                 className="hidden lg:block"

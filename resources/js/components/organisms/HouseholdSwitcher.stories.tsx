@@ -377,3 +377,73 @@ export const CustomWidth: Story = {
         },
     },
 };
+
+// ============================================================================
+// DROPDOWN DIRECTION & ALIGNMENT
+// ============================================================================
+
+export const DropdownUp: Story = {
+    render: (args) => (
+        <div className="flex h-96 items-end">
+            <div className="w-64">
+                <HouseholdSwitcher {...args} />
+            </div>
+        </div>
+    ),
+    args: {
+        households: [
+            { id: '1', name: 'Home', memberCount: 2, isCurrent: true },
+            { id: '2', name: 'Office', memberCount: 5, isCurrent: false },
+        ],
+        onSwitch: (id) => console.log('Switch to', id),
+        onCreateNew: () => console.log('Create new household'),
+        dropdownDirection: 'up',
+    },
+    parameters: {
+        docs: {
+            description: {
+                story: 'Dropdown opens upward (for sidebar footer positioning)',
+            },
+        },
+    },
+};
+
+export const SidebarFooter: Story = {
+    render: (args) => (
+        <div className="flex h-screen w-64 flex-col rounded-lg bg-stone-900 p-4">
+            <div className="mb-4 text-white">
+                <h2 className="text-lg font-bold">Sidebar</h2>
+                <p className="text-sm text-stone-400">Scroll to bottom</p>
+            </div>
+            <div className="flex-1"></div>
+            <HouseholdSwitcher {...args} />
+            <div className="mt-3 flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-stone-800">
+                <div className="h-10 w-10 rounded-full bg-terracotta-500"></div>
+                <div className="flex-1 text-white">
+                    <div className="text-sm font-medium">John Doe</div>
+                    <div className="text-xs text-stone-400">
+                        john@example.com
+                    </div>
+                </div>
+            </div>
+        </div>
+    ),
+    args: {
+        households: [
+            { id: '1', name: 'Home', memberCount: 2, isCurrent: true },
+            { id: '2', name: 'Office', memberCount: 5, isCurrent: false },
+        ],
+        onSwitch: (id) => console.log('Switch to', id),
+        onCreateNew: () => console.log('Create new household'),
+        dropdownDirection: 'up',
+        dropdownAlign: 'left',
+    },
+    parameters: {
+        layout: 'fullscreen',
+        docs: {
+            description: {
+                story: 'Sidebar footer use case: opens up, aligns left',
+            },
+        },
+    },
+};

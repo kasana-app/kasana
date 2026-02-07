@@ -194,6 +194,8 @@ export const MainNav: React.FC<MainNavProps> = ({
                         households={households}
                         onSwitch={onSwitchHousehold}
                         onCreateNew={onCreateHousehold}
+                        dropdownDirection="up"
+                        dropdownAlign="left"
                     />
                 </div>
 
