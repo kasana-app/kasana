@@ -21,16 +21,15 @@ namespace App\Actions;
 
 final readonly class CreateFavorite
 {
-public function \_\_construct(private FavoriteService $favorites)
-{
-//
-}
+    public function __construct(private FavoriteService $favorites)
+    {
+        //
+    }
 
     public function handle(User $user, string $favorite): bool
     {
         return $this->favorites->add($user, $favorite);
     }
-
 }
 ?>
 </code-snippet>
@@ -89,12 +88,10 @@ final class UserQuery
 
         return clone $this;
     }
-
 }
 </code-snippet>
 
 **Benefits:**
-
 1. **Constructor reserved for dependencies** - Can inject repositories, services, or other queries
 2. **Adapter pattern support** - Base queries can be injected and extended
 3. **Clear separation** - Construction vs initialization are distinct concerns
@@ -125,7 +122,7 @@ use Illuminate\Database\Eloquent\Collection;
 
 final class LeadQuery
 {
-private Builder $builder;
+    private Builder $builder;
 
     public function __invoke(): self
     {
@@ -174,7 +171,6 @@ private Builder $builder;
         /** @var Collection<int, Lead> */
         return $this->builder->get();
     }
-
 }
 </code-snippet>
 
@@ -193,7 +189,6 @@ final readonly class FindLeadByEmail
             ->byEmail($email)
             ->first();
     }
-
 }
 </code-snippet>
 
@@ -208,7 +203,7 @@ use Illuminate\Database\Query\Builder;
 
 final class DailyMetricsQuery
 {
-private Builder $builder;
+    private Builder $builder;
 
     public function __construct()
     {
@@ -238,7 +233,6 @@ private Builder $builder;
     {
         return (int) $this->builder->sum($column);
     }
-
 }
 </code-snippet>
 
@@ -253,9 +247,9 @@ use Illuminate\Database\Eloquent\Builder;
 
 final class NewUsersOfLastWeekQuery
 {
-public function \_\_construct(
-private UserQuery $userQuery,
-) {}
+    public function __construct(
+        private UserQuery $userQuery,
+    ) {}
 
     public function builder(): Builder
     {
@@ -268,7 +262,6 @@ private UserQuery $userQuery,
     {
         return $this->builder()->get();
     }
-
 }
 </code-snippet>
 
@@ -284,9 +277,9 @@ use Tests\Legacy\LegacyTestCase;
 
 final class LeadQueryTest extends LegacyTestCase
 {
-public function test_by_email_filters_correctly(): void
-{
-$query = new LeadQuery();
+    public function test_by_email_filters_correctly(): void
+    {
+        $query = new LeadQuery();
         $builder = ($query)()->byEmail('test@example.com')->builder();
 
         $wheres = $builder->getQuery()->wheres;
@@ -296,7 +289,6 @@ $query = new LeadQuery();
         expect($wheres[0]['column'])->toBe('email');
         expect($wheres[0]['value'])->toBe('test@example.com');
     }
-
 }
 </code-snippet>
 
@@ -335,82 +327,82 @@ $query = new LeadQuery();
 - Handle deletions explicitly in the application layer using Actions (cascading can lead to unintended data loss)
 - When modifying a column, MUST include ALL attributes previously defined, otherwise they will be dropped
 
-      <code-snippet name="Correct CREATE TABLE column order" lang="php">
-          Schema::create('users', function (Blueprint $table) {
-          $table->uuid()->primary;
-          $table->timestamps();
-          $table->string('name');
-          $table->string('email')->unique();
-          $table->boolean('is_active');
-          });
-      </code-snippet>
+    <code-snippet name="Correct CREATE TABLE column order" lang="php">
+        Schema::create('users', function (Blueprint $table) {
+        $table->uuid()->primary;
+        $table->timestamps();
+        $table->string('name');
+        $table->string('email')->unique();
+        $table->boolean('is_active');
+        });
+    </code-snippet>
 
-      <code-snippet name="Correct ALTER TABLE migration without after()" lang="php">
-          Schema::table('users', function (Blueprint $table) {
-          $table->string('phone')->nullable();
-          // ✅ CORRECT - no after() method for PostgreSQL compatibility
-          });
-      </code-snippet>
+    <code-snippet name="Correct ALTER TABLE migration without after()" lang="php">
+        Schema::table('users', function (Blueprint $table) {
+        $table->string('phone')->nullable();
+        // ✅ CORRECT - no after() method for PostgreSQL compatibility
+        });
+    </code-snippet>
 
-      <code-snippet name="Correct migration structure without down()" lang="php">
-          return new class extends Migration
-          {
-          public function up(): void
-          {
-          Schema::create('invitations', function (Blueprint $table) {
-          $table->id();
-          $table->timestamps();
-          $table->string('email');
-          $table->foreignIdFor(User::class, 'invited_by_id')->constrained('users');
-          $table->foreignIdFor(Role::class);
-          $table->timestamp('accepted_at')->nullable();
-          });
-          }
-          };
-      </code-snippet>
+    <code-snippet name="Correct migration structure without down()" lang="php">
+        return new class extends Migration
+        {
+        public function up(): void
+        {
+        Schema::create('invitations', function (Blueprint $table) {
+        $table->id();
+        $table->timestamps();
+        $table->string('email');
+        $table->foreignIdFor(User::class, 'invited_by_id')->constrained('users');
+        $table->foreignIdFor(Role::class);
+        $table->timestamp('accepted_at')->nullable();
+        });
+        }
+        };
+    </code-snippet>
 
-      <code-snippet name="CORRECT - Default in Model attributes" lang="php">
-          class User extends Model
-          {
-          protected $attributes = [
-          'is_active' => true, // ✅ Simple defaults belong here
-          ];
-          }
-      </code-snippet>
+    <code-snippet name="CORRECT - Default in Model attributes" lang="php">
+        class User extends Model
+        {
+        protected $attributes = [
+        'is_active' => true, // ✅ Simple defaults belong here
+        ];
+        }
+    </code-snippet>
 
-      <code-snippet name="CORRECT - Context-dependent default in Action" lang="php">
-          class CreateUser
-          {
-          public function handle(string $email, string $name, ?int $roleId = null): User
-          {
-          return User::query()->create([
-          'email' => $email,
-          'name' => $name,
-          'role_id' => $roleId ?? Role::query()->where('name', 'employee')->first()->id,
-          // ✅ Business logic belongs in Actions
-          ]);
-          }
-          }
-      </code-snippet>
+    <code-snippet name="CORRECT - Context-dependent default in Action" lang="php">
+        class CreateUser
+        {
+        public function handle(string $email, string $name, ?int $roleId = null): User
+        {
+        return User::query()->create([
+        'email' => $email,
+        'name' => $name,
+        'role_id' => $roleId ?? Role::query()->where('name', 'employee')->first()->id,
+        // ✅ Business logic belongs in Actions
+        ]);
+        }
+        }
+    </code-snippet>
 
-      <code-snippet name="Correct foreign keys without cascade" lang="php">
-          Schema::create('invitations', function (Blueprint $table) {
-          $table->id();
-          $table->timestamps();
-          $table->foreignIdFor(User::class, 'invited_by_id')->constrained('users');
-          // ✅ Explicit table name when column name differs
-          $table->foreignIdFor(Role::class);
-          // ✅ Auto-infers 'role_id' and 'roles' table
-          // ❌ NO ->onDelete('cascade') or ->onUpdate('cascade')
-          });
-      </code-snippet>
+    <code-snippet name="Correct foreign keys without cascade" lang="php">
+        Schema::create('invitations', function (Blueprint $table) {
+        $table->id();
+        $table->timestamps();
+        $table->foreignIdFor(User::class, 'invited_by_id')->constrained('users');
+        // ✅ Explicit table name when column name differs
+        $table->foreignIdFor(Role::class);
+        // ✅ Auto-infers 'role_id' and 'roles' table
+        // ❌ NO ->onDelete('cascade') or ->onUpdate('cascade')
+        });
+    </code-snippet>
 
-      <code-snippet name="Column modification preserving all attributes" lang="php">
-          Schema::table('users', function (Blueprint $table) {
-          $table->string('email')->unique()->nullable()->change();
-          // ✅ MUST include ALL previous attributes or they will be lost
-          });
-      </code-snippet>
+    <code-snippet name="Column modification preserving all attributes" lang="php">
+        Schema::table('users', function (Blueprint $table) {
+        $table->string('email')->unique()->nullable()->change();
+        // ✅ MUST include ALL previous attributes or they will be lost
+        });
+    </code-snippet>
 
 === .ai/general rules ===
 
@@ -419,16 +411,6 @@ $query = new LeadQuery();
 Kasana is a household operations management app that helps individuals and families organize cleaning schedules and chores. It uses AI to generate personalized cleaning plans during onboarding, making setup fast and frictionless.
 Domain: kasana.app
 Target audience: Singles, couples, families, roommates — anyone managing a shared or solo living space.
-
-## CRITICAL: Git Operations Policy
-
-- **NEVER commit or push without explicit user approval**
-- **ALWAYS ask before running `git commit` or `git push`**
-- Show the user what will be committed (use `git status` and `git diff --staged`)
-- Wait for confirmation before executing any git operations
-- Exception: The user may explicitly instruct you to "commit and push" in which case you should proceed
-
-## Code Guidelines
 
 - Don't include any superfluous PHP Annotations, except ones that start with `@` for typing variables.
 
@@ -449,7 +431,6 @@ Target audience: Singles, couples, families, roommates — anyone managing a sha
 ### Flat Test Organization
 
 **ALWAYS use flat structure** - NO nested subdirectories:
-
 - ✅ Correct: `tests/Unit/Actions/CreateLocationTest.php`
 - ❌ Wrong: `tests/Unit/Actions/Location/CreateLocationTest.php`
 - Exception: Organizing by type is allowed (Models/, Actions/, Enums/)
@@ -481,7 +462,6 @@ Target audience: Singles, couples, families, roommates — anyone managing a sha
     </code-snippet>
 
 **Why imperative mood?**
-
 - More concise and readable
 - Matches Pest/PHPUnit conventions
 - Focuses on behavior, not the subject
@@ -501,13 +481,13 @@ use App\Models\Household;
 use Illuminate\Validation\ValidationException;
 
 beforeEach(function (): void {
-$this->updateHousehold = app(UpdateHousehold::class);
+    $this->updateHousehold = app(UpdateHousehold::class);
 });
 
 test('updates organization with all fields', function (): void {
-/\*_ @var Household $household _/
-$household = Household::factory()
-->create();
+    /** @var Household $household */
+    $household = Household::factory()
+        ->create();
 
     $data = UpdateHouseholdData::from([
         'name' => 'New Name',
@@ -516,13 +496,11 @@ $household = Household::factory()
     $result = $this->updateHousehold->handle($organization, $data);
 
     expect($result->name)->toBe('New Name');
-
 });
 ?>
 </code-snippet>
 
 ❌ **WRONG - Don't use new:**
-
 ```php
 test('updates organization', function (): void {
 $action = new UpdateHousehold(); // ❌ Missing dependencies!
@@ -531,7 +509,6 @@ $action = new UpdateHousehold(); // ❌ Missing dependencies!
 ```
 
 ✅ **CORRECT - Use app() in beforeEach:**
-
 ```php
 beforeEach(function (): void {
 $this->updateHousehold = app(UpdateHousehold::class); // ✅ Container resolves dependencies
@@ -579,7 +556,6 @@ $this->updateHousehold = app(UpdateHousehold::class); // ✅ Container resolves 
     </code-snippet>
 
 **When NOT to use beforeEach:**
-
 - Data specific to a single test
 - Variations that differ per test
 - One-off test scenarios
@@ -604,7 +580,6 @@ expect($user->id)->toBeInt();
 ```
 
 **For `beforeEach` hooks:**
-
 ```php
 beforeEach(
 /**
@@ -617,7 +592,6 @@ $this->action = app(CreateOffice::class);
 ```
 
 **Why add @throws Throwable?**
-
 - Tests can throw exceptions (database errors, validation failures, etc.)
 - Makes exception handling explicit
 - Helps static analysis tools understand test behavior
@@ -630,19 +604,18 @@ $this->action = app(CreateOffice::class);
 - **Use `fresh()`** for records from migrations/seeders
 - **Pass data explicitly** - Don't rely on factory defaults in tests
 
-      <code-snippet name="Factory Usage in Tests" lang="php">
-          // Create models
-          /** @var User $user */
-          $user = User::factory()->createQuietly(['name' => 'Test']);
+    <code-snippet name="Factory Usage in Tests" lang="php">
+        // Create models
+        /** @var User $user */
+        $user = User::factory()->createQuietly(['name' => 'Test']);
 
-          // Retrieve seeded records
-          /** @var Role $role */
-          $role = Role::query()
-          ->where('name', 'employee')
-          ->first()
-          ?->fresh();
-
-      </code-snippet>
+        // Retrieve seeded records
+        /** @var Role $role */
+        $role = Role::query()
+        ->where('name', 'employee')
+        ->first()
+        ?->fresh();
+    </code-snippet>
 
 ### Assertions
 
@@ -650,14 +623,14 @@ $this->action = app(CreateOffice::class);
 - Use specific assertions: `assertOk()`, `assertForbidden()` not `assertStatus()`
 - **Import all classes** - Never use fully qualified names inline
 
-      <code-snippet name="Chained Expect" lang="php">
-          expect($result->name)
-          ->toBe('Test Name')
-          ->and($result->email)
-          ->toBe('test@example.com')
-          ->and($result->active)
-          ->toBeTrue();
-      </code-snippet>
+    <code-snippet name="Chained Expect" lang="php">
+        expect($result->name)
+        ->toBe('Test Name')
+        ->and($result->email)
+        ->toBe('test@example.com')
+        ->and($result->active)
+        ->toBeTrue();
+    </code-snippet>
 
 ## Exception Testing
 
@@ -672,7 +645,6 @@ $this->action = app(CreateOffice::class);
     </code-snippet>
 
 ❌ **WRONG - Don't wrap in expect():**
-
 ```php
 expect(fn() => CreateUserData::validateAndCreate([]))
 ->toThrow(ValidationException::class); // ❌
@@ -749,7 +721,6 @@ test('existing feature works', function (): void {
 ### Before Every Commit
 
 **ALWAYS run:**
-
 - `composer test:lint` to check code style
 - `composer test` to run the full test suite
 
@@ -768,6 +739,7 @@ This application is a Laravel application and its main Laravel ecosystems packag
 - laravel/fortify (FORTIFY) - v1
 - laravel/framework (LARAVEL) - v12
 - laravel/prompts (PROMPTS) - v0
+- laravel/socialite (SOCIALITE) - v5
 - laravel/wayfinder (WAYFINDER) - v0
 - larastan/larastan (LARASTAN) - v3
 - laravel/mcp (MCP) - v0
@@ -867,7 +839,7 @@ This project has domain-specific skills available. You MUST activate the relevan
 ## Constructors
 
 - Use PHP 8 constructor property promotion in `__construct()`.
-    - <code-snippet>public function \_\_construct(public GitHub $github) { }</code-snippet>
+    - <code-snippet>public function __construct(public GitHub $github) { }</code-snippet>
 - Do not allow empty `__construct()` methods with zero parameters unless the constructor is private.
 
 ## Type Declarations
@@ -1055,4 +1027,4 @@ Wayfinder generates TypeScript functions for Laravel routes. Import from `@/acti
 - Fortify is a headless authentication backend that provides authentication routes and controllers for Laravel applications.
 - IMPORTANT: Always use the `search-docs` tool for detailed Laravel Fortify patterns and documentation.
 - IMPORTANT: Activate `developing-with-fortify` skill when working with Fortify authentication features.
-  </laravel-boost-guidelines>
+</laravel-boost-guidelines>

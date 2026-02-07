@@ -13,6 +13,7 @@
         "inertiajs/inertia-laravel": "^2.0.19",
         "laravel/fortify": "^1.34.1",
         "laravel/framework": "^12.50.0",
+        "laravel/socialite": "^5.24",
         "laravel/tinker": "^2.11.0",
         "laravel/wayfinder": "^0.1.13",
         "league/flysystem-aws-s3-v3": "^3.31",

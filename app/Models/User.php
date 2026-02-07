@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -30,6 +31,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property-read CarbonInterface $updated_at
  * @property-read Collection<int, Household> $households
  * @property-read UserPreference|null $preference
+ * @property-read Collection<int, OAuthProvider> $oauthProviders
  */
 final class User extends Authenticatable implements MustVerifyEmail
 {
@@ -84,5 +86,28 @@ final class User extends Authenticatable implements MustVerifyEmail
     public function preference(): HasOne
     {
         return $this->hasOne(UserPreference::class);
+    }
+
+    /**
+     * @return HasMany<OAuthProvider, $this>
+     */
+    public function oauthProviders(): HasMany
+    {
+        return $this->hasMany(OAuthProvider::class);
+    }
+
+    public function hasOAuthProvider(string $provider): bool
+    {
+        return $this->oauthProviders()
+            ->where('provider', $provider)
+            ->exists();
+    }
+
+    public function getOAuthProvider(string $provider): ?OAuthProvider
+    {
+        /** @var OAuthProvider|null */
+        return $this->oauthProviders()
+            ->where('provider', $provider)
+            ->first();
     }
 }

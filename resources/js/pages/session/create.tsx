@@ -1,15 +1,16 @@
 import SessionController from '@/actions/App/Http/Controllers/SessionController';
+import { Input } from '@/components/atoms/Input';
 import InputError from '@/components/input-error';
+import SocialAuthButton from '@/components/social-auth-button';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AuthLayout from '@/layouts/auth-layout';
 import { register } from '@/routes';
 import { request } from '@/routes/password';
 import { Form, Head } from '@inertiajs/react';
-import { LoaderCircle } from 'lucide-react';
+import { LoaderCircle, Lock, User } from 'lucide-react';
 
 interface LoginProps {
     status?: string;
@@ -31,25 +32,47 @@ export default function Login({ status, canResetPassword }: LoginProps) {
             >
                 {({ processing, errors }) => (
                     <>
+                        {/* Social Auth Section */}
+                        <div className="flex flex-col gap-3">
+                            <SocialAuthButton
+                                provider="google"
+                                label="Continue with Google"
+                            />
+                            <SocialAuthButton
+                                provider="apple"
+                                label="Continue with Apple"
+                                disabled={true}
+                            />
+                        </div>
+
+                        {/* Divider */}
+                        <div className="flex items-center gap-4">
+                            <div className="h-px flex-1 bg-border" />
+                            <span className="text-sm text-muted-foreground">
+                                or
+                            </span>
+                            <div className="h-px flex-1 bg-border" />
+                        </div>
+
+                        {/* Email/Password Form */}
                         <div className="grid gap-6">
                             <div className="grid gap-2">
-                                <Label htmlFor="email">Email address</Label>
                                 <Input
-                                    id="email"
-                                    type="email"
-                                    name="email"
+                                    icon={User}
+                                    type="text"
+                                    name="name"
+                                    placeholder="Your name"
                                     required
                                     autoFocus
                                     tabIndex={1}
-                                    autoComplete="email"
-                                    placeholder="email@example.com"
+                                    autoComplete="name"
+                                    error={errors.name}
                                 />
                                 <InputError message={errors.email} />
                             </div>
 
                             <div className="grid gap-2">
                                 <div className="flex items-center">
-                                    <Label htmlFor="password">Password</Label>
                                     {canResetPassword && (
                                         <TextLink
                                             href={request()}
@@ -61,13 +84,14 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                                     )}
                                 </div>
                                 <Input
-                                    id="password"
+                                    icon={Lock}
                                     type="password"
-                                    name="password"
+                                    name="password_confirmation"
+                                    placeholder="Confirm password"
                                     required
                                     tabIndex={2}
-                                    autoComplete="current-password"
-                                    placeholder="Password"
+                                    autoComplete="new-password"
+                                    error={errors.password_confirmation}
                                 />
                                 <InputError message={errors.password} />
                             </div>
@@ -87,6 +111,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                                 tabIndex={4}
                                 disabled={processing}
                                 data-test="login-button"
+                                size="lg"
                             >
                                 {processing && (
                                     <LoaderCircle className="h-4 w-4 animate-spin" />

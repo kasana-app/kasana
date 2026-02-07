@@ -3,12 +3,15 @@
 declare(strict_types=1);
 
 use App\Enums\HouseholdRole;
+use App\Enums\SocialAuthProvider;
 use App\Models\Household;
+use App\Models\OAuthProvider;
 use App\Models\User;
 use App\Models\UserPreference;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 test('uses uuid as primary key',
@@ -226,5 +229,64 @@ test('to array excludes hidden fields',
                 'email_verified_at',
                 'two_factor_confirmed_at',
             ]);
+    }
+);
+
+test('has oauth providers relationship',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var User $user */
+        $user = User::factory()->createQuietly();
+
+        expect($user->oauthProviders())
+            ->toBeInstanceOf(HasMany::class);
+    }
+);
+
+test('checks if user has oauth provider',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var User $user */
+        $user = User::factory()->createQuietly();
+
+        OAuthProvider::factory()->createQuietly([
+            'user_id' => $user->id,
+            'provider' => SocialAuthProvider::Google->value,
+            'provider_id' => 'google-123',
+        ]);
+
+        expect($user->hasOAuthProvider(SocialAuthProvider::Google->value))->toBeTrue()
+            ->and($user->hasOAuthProvider(SocialAuthProvider::Apple->value))->toBeFalse();
+    }
+);
+
+test('gets oauth provider for user',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var User $user */
+        $user = User::factory()->createQuietly();
+
+        OAuthProvider::factory()->createQuietly([
+            'user_id' => $user->id,
+            'provider' => SocialAuthProvider::Google->value,
+            'provider_id' => 'google-456',
+        ]);
+
+        $oauthProvider = $user->getOAuthProvider(SocialAuthProvider::Google->value);
+
+        expect($oauthProvider)
+            ->toBeInstanceOf(OAuthProvider::class)
+            ->and($oauthProvider->provider_id)->toBe('google-456')
+            ->and($oauthProvider->provider)->toBe(SocialAuthProvider::Google->value);
+
+        $nonExistent = $user->getOAuthProvider(SocialAuthProvider::Apple->value);
+
+        expect($nonExistent)->toBeNull();
     }
 );

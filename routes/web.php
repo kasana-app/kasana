@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Onboarding\HouseholdTypeController;
 use App\Http\Controllers\SessionController;
+use App\Http\Controllers\SocialAuthCallbackController;
+use App\Http\Controllers\SocialAuthRedirectController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserEmailResetNotification;
 use App\Http\Controllers\UserEmailVerification;
@@ -67,6 +69,15 @@ Route::middleware('guest')->group(function (): void {
         ->name('login');
     Route::post('login', [SessionController::class, 'store'])
         ->name('login.store');
+
+    // OAuth Authentication...
+    Route::prefix('auth')->name('auth.')->group(function (): void {
+        Route::get('{socialAuthProvider}', [SocialAuthRedirectController::class, 'index'])
+            ->name('redirect');
+        Route::get('{socialAuthProvider}/callback', [SocialAuthCallbackController::class, 'index'])
+            ->where('social-auth-provider', 'google')
+            ->name('callback');
+    });
 });
 
 Route::middleware('auth')->group(function (): void {
