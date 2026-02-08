@@ -133,7 +133,7 @@ export default function LandingPage() {
                             <h4 className="text-md text-center tracking-wider text-primary uppercase">
                                 Features
                             </h4>
-                            <Heading level={3}>
+                            <Heading level={3} className="text-center">
                                 Everything your home needs
                             </Heading>
                             <p className="text-center text-muted-foreground">
@@ -245,7 +245,7 @@ export default function LandingPage() {
                             <h4 className="text-md text-center tracking-wider text-sage-500 uppercase">
                                 How it works
                             </h4>
-                            <Heading level={3}>
+                            <Heading level={3} className="text-center">
                                 Three steps to a cleaner home
                             </Heading>
                         </header>
