@@ -2,7 +2,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import KasanaAppLayout from '@/layouts/kasana-app-layout';
 import householdsRoutes from '@/routes/households';
-import onboardingHouseholdType from '@/routes/onboarding/household-type';
+import { store as startOnboarding } from '@/routes/onboarding/household';
 import type { Household } from '@/types';
 import { Head, router } from '@inertiajs/react';
 import { Users } from 'lucide-react';
@@ -24,7 +24,7 @@ export default function HouseholdSelect({ households }: HouseholdSelectProps) {
     };
 
     const handleCreateHousehold = () => {
-        router.visit(onboardingHouseholdType.create.url());
+        router.post(startOnboarding.url());
     };
 
     return (

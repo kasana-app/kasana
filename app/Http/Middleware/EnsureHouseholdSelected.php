@@ -64,6 +64,8 @@ final readonly class EnsureHouseholdSelected
             $onboarding = $this->resumeOrStartHouseholdOnboarding->handle($user);
             $nextStep = $onboarding->current_step->next();
 
+            assert($nextStep !== null, 'Onboarding current step must have a next step');
+
             return to_route($nextStep->routeName(), [
                 'householdOnboarding' => $onboarding->id,
             ]);
