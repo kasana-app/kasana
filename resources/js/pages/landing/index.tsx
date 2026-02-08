@@ -20,10 +20,10 @@ export default function LandingPage() {
                 <header className="w-full">
                     <div className="mx-auto flex items-center justify-between px-4 py-6 md:max-w-6xl">
                         <div className="flex items-center">
-                            <div className="mr-3 flex h-8 w-8 items-center justify-center rounded-md bg-primary font-display font-extrabold">
+                            <div className="mr-2 flex h-9 w-9 items-center justify-center rounded-lg bg-primary font-display font-extrabold">
                                 K
                             </div>
-                            <span className="font-display text-lg font-extrabold">
+                            <span className="font-display text-xl font-extrabold">
                                 Kasana
                             </span>
                         </div>
