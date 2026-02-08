@@ -22,7 +22,11 @@ final class HouseholdOnboardingController
             $user
         );
 
-        return to_route($householdOnboarding->current_step->next()->routeName(), [
+        $nextStep = $householdOnboarding->current_step->next();
+
+        assert($nextStep !== null, 'Start step must have a next step');
+
+        return to_route($nextStep->routeName(), [
             'householdOnboarding' => $householdOnboarding->id,
         ]);
 
