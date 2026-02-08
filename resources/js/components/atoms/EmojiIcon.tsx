@@ -34,7 +34,7 @@ const emojiIconVariants = cva(
     },
 );
 
-type EmojiType =
+export type EmojiType =
     // Gamification
     | 'fire' // Streaks
     | 'star' // Favorites, achievements
@@ -53,6 +53,10 @@ type EmojiType =
     | 'couple' // Two adults
     | 'family' // Parents and children
     | 'roommates' // Friends or housemates
+    | 'house' // House with garden
+    | 'townhouse' // Townhouse
+    | 'studio' // Studio apartment
+    | 'apartment' // Apartment
     | 'vacation' // Vacation home
     | 'short-term-rental' // Airbnb, VRBO
     // Pets
@@ -85,6 +89,10 @@ const EMOJI_MAP: Record<EmojiType, string> = {
     couple: '💑',
     family: '👨‍👩‍👧‍👦',
     roommates: '👥',
+    house: '🏡',
+    townhouse: '🏘️',
+    studio: '🏠',
+    apartment: '🏢',
     vacation: '🏖️',
     'short-term-rental': '🔑',
     // Pets
@@ -118,6 +126,10 @@ const EMOJI_LABELS: Record<EmojiType, string> = {
     couple: 'Couple',
     family: 'Family',
     roommates: 'Roommates',
+    house: 'House',
+    townhouse: 'Townhouse',
+    studio: 'Studio',
+    apartment: 'Apartment',
     vacation: 'Vacation Home',
     'short-term-rental': 'Short-Term Rental',
     // Pets

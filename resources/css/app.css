@@ -87,27 +87,27 @@
     --color-ring: var(--ring);
 
     /* Kasana Status Colors */
-    --color-success: var(--sage-400);
+    --color-success: var(--color-sage-400);
     --color-warning: #e9a23b;
     --color-error: #dc4a4a;
     --color-info: #5b9bd5;
 
     /* Kasana Task State Colors */
-    --color-overdue: var(--terracotta-500);
-    --color-due-today: var(--terracotta-400);
-    --color-upcoming: var(--sage-400);
-    --color-completed: var(--sage-500);
+    --color-overdue: var(--color-terracotta-500);
+    --color-due-today: var(--color-terracotta-400);
+    --color-upcoming: var(--color-sage-400);
+    --color-completed: var(--color-sage-500);
 
     /* Kasana Gamification Colors */
     --color-streak: #f59e0b;
-    --color-xp: var(--sage-400);
-    --color-level-up: var(--terracotta-400);
+    --color-xp: var(--color-sage-400);
+    --color-level-up: var(--color-terracotta-400);
     --color-achievement: #a855f7;
 
     /* Kasana Charts */
-    --color-chart-1: var(--terracotta-500);
-    --color-chart-2: var(--sage-400);
-    --color-chart-3: var(--stone-400);
+    --color-chart-1: var(--color-terracotta-500);
+    --color-chart-2: var(--color-sage-400);
+    --color-chart-3: var(--color-stone-400);
     --color-chart-4: #e9a23b;
     --color-chart-5: #5b9bd5;
 

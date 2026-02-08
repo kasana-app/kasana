@@ -55,8 +55,8 @@ export default function HouseholdCreationLayout({
 
     return (
         <div className="flex min-h-screen flex-col bg-stone-950 p-6">
-            {/* Container for progress bar, title, and content - shares same max-width */}
-            <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col">
+            {/* Container for progress bar, title, and content - shares the same max-width */}
+            <div className="mx-auto flex h-full w-full max-w-4xl flex-1 flex-col">
                 {/* Header: Back + Step Text + Spacer */}
                 <div className="mb-2 flex items-center justify-between">
                     {showBack && (
@@ -68,7 +68,7 @@ export default function HouseholdCreationLayout({
                         </button>
                     )}
                     {currentStep && totalSteps && (
-                        <Text size="sm" className="text-stone-400">
+                        <Text size="sm" className="text-muted-foreground">
                             Step {currentStep} of {totalSteps}
                         </Text>
                     )}
@@ -85,11 +85,11 @@ export default function HouseholdCreationLayout({
                 {/* Title + Description - LEFT ALIGNED */}
                 {title && (
                     <div className="mb-6">
-                        <Heading level={2} className="mb-2 text-stone-100">
+                        <Heading level={3} className="mb-2 text-stone-100">
                             {title}
                         </Heading>
                         {description && (
-                            <Text size="base" className="text-stone-400">
+                            <Text size="sm" className="text-stone-400">
                                 {description}
                             </Text>
                         )}
@@ -97,7 +97,9 @@ export default function HouseholdCreationLayout({
                 )}
 
                 {/* Scrollable Content Area - grows to fill space, scrolls if overflow */}
-                <div className="flex-1 overflow-y-auto">{children}</div>
+                <div className="flex flex-1 flex-col overflow-y-auto">
+                    {children}
+                </div>
             </div>
         </div>
     );

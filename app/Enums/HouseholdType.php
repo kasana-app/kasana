@@ -16,4 +16,16 @@ enum HouseholdType: int
     case Roommates = 4;
     case Vacation = 5;
     case ShortTermRental = 6;
+
+    public function icon(): EmojiIcon
+    {
+        return match ($this) {
+            self::Solo => EmojiIcon::Solo,
+            self::Couple => EmojiIcon::Couple,
+            self::Family => EmojiIcon::Family,
+            self::Roommates => EmojiIcon::Roommates,
+            self::Vacation => EmojiIcon::Vacation,
+            self::ShortTermRental => EmojiIcon::ShortTermRental,
+        };
+    }
 }

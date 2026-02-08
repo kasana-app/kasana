@@ -96,7 +96,7 @@ export const HouseholdSwitcher: React.FC<HouseholdSwitcherProps> = ({
             >
                 {/* Current Household Info */}
                 <div className="flex flex-1 items-center gap-2 overflow-hidden">
-                    <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-stone-100 to-stone-200 text-lg dark:from-stone-700 dark:to-stone-800">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-stone-100 to-stone-200 text-lg dark:from-stone-700 dark:to-stone-800">
                         🏠
                     </div>
                     <div className="flex-1 overflow-hidden text-left">
@@ -187,7 +187,7 @@ export const HouseholdSwitcher: React.FC<HouseholdSwitcherProps> = ({
                                                 : 'hover:bg-stone-50 dark:hover:bg-stone-700/50',
                                         )}
                                     >
-                                        <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-stone-100 to-stone-200 text-lg dark:from-stone-700 dark:to-stone-800">
+                                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-stone-100 to-stone-200 text-lg dark:from-stone-700 dark:to-stone-800">
                                             🏠
                                         </div>
                                         <div className="flex-1 text-left">
@@ -234,7 +234,7 @@ export const HouseholdSwitcher: React.FC<HouseholdSwitcherProps> = ({
                                 onClick={handleCreateNew}
                                 className="flex w-full items-center gap-2 rounded-b-xl px-3 py-2 transition-colors duration-150 hover:bg-stone-50 dark:hover:bg-stone-700/50"
                             >
-                                <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-terracotta-100 to-terracotta-200 dark:from-terracotta-700/50 dark:to-terracotta-600/50">
+                                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-terracotta-100 to-terracotta-200 dark:from-terracotta-700/50 dark:to-terracotta-600/50">
                                     <Icon
                                         icon={Plus}
                                         size="sm"
@@ -256,5 +256,3 @@ export const HouseholdSwitcher: React.FC<HouseholdSwitcherProps> = ({
         </div>
     );
 };
-
-export default HouseholdSwitcher;

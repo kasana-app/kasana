@@ -6,6 +6,7 @@ import {
     Settings,
     Trophy,
 } from 'lucide-react';
+import React from 'react';
 import { Icon } from '../atoms/Icon';
 import { Text } from '../atoms/Text';
 import { HouseholdSwitcher, type Household } from './HouseholdSwitcher';

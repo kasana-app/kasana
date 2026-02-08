@@ -20,6 +20,29 @@ export interface Household {
     isCurrent?: boolean;
 }
 
+export interface HouseholdOnboarding {
+    id: string;
+    user_id: string;
+    current_step: string;
+    completed_at: string | null;
+    created_at: string;
+    updated_at: string;
+}
+
+export interface HouseholdTypeOption {
+    value: number;
+    name: string;
+    label: string;
+    icon: string;
+}
+
+export interface HomeTypeOption {
+    value: number;
+    name: string;
+    label: string;
+    icon: string;
+}
+
 export interface NavGroup {
     title: string;
     items: NavItem[];

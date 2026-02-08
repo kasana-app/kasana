@@ -3,12 +3,8 @@
 declare(strict_types=1);
 
 use App\Actions\UpdateHouseholdOnboardingStep;
-use App\Enums\HomeType;
 use App\Enums\HouseholdOnboardingStep;
-use App\Enums\HouseholdType;
 use App\Models\HouseholdOnboarding;
-use App\Models\HouseholdOnboardingHomeType;
-use App\Models\HouseholdOnboardingHouseType;
 
 beforeEach(
     /**
@@ -19,154 +15,77 @@ beforeEach(
     }
 );
 
-test('saves household type step data', function (): void {
-    /** @var HouseholdOnboarding $onboarding */
-    $onboarding = HouseholdOnboarding::factory()
-        ->active()
-        ->onTypeStep()
-        ->createQuietly();
+test('updates current step',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var HouseholdOnboarding $onboarding */
+        $onboarding = HouseholdOnboarding::factory()->createQuietly([
+            'current_step' => HouseholdOnboardingStep::Start,
+        ]);
 
-    $stepData = [
-        'type' => HouseholdType::Family->value,
-        'metadata' => ['note' => 'test'],
-    ];
+        $result = $this->action->handle($onboarding, HouseholdOnboardingStep::Type);
 
-    $result = $this->action->handle($onboarding, HouseholdOnboardingStep::Type, $stepData);
+        expect($result->current_step)->toBe(HouseholdOnboardingStep::Type);
+    });
 
-    $houseType = HouseholdOnboardingHouseType::query()
-        ->where('household_onboarding_id', $onboarding->id)
-        ->first();
+test('updates database record',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var HouseholdOnboarding $onboarding */
+        $onboarding = HouseholdOnboarding::factory()->createQuietly([
+            'current_step' => HouseholdOnboardingStep::Start,
+        ]);
 
-    expect($houseType)->not->toBeNull()
-        ->and($houseType->type)->toBe(HouseholdType::Family)
-        ->and($houseType->metadata)->toBe(['note' => 'test']);
-});
+        $this->action->handle($onboarding, HouseholdOnboardingStep::Home);
 
-test('saves home type step data', function (): void {
-    /** @var HouseholdOnboarding $onboarding */
-    $onboarding = HouseholdOnboarding::factory()
-        ->active()
-        ->onHomeStep()
-        ->createQuietly();
+        $this->assertDatabaseHas('household_onboardings', [
+            'id' => $onboarding->id,
+            'current_step' => HouseholdOnboardingStep::Home->value,
+        ]);
+    });
 
-    $stepData = [
-        'type' => HomeType::Apartment->value,
-        'metadata' => ['floors' => 2],
-    ];
+test('returns fresh model instance',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var HouseholdOnboarding $onboarding */
+        $onboarding = HouseholdOnboarding::factory()->createQuietly([
+            'current_step' => HouseholdOnboardingStep::Start,
+        ]);
 
-    $result = $this->action->handle($onboarding, HouseholdOnboardingStep::Home, $stepData);
+        $originalStep = $onboarding->current_step;
 
-    $homeType = HouseholdOnboardingHomeType::query()
-        ->where('household_onboarding_id', $onboarding->id)
-        ->first();
+        $result = $this->action->handle($onboarding, HouseholdOnboardingStep::Type);
 
-    expect($homeType)->not->toBeNull()
-        ->and($homeType->type)->toBe(HomeType::Apartment)
-        ->and($homeType->metadata)->toBe(['floors' => 2]);
-});
+        expect($result->id)->toBe($onboarding->id)
+            ->and($result->current_step)->toBe(HouseholdOnboardingStep::Type)
+            ->and($originalStep)->toBe(HouseholdOnboardingStep::Start); // Original model unchanged
+    });
 
-test('advances to next step when advanceToNext is true', function (): void {
-    /** @var HouseholdOnboarding $onboarding */
-    $onboarding = HouseholdOnboarding::factory()
-        ->active()
-        ->onTypeStep()
-        ->createQuietly();
+test('can update to any step',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var HouseholdOnboarding $onboarding */
+        $onboarding = HouseholdOnboarding::factory()->createQuietly([
+            'current_step' => HouseholdOnboardingStep::Start,
+        ]);
 
-    $stepData = ['type' => HouseholdType::Solo->value];
+        // Update to Start
+        $result = $this->action->handle($onboarding, HouseholdOnboardingStep::Start);
+        expect($result->current_step)->toBe(HouseholdOnboardingStep::Start);
 
-    $result = $this->action->handle($onboarding, HouseholdOnboardingStep::Type, $stepData, true);
+        // Update to Home
+        $result = $this->action->handle($result, HouseholdOnboardingStep::Home);
+        expect($result->current_step)->toBe(HouseholdOnboardingStep::Home);
 
-    expect($result->current_step)->toBe(HouseholdOnboardingStep::Home);
-});
-
-test('does not advance to next step when advanceToNext is false', function (): void {
-    /** @var HouseholdOnboarding $onboarding */
-    $onboarding = HouseholdOnboarding::factory()
-        ->active()
-        ->onTypeStep()
-        ->createQuietly();
-
-    $stepData = ['type' => HouseholdType::Solo->value];
-
-    $result = $this->action->handle($onboarding, HouseholdOnboardingStep::Type, $stepData, false);
-
-    expect($result->current_step)->toBe(HouseholdOnboardingStep::Type);
-});
-
-test('marks as complete when on last step', function (): void {
-    /** @var HouseholdOnboarding $onboarding */
-    $onboarding = HouseholdOnboarding::factory()
-        ->active()
-        ->onHomeStep()
-        ->createQuietly();
-
-    $stepData = ['type' => HomeType::House->value];
-
-    $result = $this->action->handle($onboarding, HouseholdOnboardingStep::Home, $stepData);
-
-    expect($result->isComplete())->toBeTrue()
-        ->and($result->completed_at)->not->toBeNull();
-});
-
-test('updates existing step data', function (): void {
-    /** @var HouseholdOnboarding $onboarding */
-    $onboarding = HouseholdOnboarding::factory()
-        ->active()
-        ->onTypeStep()
-        ->createQuietly();
-
-    // Create initial step data
-    HouseholdOnboardingHouseType::factory()
-        ->for($onboarding, 'householdOnboarding')
-        ->solo()
-        ->createQuietly();
-
-    // Update with new data
-    $stepData = ['type' => HouseholdType::Family->value];
-
-    $this->action->handle($onboarding, HouseholdOnboardingStep::Type, $stepData, false);
-
-    $houseType = HouseholdOnboardingHouseType::query()
-        ->where('household_onboarding_id', $onboarding->id)
-        ->first();
-
-    expect($houseType->type)->toBe(HouseholdType::Family);
-
-    // Ensure only one record exists
-    expect(HouseholdOnboardingHouseType::query()
-        ->where('household_onboarding_id', $onboarding->id)
-        ->count())->toBe(1);
-});
-
-test('does not advance past last step', function (): void {
-    /** @var HouseholdOnboarding $onboarding */
-    $onboarding = HouseholdOnboarding::factory()
-        ->active()
-        ->onHomeStep()
-        ->createQuietly();
-
-    $stepData = ['type' => HomeType::House->value];
-
-    $result = $this->action->handle($onboarding, HouseholdOnboardingStep::Home, $stepData, true);
-
-    expect($result->current_step)->toBe(HouseholdOnboardingStep::Home)
-        ->and($result->isComplete())->toBeTrue();
-});
-
-test('returns fresh model instance', function (): void {
-    /** @var HouseholdOnboarding $onboarding */
-    $onboarding = HouseholdOnboarding::factory()
-        ->active()
-        ->onTypeStep()
-        ->createQuietly();
-
-    $originalStep = $onboarding->current_step;
-
-    $stepData = ['type' => HouseholdType::Solo->value];
-
-    $result = $this->action->handle($onboarding, HouseholdOnboardingStep::Type, $stepData);
-
-    expect($result->id)->toBe($onboarding->id)
-        ->and($result->current_step)->toBe(HouseholdOnboardingStep::Home)
-        ->and($originalStep)->toBe(HouseholdOnboardingStep::Type); // Stored original value unchanged
-});
+        // Update to Type
+        $result = $this->action->handle($result, HouseholdOnboardingStep::Type);
+        expect($result->current_step)->toBe(HouseholdOnboardingStep::Type);
+    });

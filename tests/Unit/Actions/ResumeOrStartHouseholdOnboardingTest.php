@@ -42,7 +42,7 @@ test('starts new onboarding when none exists', function (): void {
 
     expect($result)->toBeInstanceOf(HouseholdOnboarding::class)
         ->and($result->user_id)->toBe($user->id)
-        ->and($result->current_step)->toBe(HouseholdOnboardingStep::Type)
+        ->and($result->current_step)->toBe(HouseholdOnboardingStep::Start)
         ->and($result->isActive())->toBeTrue();
 });
 
@@ -60,7 +60,7 @@ test('starts new onboarding when only completed ones exist', function (): void {
 
     expect($result->id)->not->toBe($completedOnboarding->id)
         ->and($result->user_id)->toBe($user->id)
-        ->and($result->current_step)->toBe(HouseholdOnboardingStep::Type)
+        ->and($result->current_step)->toBe(HouseholdOnboardingStep::Start)
         ->and($result->isActive())->toBeTrue();
 });
 

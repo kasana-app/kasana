@@ -14,4 +14,14 @@ enum HomeType: int
     case House = 2;
     case Studio = 3;
     case Townhouse = 4;
+
+    public function icon(): EmojiIcon
+    {
+        return match ($this) {
+            self::Apartment => EmojiIcon::Apartment,
+            self::House => EmojiIcon::House,
+            self::Studio => EmojiIcon::Studio,
+            self::Townhouse => EmojiIcon::Townhouse,
+        };
+    }
 }

@@ -18,7 +18,7 @@ final readonly class StartHouseholdOnboarding
     {
         return HouseholdOnboarding::query()->create([
             'user_id' => $user->id,
-            'current_step' => HouseholdOnboardingStep::Type,
+            'current_step' => HouseholdOnboardingStep::Start,
             'completed_at' => null,
         ]);
     }

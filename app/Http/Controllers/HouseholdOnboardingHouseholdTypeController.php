@@ -1,0 +1,61 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers;
+
+use App\Actions\SaveHouseholdOnboardingHouseType;
+use App\Enums\HouseholdOnboardingStep;
+use App\Enums\HouseholdType;
+use App\Http\Requests\StoreHouseholdTypeRequest;
+use App\Models\HouseholdOnboarding;
+use Illuminate\Http\RedirectResponse;
+use Inertia\Inertia;
+use Inertia\Response;
+use Throwable;
+
+final readonly class HouseholdOnboardingHouseholdTypeController
+{
+    public function create(
+        HouseholdOnboarding $householdOnboarding
+    ): Response {
+        $previousStep = HouseholdOnboardingStep::Type->previous();
+
+        return Inertia::render('household-onboarding-household-type/create', [
+            'householdOnboarding' => $householdOnboarding,
+            'householdTypes' => collect(HouseholdType::cases())->map(fn (HouseholdType $householdType): array => [
+                'value' => $householdType->value,
+                'name' => $householdType->name,
+                'label' => $householdType->label(),
+                'icon' => $householdType->icon()->value,
+            ])->values(),
+            'currentStep' => 2,
+            'backUrl' => $previousStep?->url(['householdOnboarding' => $householdOnboarding]),
+        ]);
+    }
+
+    /**
+     * @throws Throwable
+     */
+    public function store(
+        StoreHouseholdTypeRequest $storeHouseholdTypeRequest,
+        HouseholdOnboarding $householdOnboarding,
+        SaveHouseholdOnboardingHouseType $saveHouseholdOnboardingHouseType
+    ): RedirectResponse {
+        /** @var array<string, mixed> $metadata */
+        $metadata = $storeHouseholdTypeRequest->input('metadata', []);
+
+        $householdOnboardingHouseType = $saveHouseholdOnboardingHouseType->handle(
+            householdOnboarding: $householdOnboarding,
+            householdType: HouseholdType::from($storeHouseholdTypeRequest->integer('type')),
+            metadata: $metadata
+        );
+
+        $currentStep = $householdOnboardingHouseType->householdOnboarding->current_step;
+        $nextStep = $currentStep->next();
+
+        assert($nextStep !== null, 'Type step must have a next step');
+
+        return to_route($nextStep->routeName(), ['householdOnboarding' => $householdOnboarding]);
+    }
+}

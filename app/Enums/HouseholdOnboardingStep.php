@@ -8,17 +8,18 @@ use App\Data\OnboardingStepMetadata;
 
 enum HouseholdOnboardingStep: string
 {
+    case Start = 'start';
     case Type = 'type';
     case Home = 'home';
 
     public function metadata(): OnboardingStepMetadata
     {
         return match ($this) {
-            self::Type => new OnboardingStepMetadata(
-                route: 'onboarding.household-type.create',
-                component: 'onboarding/household-type/create',
-                title: 'What type of household do you have?',
-                description: 'This helps us customize your cleaning schedule',
+            self::Start => new OnboardingStepMetadata(
+                route: 'onboarding.household.store',
+                component: 'onboarding/start',
+                title: 'Welcome to Cleanly!',
+                description: 'Let’s get your household set up so you can start creating cleaning schedules.',
             ),
             self::Home => new OnboardingStepMetadata(
                 route: 'onboarding.home-type.create',
@@ -26,7 +27,31 @@ enum HouseholdOnboardingStep: string
                 title: 'What type of home is it?',
                 description: 'Different homes have different cleaning needs',
             ),
+            self::Type => new OnboardingStepMetadata(
+                route: 'onboarding.household-type.create',
+                component: 'onboarding/household-type/create',
+                title: 'What type of household do you have?',
+                description: 'This helps us customize your cleaning schedule',
+            )
         };
+    }
+
+    /**
+     * Get the route name for this step.
+     */
+    public function routeName(): string
+    {
+        return $this->metadata()->route;
+    }
+
+    /**
+     * Generate the URL for this step.
+     *
+     * @param  array<string, mixed>  $parameters
+     */
+    public function url(array $parameters = []): string
+    {
+        return route($this->routeName(), $parameters);
     }
 
     /**
@@ -35,6 +60,7 @@ enum HouseholdOnboardingStep: string
     public function next(): ?self
     {
         return match ($this) {
+            self::Start => self::Type,
             self::Type => self::Home,
             self::Home => null,
         };
@@ -46,7 +72,8 @@ enum HouseholdOnboardingStep: string
     public function previous(): ?self
     {
         return match ($this) {
-            self::Type => null,
+            self::Start => null,
+            self::Type => self::Start,
             self::Home => self::Type,
         };
     }
@@ -56,7 +83,7 @@ enum HouseholdOnboardingStep: string
      */
     public function isFirst(): bool
     {
-        return $this === self::Type;
+        return $this === self::Start;
     }
 
     /**

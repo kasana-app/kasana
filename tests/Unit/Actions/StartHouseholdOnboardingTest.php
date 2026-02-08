@@ -24,7 +24,7 @@ test('creates new onboarding for user', function (): void {
 
     expect($onboarding)->toBeInstanceOf(HouseholdOnboarding::class)
         ->and($onboarding->user_id)->toBe($user->id)
-        ->and($onboarding->current_step)->toBe(HouseholdOnboardingStep::Type)
+        ->and($onboarding->current_step)->toBe(HouseholdOnboardingStep::Start)
         ->and($onboarding->completed_at)->toBeNull()
         ->and($onboarding->isActive())->toBeTrue();
 });
@@ -50,12 +50,12 @@ test('always creates new onboarding even if active one exists', function (): voi
         ->and(HouseholdOnboarding::query()->where('user_id', $user->id)->whereNull('completed_at')->count())->toBe(2);
 });
 
-test('starts onboarding at Type step', function (): void {
+test('starts onboarding at Start step', function (): void {
     /** @var User $user */
     $user = User::factory()->createQuietly();
 
     $onboarding = $this->action->handle($user);
 
-    expect($onboarding->current_step)->toBe(HouseholdOnboardingStep::Type)
+    expect($onboarding->current_step)->toBe(HouseholdOnboardingStep::Start)
         ->and($onboarding->current_step->isFirst())->toBeTrue();
 });

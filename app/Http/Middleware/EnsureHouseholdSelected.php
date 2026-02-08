@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use App\Actions\ResumeOrStartHouseholdOnboarding;
 use App\Actions\SetActiveHousehold;
 use App\Exceptions\UserDoesNotHaveAccessToHouseholdException;
 use App\Models\User;
@@ -18,7 +19,8 @@ final readonly class EnsureHouseholdSelected
     public function __construct(
         private SetActiveHousehold $setActiveHousehold,
         private HouseholdQuery $householdQuery,
-        private Session $session
+        private Session $session,
+        private ResumeOrStartHouseholdOnboarding $resumeOrStartHouseholdOnboarding
     ) {}
 
     /**
@@ -59,7 +61,12 @@ final readonly class EnsureHouseholdSelected
         $householdCount = $user->households()->count();
 
         if ($householdCount === 0) {
-            return to_route('onboarding.household-type.create');
+            $onboarding = $this->resumeOrStartHouseholdOnboarding->handle($user);
+            $nextStep = $onboarding->current_step->next();
+
+            return to_route($nextStep->routeName(), [
+                'householdOnboarding' => $onboarding->id,
+            ]);
         }
 
         if ($householdCount === 1) {

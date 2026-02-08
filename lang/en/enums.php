@@ -11,6 +11,12 @@ return [
         5 => 'Vacation Home',
         6 => 'Short-Term Rental',
     ],
+    'home_type' => [
+        1 => 'Apartment',
+        2 => 'House',
+        3 => 'Studio',
+        4 => 'Townhouse',
+    ],
     'household_role' => [
         1 => 'Owner',
         2 => 'Admin',

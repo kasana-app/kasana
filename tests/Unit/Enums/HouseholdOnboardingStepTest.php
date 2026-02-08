@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 use App\Data\OnboardingStepMetadata;
 use App\Enums\HouseholdOnboardingStep;
+use App\Models\HouseholdOnboarding;
 
-test('returns metadata for Type step', function (): void {
-    $metadata = HouseholdOnboardingStep::Type->metadata();
+test('returns metadata for Start step', function (): void {
+    $metadata = HouseholdOnboardingStep::Start->metadata();
 
     expect($metadata)->toBeInstanceOf(OnboardingStepMetadata::class)
-        ->and($metadata->route)->toBe('onboarding.household-type.create')
-        ->and($metadata->component)->toBe('onboarding/household-type/create')
+        ->and($metadata->route)->toBe('onboarding.household.store')
+        ->and($metadata->component)->toBe('onboarding/start')
         ->and($metadata->title)->toBeString()
         ->and($metadata->description)->toBeString();
 });
@@ -25,36 +26,77 @@ test('returns metadata for Home step', function (): void {
         ->and($metadata->description)->toBeString();
 });
 
-test('Type step next is Home', function (): void {
-    $next = HouseholdOnboardingStep::Type->next();
+test('returns metadata for Type step', function (): void {
+    $metadata = HouseholdOnboardingStep::Type->metadata();
 
-    expect($next)->toBe(HouseholdOnboardingStep::Home);
+    expect($metadata)->toBeInstanceOf(OnboardingStepMetadata::class)
+        ->and($metadata->route)->toBe('onboarding.household-type.create')
+        ->and($metadata->component)->toBe('onboarding/household-type/create')
+        ->and($metadata->title)->toBeString()
+        ->and($metadata->description)->toBeString();
+});
+
+test('Start step next is Type', function (): void {
+    expect(HouseholdOnboardingStep::Start->next())->toBe(HouseholdOnboardingStep::Type);
+});
+
+test('Type step next is Home', function (): void {
+    expect(HouseholdOnboardingStep::Type->next())->toBe(HouseholdOnboardingStep::Home);
 });
 
 test('Home step next is null', function (): void {
-    $next = HouseholdOnboardingStep::Home->next();
-
-    expect($next)->toBeNull();
+    expect(HouseholdOnboardingStep::Home->next())->toBeNull();
 });
 
-test('Type step previous is null', function (): void {
-    $previous = HouseholdOnboardingStep::Type->previous();
+test('Start step previous is null', function (): void {
+    expect(HouseholdOnboardingStep::Start->previous())->toBeNull();
+});
 
-    expect($previous)->toBeNull();
+test('Type step previous is Start', function (): void {
+    expect(HouseholdOnboardingStep::Type->previous())->toBe(HouseholdOnboardingStep::Start);
 });
 
 test('Home step previous is Type', function (): void {
-    $previous = HouseholdOnboardingStep::Home->previous();
-
-    expect($previous)->toBe(HouseholdOnboardingStep::Type);
+    expect(HouseholdOnboardingStep::Home->previous())->toBe(HouseholdOnboardingStep::Type);
 });
 
-test('Type step is first', function (): void {
-    expect(HouseholdOnboardingStep::Type->isFirst())->toBeTrue()
-        ->and(HouseholdOnboardingStep::Home->isFirst())->toBeFalse();
+test('Start step is first', function (): void {
+    expect(HouseholdOnboardingStep::Start->isFirst())->toBeTrue()
+        ->and(HouseholdOnboardingStep::Home->isFirst())->toBeFalse()
+        ->and(HouseholdOnboardingStep::Type->isFirst())->toBeFalse();
 });
 
 test('Home step is last', function (): void {
     expect(HouseholdOnboardingStep::Home->isLast())->toBeTrue()
-        ->and(HouseholdOnboardingStep::Type->isLast())->toBeFalse();
+        ->and(HouseholdOnboardingStep::Type->isLast())->toBeFalse()
+        ->and(HouseholdOnboardingStep::Start->isLast())->toBeFalse();
+});
+
+test('returns route name for each step', function (): void {
+    expect(HouseholdOnboardingStep::Start->routeName())->toBe('onboarding.household.store')
+        ->and(HouseholdOnboardingStep::Home->routeName())->toBe('onboarding.home-type.create')
+        ->and(HouseholdOnboardingStep::Type->routeName())->toBe('onboarding.household-type.create');
+});
+
+test('generates url for step without parameters', function (): void {
+    $startUrl = HouseholdOnboardingStep::Start->url();
+
+    expect($startUrl)->toContain('onboarding/household');
+});
+
+test('generates url for step with parameters', function (): void {
+    /** @var HouseholdOnboarding $onboarding */
+    $onboarding = HouseholdOnboarding::factory()->createQuietly();
+
+    $homeUrl = HouseholdOnboardingStep::Home->url(['householdOnboarding' => $onboarding->id]);
+    $typeUrl = HouseholdOnboardingStep::Type->url(['householdOnboarding' => $onboarding->id]);
+
+    expect($homeUrl)->toContain("onboarding/household/{$onboarding->id}/home-type")
+        ->and($typeUrl)->toContain("onboarding/household/{$onboarding->id}/household-type");
+});
+
+test('all enum routes exist in application', function (): void {
+    foreach (HouseholdOnboardingStep::cases() as $step) {
+        expect(Illuminate\Support\Facades\Route::has($step->routeName()))->toBeTrue();
+    }
 });

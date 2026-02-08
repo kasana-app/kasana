@@ -2,8 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\HouseholdOnboardingController;
+use App\Http\Controllers\HouseholdOnboardingHomeTypeController;
+use App\Http\Controllers\HouseholdOnboardingHouseholdTypeController;
 use App\Http\Controllers\HouseholdSelectorController;
-use App\Http\Controllers\Onboarding\HouseholdTypeController;
+use App\Http\Controllers\LandingController;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\SocialAuthCallbackController;
 use App\Http\Controllers\SocialAuthRedirectController;
@@ -17,7 +20,8 @@ use App\Http\Controllers\UserTwoFactorAuthenticationController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', fn () => Inertia::render('welcome'))->name('home');
+Route::get('/', [LandingController::class, 'index'])
+    ->name('home');
 
 Route::middleware(['auth', 'verified', 'household-required'])->group(function (): void {
     Route::get('dashboard', fn () => Inertia::render('dashboard'))->name('dashboard');
@@ -114,6 +118,18 @@ Route::middleware('auth')->group(function (): void {
 });
 
 Route::middleware(['auth'])->prefix('onboarding')->name('onboarding.')->group(function (): void {
-    Route::get('household-type', [HouseholdTypeController::class, 'create'])
+
+    Route::post('/household', [HouseholdOnboardingController::class, 'store'])
+        ->name('household.store');
+
+    Route::get('/household/{householdOnboarding}/home-type', [HouseholdOnboardingHomeTypeController::class, 'create'])
+        ->name('home-type.create');
+    Route::post('/household/{householdOnboarding}/home-type', [HouseholdOnboardingHomeTypeController::class, 'store'])
+        ->name('home-type.store');
+
+    Route::get('/household/{householdOnboarding}/household-type', [HouseholdOnboardingHouseholdTypeController::class, 'create'])
         ->name('household-type.create');
+    Route::post('/household/{householdOnboarding}/household-type', [HouseholdOnboardingHouseholdTypeController::class, 'store'])
+        ->name('household-type.store');
+
 });
