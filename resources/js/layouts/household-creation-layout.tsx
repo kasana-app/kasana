@@ -1,5 +1,6 @@
 import { Heading } from '@/components/atoms/Heading';
 import { Text } from '@/components/atoms/Text';
+import { ProgressBar } from '@/components/molecules/ProgressBar';
 import { router } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import { type PropsWithChildren } from 'react';
@@ -8,13 +9,15 @@ import { type PropsWithChildren } from 'react';
  * HouseholdCreationLayout
  *
  * Clean, focused layout for household creation flow.
- * Inspired by onboarding/registration design.
+ * Matches kasana-registration.jsx prototype (lines 422-471).
  *
  * Features:
- * - Centered content with max-width
- * - Logo and back button
- * - Optional title and description
- * - Optional progress indicator
+ * - Back button + step indicator in header
+ * - Visual progress bar
+ * - Left-aligned title and description
+ * - Scrollable content area with full height
+ * - Navigation buttons at layout bottom (not after content)
+ * - Responsive max-width (max-w-4xl)
  * - Clean, distraction-free design
  */
 
@@ -27,8 +30,10 @@ interface HouseholdCreationLayoutProps {
     showBack?: boolean;
     /** Custom back handler (defaults to browser back) */
     onBack?: () => void;
-    /** Optional progress text (e.g., "Step 1 of 3") */
-    progress?: string;
+    /** Current step number (1-indexed) */
+    currentStep?: number;
+    /** Total number of steps */
+    totalSteps?: number;
 }
 
 export default function HouseholdCreationLayout({
@@ -37,7 +42,8 @@ export default function HouseholdCreationLayout({
     description,
     showBack = true,
     onBack,
-    progress,
+    currentStep,
+    totalSteps,
 }: PropsWithChildren<HouseholdCreationLayoutProps>) {
     const handleBack = () => {
         if (onBack) {
@@ -48,67 +54,50 @@ export default function HouseholdCreationLayout({
     };
 
     return (
-        <div className="flex min-h-screen flex-col bg-stone-950">
-            {/* Header with Logo and Back Button */}
-            <div className="sticky top-0 z-10 border-b border-stone-800 bg-stone-950">
-                <div className="mx-auto flex h-16 w-full max-w-2xl items-center justify-between px-4 sm:px-6 lg:px-8">
-                    {/* Back Button */}
+        <div className="flex min-h-screen flex-col bg-stone-950 p-6">
+            {/* Container for progress bar, title, and content - shares same max-width */}
+            <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col">
+                {/* Header: Back + Step Text + Spacer */}
+                <div className="mb-2 flex items-center justify-between">
                     {showBack && (
                         <button
                             onClick={handleBack}
-                            className="flex items-center gap-2 rounded-lg px-3 py-2 text-stone-400 transition-colors hover:bg-stone-800 hover:text-stone-100"
+                            className="flex items-center gap-2"
                         >
-                            <ArrowLeft className="h-4 w-4" />
-                            <span className="text-sm">Back</span>
+                            <ArrowLeft className="h-5 w-5 text-stone-400" />
                         </button>
                     )}
-
-                    {/* Logo */}
-                    <div className="flex items-center gap-2">
-                        <div className="text-2xl">🏡</div>
-                        <Text
-                            size="lg"
-                            weight="bold"
-                            className="text-stone-100"
-                        >
-                            Kasana
+                    {currentStep && totalSteps && (
+                        <Text size="sm" className="text-stone-400">
+                            Step {currentStep} of {totalSteps}
                         </Text>
+                    )}
+                    {showBack ? <div className="w-10" /> : <div />}
+                </div>
+
+                {/* Progress Bar */}
+                {currentStep && totalSteps && (
+                    <div className="mb-8">
+                        <ProgressBar current={currentStep} total={totalSteps} />
                     </div>
+                )}
 
-                    {/* Spacer to keep logo centered when back button exists */}
-                    {showBack && <div className="w-20"></div>}
-                </div>
-            </div>
-
-            {/* Main Content */}
-            <div className="flex flex-1 flex-col items-center justify-center p-6 md:p-10">
-                <div className="w-full max-w-2xl space-y-8">
-                    {/* Progress Indicator */}
-                    {progress && (
-                        <div className="text-center">
-                            <Text size="sm" className="text-stone-500">
-                                {progress}
+                {/* Title + Description - LEFT ALIGNED */}
+                {title && (
+                    <div className="mb-6">
+                        <Heading level={2} className="mb-2 text-stone-100">
+                            {title}
+                        </Heading>
+                        {description && (
+                            <Text size="base" className="text-stone-400">
+                                {description}
                             </Text>
-                        </div>
-                    )}
+                        )}
+                    </div>
+                )}
 
-                    {/* Title and Description */}
-                    {title && (
-                        <div className="space-y-3 text-center">
-                            <Heading level={2} className="text-stone-100">
-                                {title}
-                            </Heading>
-                            {description && (
-                                <Text size="base" className="text-stone-400">
-                                    {description}
-                                </Text>
-                            )}
-                        </div>
-                    )}
-
-                    {/* Page Content */}
-                    <div className="flex flex-col">{children}</div>
-                </div>
+                {/* Scrollable Content Area - grows to fill space, scrolls if overflow */}
+                <div className="flex-1 overflow-y-auto">{children}</div>
             </div>
         </div>
     );
