@@ -11,23 +11,23 @@ export default function LandingPage() {
                 <header className="w-full">
                     <div className="mx-auto flex items-center justify-between px-4 py-6 md:max-w-7xl">
                         <div>Kasana</div>
-                        <ul className="hidden items-center space-x-6 text-sm font-medium md:flex">
-                            <li className="transition-all dark:text-terracotta-100/50 dark:hover:text-white">
-                                Features
-                            </li>
-                            <li className="transition-all dark:text-terracotta-100/50 dark:hover:text-white">
-                                How Ir Works
-                            </li>
-                            <li className="transition-all dark:text-terracotta-100/50 dark:hover:text-white">
-                                Pricing
-                            </li>
-                            <li className="transition-all dark:text-terracotta-100/50 dark:hover:text-white">
-                                FAQ
-                            </li>
-                            <li>
-                                <Button size="md">Join Waitlist</Button>
-                            </li>
-                        </ul>
+                        <div className="flex items-center space-x-6">
+                            <ul className="hidden items-center space-x-6 text-sm font-medium md:flex">
+                                <li className="transition-all dark:text-terracotta-100/50 dark:hover:text-white">
+                                    Features
+                                </li>
+                                <li className="transition-all dark:text-terracotta-100/50 dark:hover:text-white">
+                                    How Ir Works
+                                </li>
+                                <li className="transition-all dark:text-terracotta-100/50 dark:hover:text-white">
+                                    Pricing
+                                </li>
+                                <li className="transition-all dark:text-terracotta-100/50 dark:hover:text-white">
+                                    FAQ
+                                </li>
+                            </ul>
+                            <Button size="md">Join Waitlist</Button>
+                        </div>
                     </div>
                 </header>
 
@@ -79,7 +79,7 @@ export default function LandingPage() {
                     </div>
                 </section>
 
-                <section className="my-10 w-full">
+                <section className="my-4 w-full md:my-10">
                     <div className="mx-auto flex w-full items-center justify-center space-y-10 px-4 py-6 md:max-w-7xl">
                         <div className="grid gap-6 md:grid-cols-3">
                             <div className="flex w-60 flex-col justify-center space-y-2">
