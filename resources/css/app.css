@@ -121,8 +121,7 @@
     --radius: var(--radius-md);
 
     /* Kasana Animations */
-    --animate-check-bounce: check-bounce 0.4s
-        cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --animate-check-bounce: check-bounce 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
     --animate-fire-flicker: fire-flicker 1s ease-in-out infinite;
     --animate-ring-fill: ring-fill 1s ease-out forwards;
     --animate-confetti-fall: confetti-fall 1.5s ease-out forwards;
@@ -164,7 +163,7 @@
     --background: #0c0a09;
     --foreground: #f5f5f4;
 
-    --card: #1c1917;
+    --card: var(--color-stone-900);
     --card-foreground: #f5f5f4;
 
     --popover: #292524;

@@ -1,7 +1,16 @@
-import { Input } from '@/components';
+import { Heading, Input } from '@/components';
 import { Button } from '@/components/ui/button';
 import { Head } from '@inertiajs/react';
-import { ArrowRight, Mail, SparklesIcon } from 'lucide-react';
+import {
+    ArrowRight,
+    Flame,
+    Heart,
+    Mail,
+    Shield,
+    SparklesIcon,
+    Star,
+    Users,
+} from 'lucide-react';
 
 export default function LandingPage() {
     return (
@@ -9,7 +18,7 @@ export default function LandingPage() {
             <Head title="Welcome to Homey!" />
             <div className="flex h-screen flex-col items-center bg-linear-to-br">
                 <header className="w-full">
-                    <div className="mx-auto flex items-center justify-between px-4 py-6 md:max-w-7xl">
+                    <div className="mx-auto flex items-center justify-between px-4 py-6 md:max-w-6xl">
                         <div>Kasana</div>
                         <div className="flex items-center space-x-6">
                             <ul className="hidden items-center space-x-6 text-sm font-medium md:flex">
@@ -31,8 +40,8 @@ export default function LandingPage() {
                     </div>
                 </header>
 
-                <section className="w-full md:my-10">
-                    <div className="mx-auto flex flex-col items-center justify-between space-y-10 px-4 py-6 md:max-w-7xl">
+                <section className="w-full md:mt-10">
+                    <div className="mx-auto flex flex-col items-center justify-between space-y-10 px-4 py-6 md:max-w-6xl">
                         <div className="flex flex-col items-center">
                             <div className="mb-8 flex translate-y-0 items-center rounded-full border border-terracotta-400/15 bg-terracotta-800/25 px-5 py-1.5 text-xs font-semibold tracking-wider text-terracotta-400 opacity-100 transition-all duration-750 starting:translate-y-6 starting:opacity-0">
                                 <span className="mr-3">
@@ -48,7 +57,7 @@ export default function LandingPage() {
                                 in 2 minutes
                             </h1>
 
-                            <p className="mt-4 max-w-2xl translate-y-0 text-center text-lg opacity-100 transition-all delay-300 duration-750 dark:text-terracotta-100/60 starting:translate-y-6 starting:opacity-0">
+                            <p className="mt-4 max-w-2xl translate-y-0 text-center text-lg text-muted-foreground opacity-100 transition-all delay-300 duration-750 starting:translate-y-6 starting:opacity-0">
                                 Tell Kasana about your home, your family, and
                                 your standards. Our AI builds a personalized
                                 cleaning plan — with task assignments,
@@ -72,7 +81,7 @@ export default function LandingPage() {
                                     Join the Waitlist <ArrowRight />
                                 </div>
                             </Button>
-                            <span className="text-xs dark:text-terracotta-100/40">
+                            <span className="text-xs text-muted-foreground">
                                 Free to use. No ads. No data selling. Ever.
                             </span>
                         </div>
@@ -80,10 +89,10 @@ export default function LandingPage() {
                 </section>
 
                 <section className="my-4 w-full md:my-10">
-                    <div className="mx-auto flex w-full items-center justify-center space-y-10 px-4 py-6 md:max-w-7xl">
+                    <div className="mx-auto flex w-full items-center justify-center space-y-10 px-4 py-6 md:max-w-6xl">
                         <div className="grid gap-6 md:grid-cols-3">
                             <div className="flex w-60 flex-col justify-center space-y-2">
-                                <span className="text-center text-4xl font-extrabold text-terracotta-500">
+                                <span className="text-center text-4xl font-extrabold text-primary">
                                     2 min
                                 </span>
                                 <span className="text-center text-xs dark:text-terracotta-100/60">
@@ -92,23 +101,147 @@ export default function LandingPage() {
                             </div>
 
                             <div className="flex flex-col justify-center space-y-2">
-                                <span className="text-center text-4xl font-extrabold text-terracotta-500">
+                                <span className="text-center text-4xl font-extrabold text-primary">
                                     85%
                                 </span>
-                                <span className="text-center text-xs dark:text-terracotta-100/60">
+                                <span className="text-center text-xs text-muted-foreground">
                                     Task completion on AI-generated plans
                                 </span>
                             </div>
 
                             <div className="flex flex-col justify-center space-y-2">
-                                <span className="text-center text-4xl font-extrabold text-terracotta-500">
+                                <span className="text-center text-4xl font-extrabold text-primary">
                                     14+
                                 </span>
-                                <span className="text-center text-xs dark:text-terracotta-100/60">
+                                <span className="text-center text-xs text-muted-foreground">
                                     Average streak plans
                                 </span>
                             </div>
                         </div>
+                    </div>
+                </section>
+                <section className="my-4 w-full md:my-10">
+                    <div className="mx-auto flex w-full flex-col items-center justify-center space-y-10 px-4 py-6 md:max-w-6xl">
+                        <header className="flex w-full flex-col items-center space-y-2">
+                            <h4 className="text-md text-center tracking-wider text-primary uppercase">
+                                Features
+                            </h4>
+                            <Heading level={3}>
+                                Everything your home needs
+                            </Heading>
+                            <p className="text-center text-muted-foreground">
+                                Kasana handles the planning so you can focus on
+                                the doing.
+                            </p>
+                        </header>
+                        <div className="mx-auto grid w-full gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+                            <div className="flex flex-col rounded-lg border border-terracotta-700/20 bg-card p-6">
+                                <div className="mb-4 flex h-13 w-13 items-center justify-center rounded-lg border border-terracotta-700/20 bg-primary/10 text-primary">
+                                    <SparklesIcon size="26" />
+                                </div>
+                                <h2 className="mb-2 text-lg font-semibold">
+                                    AI-Generated Plans
+                                </h2>
+                                <p className="text-sm text-muted-foreground">
+                                    Answer a few questions about your home and
+                                    family. Our AI creates a complete cleaning
+                                    schedule tailored to your life — rooms,
+                                    frequencies, assignments, everything.
+                                </p>
+                            </div>
+                            <div className="flex flex-col rounded-lg border border-terracotta-700/20 bg-card p-6">
+                                <div className="mb-4 flex h-13 w-13 items-center justify-center rounded-lg border border-terracotta-700/20 bg-primary/10 text-primary">
+                                    <Flame
+                                        size={26}
+                                        className="text-orange-300"
+                                    />
+                                </div>
+                                <h2 className="mb-2 text-lg font-semibold">
+                                    Streaks & Achievements
+                                </h2>
+                                <p className="text-sm text-muted-foreground">
+                                    Build momentum with daily streaks. Unlock
+                                    achievements as you hit milestones. Cleaning
+                                    becomes a habit, not a chore.
+                                </p>
+                            </div>
+                            <div className="flex flex-col rounded-lg border border-terracotta-700/20 bg-card p-6">
+                                <div className="mb-4 flex h-13 w-13 items-center justify-center rounded-lg border border-terracotta-700/20 bg-primary/10 text-primary">
+                                    <Users
+                                        size={26}
+                                        className="text-teal-300"
+                                    />
+                                </div>
+                                <h2 className="mb-2 text-lg font-semibold">
+                                    Family Task Sharing
+                                </h2>
+                                <p className="text-sm text-muted-foreground">
+                                    Assign tasks to every household member. Set
+                                    up fair rotations. Everyone knows what they
+                                    need to do — and when.
+                                </p>
+                            </div>
+                            <div className="flex flex-col rounded-lg border border-terracotta-700/20 bg-card p-6">
+                                <div className="mb-4 flex h-13 w-13 items-center justify-center rounded-lg border border-terracotta-700/20 bg-primary/10 text-primary">
+                                    <Shield
+                                        size={26}
+                                        className="text-sage-500"
+                                    />
+                                </div>
+                                <h2 className="mb-2 text-lg font-semibold">
+                                    Kid Mode & Parental Controls
+                                </h2>
+                                <p className="text-sm text-muted-foreground">
+                                    Age-appropriate tasks only. Big, friendly
+                                    interface with celebrations and stars.
+                                    Parents control everything. No account
+                                    needed for children.
+                                </p>
+                            </div>
+                            <div className="flex flex-col rounded-lg border border-terracotta-700/20 bg-card p-6">
+                                <div className="mb-4 flex h-13 w-13 items-center justify-center rounded-lg border border-terracotta-700/20 bg-primary/10 text-primary">
+                                    <Star
+                                        size={26}
+                                        className="text-purple-500"
+                                    />
+                                </div>
+                                <h2 className="mb-2 text-lg font-semibold">
+                                    Smart Suggestions
+                                </h2>
+                                <p className="text-sm text-muted-foreground">
+                                    Kasana learns from your habits. Missed a
+                                    task? It suggests rescheduling. Seasonal
+                                    deep clean? It reminds you. Your plan gets
+                                    smarter over time.
+                                </p>
+                            </div>
+                            <div className="flex flex-col rounded-lg border border-terracotta-700/20 bg-card p-6">
+                                <div className="mb-4 flex h-13 w-13 items-center justify-center rounded-lg border border-terracotta-700/20 bg-primary/10 text-primary">
+                                    <Heart size={26} />
+                                </div>
+                                <h2 className="mb-2 text-lg font-semibold">
+                                    Free to Use
+                                </h2>
+                                <p className="text-sm text-muted-foreground">
+                                    Kasana is free. No ads, no data selling, no
+                                    hidden fees. Upgrade to Plus only if you
+                                    want more AI features and multiple
+                                    households.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section className="my-4 w-full md:my-10">
+                    <div className="mx-auto flex w-full flex-col items-center justify-center space-y-10 px-4 py-6 md:max-w-6xl">
+                        <header className="flex w-full flex-col items-center space-y-2">
+                            <h4 className="text-md text-center tracking-wider text-sage-500 uppercase">
+                                How it works
+                            </h4>
+                            <Heading level={3}>
+                                Three steps to a cleaner home
+                            </Heading>
+                        </header>
                     </div>
                 </section>
             </div>
