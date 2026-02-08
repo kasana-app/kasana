@@ -6,9 +6,29 @@ import { MainNavHorizontal } from '@/components/organisms/MainNavHorizontal';
 import { MobileHeader } from '@/components/organisms/MobileHeader';
 import { useHousehold } from '@/hooks/use-household';
 import { useKasanaNavigation } from '@/hooks/use-kasana-navigation';
+import { logout } from '@/routes';
+import { edit as userProfileEdit } from '@/routes/user-profile';
 import { type User } from '@/types';
 import { router, usePage } from '@inertiajs/react';
 import { type ReactNode } from 'react';
+
+/**
+ * Helper function to add initials to user object
+ * Generates initials from the user's name
+ */
+function getUserWithInitials(user: User): User & { initials: string } {
+    const initials = user.name
+        .split(' ')
+        .map((n) => n[0])
+        .join('')
+        .toUpperCase()
+        .slice(0, 2);
+
+    return {
+        ...user,
+        initials,
+    };
+}
 
 /**
  * KasanaAppLayout - Main Application Layout
@@ -49,168 +69,72 @@ export interface KasanaAppLayoutProps {
 }
 
 /**
- * Convert User to UserMenuUser (adds initials)
- */
-function getUserWithInitials(user: User) {
-    const initials = user.name
-        .split(' ')
-        .map((n) => n[0])
-        .join('')
-        .toUpperCase()
-        .slice(0, 2);
-
-    return {
-        name: user.name,
-        email: user.email,
-        initials,
-        avatarUrl: user.avatar,
-    };
-}
-
-/**
- * Main layout wrapper - connects to Inertia or uses provided props
+ * KasanaAppLayout Component
+ *
+ * The main application layout wrapper that provides:
+ * - Responsive navigation (sidebar on desktop, bottom tabs on mobile)
+ * - Header with user info and notifications
+ * - Content area for page children
+ * - Optional FAB for quick actions
+ *
+ * @example
+ * ```tsx
+ * <KasanaAppLayout title="Dashboard">
+ *   <YourPageContent />
+ * </KasanaAppLayout>
+ * ```
  */
 export default function KasanaAppLayout({
     children,
-    title = 'Dashboard',
-    user: userProp,
-    currentPath: currentPathProp,
+    title = 'Kasana',
+    user: propUser,
+    currentPath: propPath,
     variant = 'sidebar',
     showFab = false,
     onFabClick,
     fabLabel = 'Add',
 }: KasanaAppLayoutProps) {
-    // For Storybook: use props directly
-    if (userProp && currentPathProp) {
-        const user = getUserWithInitials(userProp);
-        const navigate = (path: string) => console.log('Navigate to:', path);
+    // Get user from props or from Inertia page props
+    const pageUser = usePage<{ auth: { user: User } }>().props.auth?.user;
+    const rawUser = propUser || pageUser;
+    const user = rawUser ? getUserWithInitials(rawUser) : rawUser;
 
-        return (
-            <KasanaAppLayoutPresentation
-                currentPath={currentPathProp}
-                navigate={navigate}
-                user={user}
-                title={title}
-                variant={variant}
-                showFab={showFab}
-                onFabClick={onFabClick}
-                fabLabel={fabLabel}
-            >
-                {children}
-            </KasanaAppLayoutPresentation>
-        );
-    }
+    // Get current path from props or from hook
+    const { currentPath: hookPath } = useKasanaNavigation();
+    const currentPath = propPath || hookPath;
 
-    // For Inertia: use hooks
-    return (
-        <KasanaAppLayoutConnected
-            title={title}
-            variant={variant}
-            showFab={showFab}
-            onFabClick={onFabClick}
-            fabLabel={fabLabel}
-        >
-            {children}
-        </KasanaAppLayoutConnected>
-    );
-}
+    // Get household data
+    const { households, switchHousehold, createHousehold } = useHousehold();
 
-/**
- * Inertia-connected version - uses hooks
- */
-function KasanaAppLayoutConnected({
-    children,
-    title,
-    variant,
-    showFab,
-    onFabClick,
-    fabLabel,
-}: Omit<KasanaAppLayoutProps, 'user' | 'currentPath'>) {
-    const { props } = usePage<{ auth: { user: User } }>();
-    const { currentPath, navigate } = useKasanaNavigation();
-    const { households, currentHouseholdId, switchHousehold, createHousehold } =
-        useHousehold();
-    const user = getUserWithInitials(props.auth.user);
+    // Map household data for the component
+    const mappedHouseholds: Household[] =
+        households?.map((h) => ({
+            id: h.id,
+            name: h.name,
+            memberCount: 1,
+            isCurrent: h.isCurrent ?? false,
+        })) ?? [];
 
-    // Transform households to ensure isCurrent is always a boolean
-    const transformedHouseholds = households.map((h) => ({
-        id: h.id,
-        name: h.name,
-        memberCount: h.memberCount,
-        isCurrent: h.isCurrent ?? false,
-    }));
-
-    return (
-        <KasanaAppLayoutPresentation
-            currentPath={currentPath}
-            navigate={navigate}
-            user={user}
-            title={title || 'Dashboard'}
-            variant={variant || 'sidebar'}
-            showFab={showFab}
-            onFabClick={onFabClick}
-            fabLabel={fabLabel}
-            households={transformedHouseholds}
-            currentHouseholdId={currentHouseholdId}
-            onSwitchHousehold={switchHousehold}
-            onCreateHousehold={createHousehold}
-        >
-            {children}
-        </KasanaAppLayoutPresentation>
-    );
-}
-
-/**
- * Presentational component - no hooks, just rendering
- */
-interface KasanaAppLayoutPresentationProps {
-    children: ReactNode;
-    currentPath: string;
-    navigate: (path: string) => void;
-    user: ReturnType<typeof getUserWithInitials>;
-    title: string;
-    variant: 'sidebar' | 'horizontal';
-    showFab?: boolean;
-    onFabClick?: () => void;
-    fabLabel?: string;
-    households?: Household[];
-    currentHouseholdId?: string | null;
-    onSwitchHousehold?: (id: string) => void;
-    onCreateHousehold?: () => void;
-}
-
-function KasanaAppLayoutPresentation({
-    children,
-    currentPath,
-    navigate,
-    user,
-    title,
-    variant,
-    showFab,
-    onFabClick,
-    fabLabel = 'Add',
-    households = [],
-    currentHouseholdId = null,
-    onSwitchHousehold,
-    onCreateHousehold,
-}: KasanaAppLayoutPresentationProps) {
-    const switchHousehold = (id: string) => {
-        if (onSwitchHousehold) {
-            onSwitchHousehold(id);
-        } else {
-            console.warn(
-                `[KasanaAppLayout] Household switching not implemented yet: ${id}`,
-            );
-        }
+    /**
+     * Handle navigation to a specific path
+     */
+    const handleNavigate = (path: string) => {
+        router.visit(path);
     };
 
-    const createHousehold = () => {
-        if (onCreateHousehold) {
-            onCreateHousehold();
-        } else {
-            console.warn(
-                '[KasanaAppLayout] Household creation not implemented yet',
-            );
+    /**
+     * Handle household switch
+     */
+    const handleHouseholdSwitch = (householdId: string) => {
+        switchHousehold(householdId);
+    };
+
+    /**
+     * Handle FAB click
+     */
+    const handleFabClick = () => {
+        if (onFabClick) {
+            onFabClick();
         }
     };
 
@@ -220,13 +144,13 @@ function KasanaAppLayoutPresentation({
     const handleUserAction = (action: string) => {
         switch (action) {
             case 'profile':
-                router.visit('/user/profile');
+                router.visit(userProfileEdit.url());
                 break;
             case 'settings':
-                router.visit('/settings');
+                router.visit(userProfileEdit.url());
                 break;
             case 'logout':
-                router.post('/logout');
+                router.post(logout.url());
                 break;
         }
     };
@@ -234,96 +158,70 @@ function KasanaAppLayoutPresentation({
     // Sidebar variant (vertical sidebar on desktop)
     if (variant === 'sidebar') {
         return (
-            <div className="flex min-h-screen w-full bg-stone-950">
-                {/* Desktop Navigation - Left Sidebar */}
-                <MainNav
-                    currentPath={currentPath}
-                    onNavigate={navigate}
-                    households={households}
-                    onSwitchHousehold={switchHousehold}
-                    onCreateHousehold={createHousehold}
-                    currentUser={user}
-                    onUserAction={handleUserAction}
-                    className="hidden lg:flex"
-                />
-
-                {/* Main Content Area */}
-                <div className="flex flex-1 flex-col">
-                    {/* Mobile Header */}
-                    <MobileHeader
-                        title={title}
-                        currentUser={user}
-                        households={households}
-                        currentHouseholdId={currentHouseholdId || undefined}
-                        onSwitchHousehold={switchHousehold}
-                        onUserAction={handleUserAction}
-                        className="lg:hidden"
-                    />
-
-                    {/* Page Content */}
-                    <main className="flex-1 overflow-x-hidden">{children}</main>
-
-                    {/* Mobile Bottom Navigation */}
-                    <BottomTabBar
-                        currentPath={currentPath}
-                        onNavigate={navigate}
-                        className="lg:hidden"
-                    />
-
-                    {/* Floating Action Button (Mobile Only) */}
-                    {showFab && onFabClick && (
-                        <FloatingActionButton
-                            onClick={onFabClick}
-                            label={fabLabel}
+            <>
+                {/* Desktop: Sidebar Layout */}
+                <div className="hidden lg:block">
+                    <div className="grid min-h-screen grid-cols-[auto_1fr]">
+                        <MainNav
+                            currentUser={user}
+                            currentPath={currentPath}
+                            onNavigate={handleNavigate}
+                            households={mappedHouseholds}
+                            onSwitchHousehold={handleHouseholdSwitch}
+                            onCreateHousehold={createHousehold}
+                            onUserAction={handleUserAction}
                         />
-                    )}
+                        <main className="overflow-auto">
+                            <div className="container py-6">{children}</div>
+                        </main>
+                    </div>
                 </div>
-            </div>
+
+                {/* Mobile: Header + Bottom Tab Bar + FAB */}
+                <div className="block lg:hidden">
+                    <div className="flex min-h-screen flex-col">
+                        <MobileHeader
+                            title={title}
+                            currentUser={user}
+                            onUserAction={handleUserAction}
+                        />
+                        <main className="mb-16 flex-1 overflow-auto">
+                            <div className="container py-4">{children}</div>
+                        </main>
+                        <BottomTabBar
+                            currentPath={currentPath}
+                            onNavigate={handleNavigate}
+                        />
+                        {showFab && (
+                            <FloatingActionButton
+                                onClick={handleFabClick}
+                                label={fabLabel}
+                            />
+                        )}
+                    </div>
+                </div>
+            </>
         );
     }
 
-    // Horizontal variant (horizontal nav on desktop, max-width 7xl)
+    // Horizontal variant (top nav bar)
     return (
-        <div className="min-h-screen w-full bg-stone-950">
-            {/* Desktop Navigation - Horizontal Top Bar */}
-            <MainNavHorizontal
-                currentPath={currentPath}
-                onNavigate={navigate}
-                households={households}
-                onSwitchHousehold={switchHousehold}
-                onCreateHousehold={createHousehold}
-                currentUser={user}
-                onUserAction={handleUserAction}
-                className="hidden lg:block"
-            />
-
-            {/* Mobile Header */}
-            <MobileHeader
-                title={title}
-                currentUser={user}
-                households={households}
-                currentHouseholdId={currentHouseholdId || undefined}
-                onSwitchHousehold={switchHousehold}
-                onUserAction={handleUserAction}
-                className="lg:hidden"
-            />
-
-            {/* Main Content - Max Width Container */}
-            <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-                {children}
-            </main>
-
-            {/* Mobile Bottom Navigation */}
-            <BottomTabBar
-                currentPath={currentPath}
-                onNavigate={navigate}
-                className="lg:hidden"
-            />
-
-            {/* Floating Action Button (Mobile Only) */}
-            {showFab && onFabClick && (
-                <FloatingActionButton onClick={onFabClick} label={fabLabel} />
-            )}
-        </div>
+        <>
+            {/* Desktop & Mobile: Horizontal Layout */}
+            <div className="flex min-h-screen flex-col">
+                <MainNavHorizontal
+                    currentUser={user}
+                    currentPath={currentPath}
+                    onNavigate={handleNavigate}
+                    households={mappedHouseholds}
+                    onSwitchHousehold={handleHouseholdSwitch}
+                    onCreateHousehold={createHousehold}
+                    onUserAction={handleUserAction}
+                />
+                <main className="flex-1 overflow-auto">
+                    <div className="container py-6">{children}</div>
+                </main>
+            </div>
+        </>
     );
 }

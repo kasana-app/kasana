@@ -1,3 +1,5 @@
+import householdsRoutes from '@/routes/households';
+import onboardingHouseholdType from '@/routes/onboarding/household-type';
 import type { SharedData } from '@/types';
 import { router, usePage } from '@inertiajs/react';
 
@@ -24,7 +26,7 @@ export function useHousehold() {
      */
     const switchHousehold = (id: string) => {
         router.patch(
-            '/households/switch',
+            householdsRoutes.switch.url(),
             { household_id: id },
             {
                 preserveState: false,
@@ -37,7 +39,7 @@ export function useHousehold() {
      * Create a new household
      */
     const createHousehold = () => {
-        router.visit('/onboarding/household-type');
+        router.visit(onboardingHouseholdType.create.url());
     };
 
     return {

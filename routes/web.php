@@ -34,6 +34,10 @@ Route::middleware('auth')->group(function (): void {
     Route::patch('households/switch', [HouseholdSelectorController::class, 'update'])
         ->name('households.switch');
 
+    // Household Creation...
+    Route::get('household/create', fn () => Inertia::render('household-create'))
+        ->name('household.create');
+
     // User...
     Route::delete('user', [UserController::class, 'destroy'])->name('user.destroy');
 
