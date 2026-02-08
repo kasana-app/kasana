@@ -31,7 +31,7 @@ export default function LandingPage() {
                     </div>
                 </header>
 
-                <section className="w-full">
+                <section className="w-full md:my-10">
                     <div className="mx-auto flex flex-col items-center justify-between space-y-10 px-4 py-6 md:max-w-7xl">
                         <div className="flex flex-col items-center">
                             <div className="mb-8 flex translate-y-0 items-center rounded-full border border-terracotta-400/15 bg-terracotta-800/25 px-5 py-1.5 text-xs font-semibold tracking-wider text-terracotta-400 opacity-100 transition-all duration-750 starting:translate-y-6 starting:opacity-0">
