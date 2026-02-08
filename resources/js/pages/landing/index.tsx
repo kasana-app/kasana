@@ -11,7 +11,7 @@ export default function LandingPage() {
                 <header className="w-full">
                     <div className="mx-auto flex items-center justify-between px-4 py-6 md:max-w-7xl">
                         <div>Kasana</div>
-                        <ul className="flex items-center space-x-6 text-sm font-medium">
+                        <ul className="hidden items-center space-x-6 text-sm font-medium md:flex">
                             <li className="transition-all dark:text-terracotta-100/50 dark:hover:text-white">
                                 Features
                             </li>
@@ -64,7 +64,6 @@ export default function LandingPage() {
                                 name="name"
                                 placeholder="your@email.com"
                                 required
-                                autoFocus
                                 tabIndex={1}
                                 autoComplete="name"
                             />
