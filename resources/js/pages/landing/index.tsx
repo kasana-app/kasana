@@ -19,7 +19,14 @@ export default function LandingPage() {
             <div className="flex h-screen flex-col items-center bg-linear-to-br">
                 <header className="w-full">
                     <div className="mx-auto flex items-center justify-between px-4 py-6 md:max-w-6xl">
-                        <div>Kasana</div>
+                        <div className="flex items-center">
+                            <div className="mr-3 flex h-8 w-8 items-center justify-center rounded-md bg-primary font-display font-extrabold">
+                                K
+                            </div>
+                            <span className="font-display text-lg font-extrabold">
+                                Kasana
+                            </span>
+                        </div>
                         <div className="flex items-center space-x-6">
                             <ul className="hidden items-center space-x-6 text-sm font-medium md:flex">
                                 <li className="transition-all dark:text-terracotta-100/50 dark:hover:text-white">
@@ -49,7 +56,7 @@ export default function LandingPage() {
                                 </span>
                                 <span>AI-powered home management</span>
                             </div>
-                            <h1 className="max-w-3xl translate-y-0 text-center text-6xl leading-14 font-bold opacity-100 transition-all delay-150 duration-750 starting:translate-y-6 starting:opacity-0">
+                            <h1 className="max-w-3xl translate-y-0 text-center font-display text-6xl leading-14 font-bold opacity-100 transition-all delay-150 duration-750 starting:translate-y-6 starting:opacity-0">
                                 Your cleaning schedule,{' '}
                                 <span className="bg-linear-to-r from-terracotta-400 to-orange-400 bg-clip-text text-transparent">
                                     created by AI
