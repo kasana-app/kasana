@@ -99,27 +99,36 @@ export default function LandingPage() {
                     <div className="mx-auto flex w-full items-center justify-center space-y-10 px-4 py-6 md:max-w-6xl">
                         <div className="grid gap-6 md:grid-cols-3">
                             <div className="flex w-60 flex-col justify-center space-y-2">
-                                <span className="text-center text-4xl font-extrabold text-primary">
+                                <Heading
+                                    level={1}
+                                    className="text-center font-extrabold text-primary"
+                                >
                                     2 min
-                                </span>
+                                </Heading>
                                 <span className="text-center text-xs dark:text-terracotta-100/60">
                                     Setup time with AI
                                 </span>
                             </div>
 
                             <div className="flex flex-col justify-center space-y-2">
-                                <span className="text-center text-4xl font-extrabold text-primary">
+                                <Heading
+                                    level={1}
+                                    className="text-center font-extrabold text-primary"
+                                >
                                     85%
-                                </span>
+                                </Heading>
                                 <span className="text-center text-xs text-muted-foreground">
                                     Task completion on AI-generated plans
                                 </span>
                             </div>
 
                             <div className="flex flex-col justify-center space-y-2">
-                                <span className="text-center text-4xl font-extrabold text-primary">
+                                <Heading
+                                    level={1}
+                                    className="text-center font-extrabold text-primary"
+                                >
                                     14+
-                                </span>
+                                </Heading>
                                 <span className="text-center text-xs text-muted-foreground">
                                     Average streak plans
                                 </span>
