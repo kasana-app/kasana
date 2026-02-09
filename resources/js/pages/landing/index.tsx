@@ -249,12 +249,12 @@ export default function LandingPage() {
                                 Three steps to a cleaner home
                             </Heading>
                         </header>
-                        <div className="mx-auto grid w-full gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
-                            <div className="relative flex flex-col space-y-6">
+                        <div className="mx-auto flex w-full flex-wrap justify-center gap-10 lg:flex-nowrap lg:gap-28">
+                            <div className="flex flex-col space-y-6 md:w-1/3">
                                 <div className="flex flex-col -space-y-3">
                                     <Heading
-                                        level={2}
-                                        className="text-center font-extrabold text-muted-foreground opacity-50"
+                                        level={1}
+                                        className="text-center font-extrabold text-muted-foreground opacity-30"
                                     >
                                         01
                                     </Heading>
@@ -269,11 +269,11 @@ export default function LandingPage() {
                                 </div>
                             </div>
 
-                            <div className="relative flex flex-col space-y-6">
+                            <div className="flex flex-col space-y-6 md:w-1/3">
                                 <div className="flex flex-col -space-y-3">
                                     <Heading
-                                        level={2}
-                                        className="text-center font-extrabold text-muted-foreground opacity-50"
+                                        level={1}
+                                        className="text-center font-extrabold text-muted-foreground opacity-30"
                                     >
                                         02
                                     </Heading>
@@ -289,11 +289,11 @@ export default function LandingPage() {
                                 </div>
                             </div>
 
-                            <div className="relative flex flex-col space-y-6">
+                            <div className="flex flex-col space-y-6 md:w-1/3">
                                 <div className="flex flex-col -space-y-3">
                                     <Heading
-                                        level={2}
-                                        className="text-center font-extrabold text-muted-foreground opacity-50"
+                                        level={1}
+                                        className="text-center font-extrabold text-muted-foreground opacity-30"
                                     >
                                         03
                                     </Heading>
