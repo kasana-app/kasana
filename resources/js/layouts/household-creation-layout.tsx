@@ -85,7 +85,7 @@ export default function HouseholdCreationLayout({
                 {/* Title + Description - LEFT ALIGNED */}
                 {title && (
                     <div className="mb-6">
-                        <Heading level={3} className="mb-2 text-stone-100">
+                        <Heading level={3} className="mb-2 dark:text-stone-100">
                             {title}
                         </Heading>
                         {description && (

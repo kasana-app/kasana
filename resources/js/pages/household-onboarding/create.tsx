@@ -22,7 +22,7 @@ export default function CreateHouseholdOnboardingHomeTypePage() {
                                     <div>
                                         <Heading
                                             level={2}
-                                            className="text-center"
+                                            className="text-center dark:text-stone-100"
                                         >
                                             Welcome to Kasana!
                                         </Heading>
