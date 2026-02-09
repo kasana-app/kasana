@@ -252,8 +252,8 @@ export default function LandingPage() {
 
             <div className="min-h-screen bg-stone-950 text-stone-100 antialiased">
                 {/* ═══ NAVIGATION ═══ */}
-                <nav className="sticky top-0 z-50 border-b border-stone-800/40 bg-stone-950/90 backdrop-blur-lg">
-                    <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+                <nav className="sticky top-0 z-50 border-b border-stone-800/40 bg-stone-950/90 px-4 backdrop-blur-lg sm:px-6 lg:px-8">
+                    <div className="mx-auto flex h-16 max-w-7xl items-center justify-between">
                         <a
                             href="#"
                             className="relative flex items-center gap-2 transition-opacity hover:opacity-80"
