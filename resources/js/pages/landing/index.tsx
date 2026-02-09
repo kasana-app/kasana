@@ -249,6 +249,65 @@ export default function LandingPage() {
                                 Three steps to a cleaner home
                             </Heading>
                         </header>
+                        <div className="mx-auto grid w-full gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+                            <div className="relative flex flex-col space-y-6">
+                                <div className="flex flex-col -space-y-3">
+                                    <Heading
+                                        level={2}
+                                        className="text-center font-extrabold text-muted-foreground opacity-50"
+                                    >
+                                        01
+                                    </Heading>
+                                    <Heading level={5} className="text-center">
+                                        Tell us about your home
+                                    </Heading>
+                                </div>
+                                <div className="text-center text-sm text-muted-foreground">
+                                    Select your rooms, add household members,
+                                    and set your cleaning preferences. Takes
+                                    about 90 seconds.
+                                </div>
+                            </div>
+
+                            <div className="relative flex flex-col space-y-6">
+                                <div className="flex flex-col -space-y-3">
+                                    <Heading
+                                        level={2}
+                                        className="text-center font-extrabold text-muted-foreground opacity-50"
+                                    >
+                                        02
+                                    </Heading>
+                                    <Heading level={5} className="text-center">
+                                        AI builds your plan
+                                    </Heading>
+                                </div>
+                                <div className="text-center text-sm text-muted-foreground">
+                                    Our AI generates a complete schedule —
+                                    tasks, frequencies, assignments, and time
+                                    estimates. All personalized to your
+                                    household.
+                                </div>
+                            </div>
+
+                            <div className="relative flex flex-col space-y-6">
+                                <div className="flex flex-col -space-y-3">
+                                    <Heading
+                                        level={2}
+                                        className="text-center font-extrabold text-muted-foreground opacity-50"
+                                    >
+                                        03
+                                    </Heading>
+                                    <Heading level={5} className="text-center">
+                                        Start cleaning (with streaks)
+                                    </Heading>
+                                </div>
+                                <div className="text-center text-sm text-muted-foreground">
+                                    Complete tasks, build streaks, earn
+                                    achievements. Adjust anything you want. Your
+                                    plan evolves with you.
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
             </div>
