@@ -84,7 +84,7 @@ export const SelectionCard: React.FC<SelectionCardProps> = ({
                     {label}
                 </Heading>
                 {description && (
-                    <Text size="xs" className="text-stone-400">
+                    <Text size="xs" variant="muted">
                         {description}
                     </Text>
                 )}

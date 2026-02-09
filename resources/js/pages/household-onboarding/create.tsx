@@ -1,31 +1,15 @@
+import { EmojiIcon, Heading } from '@/components';
 import { Button } from '@/components/ui/button';
-import HouseholdCreationLayout from '@/layouts/household-creation-layout';
+import KasanaEmptyLayout from '@/layouts/kasana-empty-layout';
 import onboardingHousehold from '@/routes/onboarding/household';
 import { Form, Head } from '@inertiajs/react';
-import { ChevronRight, LoaderCircle } from 'lucide-react';
+import { ArrowRight, LoaderCircle } from 'lucide-react';
 
-export interface HomeTypeCreateProps {
-    backUrl?: string;
-}
-
-export default function CreateHouseholdOnboardingHomeTypePage({
-    backUrl,
-}: HomeTypeCreateProps) {
+export default function CreateHouseholdOnboardingHomeTypePage() {
     return (
         <>
             <Head title="What type of household is it?" />
-            <HouseholdCreationLayout
-                currentStep={1}
-                title="Welcome to Kasana!"
-                description="Let's set up your home in 2 minutes. AI will create a personalized cleaning schedule."
-                totalSteps={3}
-                showBack={!!backUrl}
-                onBack={() => {
-                    if (backUrl) {
-                        window.location.href = backUrl;
-                    }
-                }}
-            >
+            <KasanaEmptyLayout>
                 <Form
                     {...onboardingHousehold.store.form()}
                     disableWhileProcessing
@@ -33,25 +17,50 @@ export default function CreateHouseholdOnboardingHomeTypePage({
                 >
                     {({ processing }) => (
                         <>
-                            <div className="">Hello Mundo!</div>
+                            <div className="flex min-h-96 flex-col justify-between space-y-4">
+                                <div className="flex flex-1 flex-col justify-between">
+                                    <div>
+                                        <Heading
+                                            level={2}
+                                            className="text-center"
+                                        >
+                                            Welcome to Kasana!
+                                        </Heading>
+                                        <p className="text-center text-muted-foreground">
+                                            Let's set up your home in 2 minutes.
+                                        </p>
+                                        <p className="text-center text-muted-foreground">
+                                            AI will create a personalized
+                                            cleaning schedule.
+                                        </p>
+                                    </div>
 
-                            <div className="mt-auto pt-8">
-                                <Button
-                                    type="submit"
-                                    className="w-full py-6"
-                                    size="lg"
-                                    disabled={processing}
-                                >
-                                    {processing && (
-                                        <LoaderCircle className="h-4 w-4 animate-spin" />
-                                    )}
-                                    Continue <ChevronRight />
-                                </Button>
+                                    <div className="flex items-center justify-center">
+                                        <EmojiIcon emoji={'sparkles'} />
+                                        <span className="ml-2 text-center text-xs font-semibold tracking-widest text-secondary uppercase">
+                                            Generate Your AI Cleaning Schedule
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <Button
+                                        type="submit"
+                                        className="w-full py-7"
+                                        size="lg"
+                                        disabled={processing}
+                                    >
+                                        {processing && (
+                                            <LoaderCircle className="h-4 w-4 animate-spin" />
+                                        )}
+                                        Let's go <ArrowRight />
+                                    </Button>
+                                </div>
                             </div>
                         </>
                     )}
                 </Form>
-            </HouseholdCreationLayout>
+            </KasanaEmptyLayout>
         </>
     );
 }
