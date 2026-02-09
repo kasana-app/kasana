@@ -258,8 +258,8 @@ export default function LandingPage() {
                                 Three steps to a cleaner home
                             </Heading>
                         </header>
-                        <div className="mx-auto flex w-full flex-wrap justify-center gap-10 lg:flex-nowrap lg:gap-28">
-                            <div className="flex flex-col space-y-6 md:w-1/3">
+                        <div className="mx-auto flex w-full flex-wrap justify-center gap-6 lg:flex-nowrap lg:gap-28">
+                            <div className="flex max-w-lg flex-col space-y-6 md:w-1/3">
                                 <div className="flex flex-col -space-y-3">
                                     <Heading
                                         level={1}
@@ -278,7 +278,7 @@ export default function LandingPage() {
                                 </div>
                             </div>
 
-                            <div className="flex flex-col space-y-6 md:w-1/3">
+                            <div className="flex max-w-lg flex-col space-y-6 md:w-1/3">
                                 <div className="flex flex-col -space-y-3">
                                     <Heading
                                         level={1}
@@ -298,7 +298,7 @@ export default function LandingPage() {
                                 </div>
                             </div>
 
-                            <div className="flex flex-col space-y-6 md:w-1/3">
+                            <div className="flex max-w-lg flex-col space-y-6 md:w-1/3">
                                 <div className="flex flex-col -space-y-3">
                                     <Heading
                                         level={1}
