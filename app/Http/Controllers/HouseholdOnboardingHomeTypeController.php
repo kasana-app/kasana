@@ -13,6 +13,9 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Throwable;
 
+use function assert;
+use function to_route;
+
 final readonly class HouseholdOnboardingHomeTypeController
 {
     public function create(
@@ -44,13 +47,19 @@ final readonly class HouseholdOnboardingHomeTypeController
         /** @var array<string, mixed> $metadata */
         $metadata = $storeHomeTypeRequest->input('metadata', []);
 
-        $saveHouseholdOnboardingHomeType->handle(
+        $saveHouseholdOnboardingHomeType = $saveHouseholdOnboardingHomeType->handle(
             householdOnboarding: $householdOnboarding,
             homeType: HomeType::from($storeHomeTypeRequest->integer('type')),
             metadata: $metadata
         );
 
-        // Home is the last step - onboarding is complete
-        return to_route('dashboard');
+        $nextStep = $saveHouseholdOnboardingHomeType->householdOnboarding->current_step->next();
+
+        assert($nextStep !== null, 'Start step must have a next step');
+
+        return to_route($nextStep->routeName(), [
+            'householdOnboarding' => $householdOnboarding->id,
+        ]);
+
     }
 }

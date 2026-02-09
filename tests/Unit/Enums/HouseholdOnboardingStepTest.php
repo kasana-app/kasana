@@ -37,15 +37,18 @@ test('returns metadata for Type step', function (): void {
 });
 
 test('Start step next is Type', function (): void {
-    expect(HouseholdOnboardingStep::Start->next())->toBe(HouseholdOnboardingStep::Type);
+    expect(HouseholdOnboardingStep::Start->next())
+        ->toBe(HouseholdOnboardingStep::Home);
 });
 
 test('Type step next is Home', function (): void {
-    expect(HouseholdOnboardingStep::Type->next())->toBe(HouseholdOnboardingStep::Home);
+    expect(HouseholdOnboardingStep::Type->next())
+        ->toBeNull();
 });
 
 test('Home step next is null', function (): void {
-    expect(HouseholdOnboardingStep::Home->next())->toBeNull();
+    expect(HouseholdOnboardingStep::Home->next())
+        ->toBe(HouseholdOnboardingStep::Type);
 });
 
 test('Start step previous is null', function (): void {
@@ -53,11 +56,13 @@ test('Start step previous is null', function (): void {
 });
 
 test('Type step previous is Start', function (): void {
-    expect(HouseholdOnboardingStep::Type->previous())->toBe(HouseholdOnboardingStep::Start);
+    expect(HouseholdOnboardingStep::Type->previous())
+        ->toBe(HouseholdOnboardingStep::Home);
 });
 
 test('Home step previous is Type', function (): void {
-    expect(HouseholdOnboardingStep::Home->previous())->toBe(HouseholdOnboardingStep::Type);
+    expect(HouseholdOnboardingStep::Home->previous())
+        ->toBeNull();
 });
 
 test('Start step is first', function (): void {
@@ -67,8 +72,8 @@ test('Start step is first', function (): void {
 });
 
 test('Home step is last', function (): void {
-    expect(HouseholdOnboardingStep::Home->isLast())->toBeTrue()
-        ->and(HouseholdOnboardingStep::Type->isLast())->toBeFalse()
+    expect(HouseholdOnboardingStep::Type->isLast())->toBeTrue()
+        ->and(HouseholdOnboardingStep::Home->isLast())->toBeFalse()
         ->and(HouseholdOnboardingStep::Start->isLast())->toBeFalse();
 });
 

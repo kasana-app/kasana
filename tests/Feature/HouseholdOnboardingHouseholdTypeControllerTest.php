@@ -81,7 +81,7 @@ test('user can submit household type',
             'type' => HouseholdType::Family->value,
         ]);
 
-        $response->assertRedirect(route('onboarding.home-type.create', ['householdOnboarding' => $onboarding]));
+        $response->assertRedirect(route('dashboard'));
 
         $this->assertDatabaseHas('household_onboarding_house_types', [
             'household_onboarding_id' => $onboarding->id,

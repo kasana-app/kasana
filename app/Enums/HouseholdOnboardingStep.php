@@ -73,8 +73,8 @@ enum HouseholdOnboardingStep: string
     {
         return match ($this) {
             self::Start => null,
-            self::Type => self::Start,
-            self::Home => self::Type,
+            self::Type => self::Home,
+            self::Home => null,
         };
     }
 
@@ -91,6 +91,6 @@ enum HouseholdOnboardingStep: string
      */
     public function isLast(): bool
     {
-        return $this === self::Home;
+        return $this === self::Type;
     }
 }

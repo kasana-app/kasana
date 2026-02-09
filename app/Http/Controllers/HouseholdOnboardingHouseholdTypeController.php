@@ -45,17 +45,13 @@ final readonly class HouseholdOnboardingHouseholdTypeController
         /** @var array<string, mixed> $metadata */
         $metadata = $storeHouseholdTypeRequest->input('metadata', []);
 
-        $householdOnboardingHouseType = $saveHouseholdOnboardingHouseType->handle(
+        $saveHouseholdOnboardingHouseType->handle(
             householdOnboarding: $householdOnboarding,
             householdType: HouseholdType::from($storeHouseholdTypeRequest->integer('type')),
             metadata: $metadata
         );
 
-        $currentStep = $householdOnboardingHouseType->householdOnboarding->current_step;
-        $nextStep = $currentStep->next();
-
-        assert($nextStep !== null, 'Type step must have a next step');
-
-        return to_route($nextStep->routeName(), ['householdOnboarding' => $householdOnboarding]);
+        // Type is the last step, so redirect to dashboard
+        return to_route('dashboard');
     }
 }
