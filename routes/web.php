@@ -119,7 +119,7 @@ Route::middleware('auth')->group(function (): void {
 
 Route::middleware(['auth'])->prefix('onboarding')->name('onboarding.')->group(function (): void {
 
-    Route::get('/household', HouseholdOnboardingController::create(...))
+    Route::get('/household', [HouseholdOnboardingController::class, 'create'])
         ->name('household.create');
 
     Route::post('/household', [HouseholdOnboardingController::class, 'store'])

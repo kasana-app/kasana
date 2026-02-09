@@ -10,10 +10,10 @@ test('returns metadata for Start step', function (): void {
     $metadata = HouseholdOnboardingStep::Start->metadata();
 
     expect($metadata)->toBeInstanceOf(OnboardingStepMetadata::class)
-        ->and($metadata->route)->toBe('onboarding.household.store')
-        ->and($metadata->component)->toBe('onboarding/start')
-        ->and($metadata->title)->toBeString()
-        ->and($metadata->description)->toBeString();
+        ->and($metadata->route)->toBe('onboarding.household.create')
+        ->and($metadata->component)->toBe('household-onboarding/create')
+        ->and($metadata->title)->toBe('What type of household is it?')
+        ->and($metadata->description)->toBe('This helps AI understand your space better');
 });
 
 test('returns metadata for Home step', function (): void {
@@ -60,9 +60,9 @@ test('Type step previous is Start', function (): void {
         ->toBe(HouseholdOnboardingStep::Home);
 });
 
-test('Home step previous is Type', function (): void {
+test('Home step previous is Start', function (): void {
     expect(HouseholdOnboardingStep::Home->previous())
-        ->toBeNull();
+        ->toBe(HouseholdOnboardingStep::Start);
 });
 
 test('Start step is first', function (): void {
@@ -78,7 +78,7 @@ test('Home step is last', function (): void {
 });
 
 test('returns route name for each step', function (): void {
-    expect(HouseholdOnboardingStep::Start->routeName())->toBe('onboarding.household.store')
+    expect(HouseholdOnboardingStep::Start->routeName())->toBe('onboarding.household.create')
         ->and(HouseholdOnboardingStep::Home->routeName())->toBe('onboarding.home-type.create')
         ->and(HouseholdOnboardingStep::Type->routeName())->toBe('onboarding.household-type.create');
 });

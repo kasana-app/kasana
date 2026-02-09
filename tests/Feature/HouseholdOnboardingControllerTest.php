@@ -46,7 +46,7 @@ test('guest cannot create household onboarding',
         $response->assertRedirect(route('login'));
     });
 
-test('create method creates onboarding and redirects to first step',
+test('create method renders landing page',
     /**
      * @throws Throwable
      */
@@ -58,25 +58,15 @@ test('create method creates onboarding and redirects to first step',
 
         $response = $this->get(route('onboarding.household.create'));
 
-        $response->assertRedirect();
+        $response->assertOk();
 
-        // Verify onboarding was created at Start step
-        /** @var HouseholdOnboarding|null $onboarding */
-        $onboarding = HouseholdOnboarding::query()
-            ->where('user_id', $user->id)
-            ->first();
-
-        expect($onboarding)->not->toBeNull()
-            ->and($onboarding->current_step)->toBe(HouseholdOnboardingStep::Start)
-            ->and($onboarding->completed_at)->toBeNull();
-
-        // Start -> Home (next step)
-        $response->assertRedirect(route('onboarding.home-type.create', [
-            'householdOnboarding' => $onboarding->id,
-        ]));
+        $response->assertInertia(fn ($page) => $page
+            ->component('household-onboarding/create')
+            ->has('backUrl')
+        );
     });
 
-test('guest cannot access create method',
+test('guest cannot access landing page',
     /**
      * @throws Throwable
      */

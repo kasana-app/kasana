@@ -16,10 +16,10 @@ enum HouseholdOnboardingStep: string
     {
         return match ($this) {
             self::Start => new OnboardingStepMetadata(
-                route: 'onboarding.household.store',
-                component: 'onboarding/start',
-                title: 'Welcome to Cleanly!',
-                description: 'Let’s get your household set up so you can start creating cleaning schedules.',
+                route: 'onboarding.household.create',
+                component: 'household-onboarding/create',
+                title: 'What type of household is it?',
+                description: 'This helps AI understand your space better',
             ),
             self::Home => new OnboardingStepMetadata(
                 route: 'onboarding.home-type.create',
@@ -74,7 +74,7 @@ enum HouseholdOnboardingStep: string
         return match ($this) {
             self::Start => null,
             self::Type => self::Home,
-            self::Home => null,
+            self::Home => self::Start,
         };
     }
 

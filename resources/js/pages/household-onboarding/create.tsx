@@ -16,8 +16,8 @@ export default function CreateHouseholdOnboardingHomeTypePage({
             <Head title="What type of household is it?" />
             <HouseholdCreationLayout
                 currentStep={1}
-                title="What type of household is it?"
-                description="This helps AI understand your space better"
+                title="Welcome to Kasana!"
+                description="Let's set up your home in 2 minutes. AI will create a personalized cleaning schedule."
                 totalSteps={3}
                 showBack={!!backUrl}
                 onBack={() => {
@@ -27,7 +27,7 @@ export default function CreateHouseholdOnboardingHomeTypePage({
                 }}
             >
                 <Form
-                    {...onboardingHousehold.store.form}
+                    {...onboardingHousehold.store.form()}
                     disableWhileProcessing
                     className="flex flex-1 flex-col"
                 >
