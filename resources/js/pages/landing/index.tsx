@@ -246,20 +246,25 @@ export default function LandingPage() {
 
     return (
         <>
-            <Head title="Welcome to Kasana!" />
+            <Head title="Welcome to Kasana!">
+                <style>{`html { scroll-behavior: smooth; }`}</style>
+            </Head>
 
             <div className="min-h-screen bg-stone-950 text-stone-100 antialiased">
                 {/* ═══ NAVIGATION ═══ */}
                 <nav className="sticky top-0 z-50 border-b border-stone-800/40 bg-stone-950/90 backdrop-blur-lg">
                     <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-                        <div className="relative flex items-center gap-2">
+                        <a
+                            href="#"
+                            className="relative flex items-center gap-2 transition-opacity hover:opacity-80"
+                        >
                             <span className="font-display text-2xl font-bold text-stone-100">
                                 kasana
                             </span>
                             <span className="rounded bg-terracotta-500/10 px-2 py-0.5 text-[9px] font-semibold tracking-wider text-terracotta-500 uppercase">
                                 Beta
                             </span>
-                        </div>
+                        </a>
 
                         {/* Desktop nav */}
                         <div className="hidden items-center gap-8 md:flex">
@@ -992,14 +997,17 @@ export default function LandingPage() {
                 <footer className="border-t border-stone-800 px-4 py-12 sm:px-6 lg:px-8">
                     <div className="mx-auto max-w-7xl">
                         <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
-                            <div className="flex items-center gap-2">
+                            <a
+                                href="#"
+                                className="flex items-center gap-2 transition-opacity hover:opacity-80"
+                            >
                                 <span className="font-display text-xl font-bold text-stone-100">
                                     kasana
                                 </span>
                                 <span className="text-xs text-stone-500">
                                     © 2026
                                 </span>
-                            </div>
+                            </a>
                             <div className="flex gap-6 text-sm text-stone-500">
                                 <a
                                     href="#"

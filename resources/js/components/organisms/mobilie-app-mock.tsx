@@ -620,16 +620,10 @@ export default function KasanaMobileAppMockup() {
                                     >
                                         <path
                                             d="M3 8L10 3L17 8V16C17 16.6 16.6 17 16 17H4C3.4 17 3 16.6 3 16V8Z"
-                                            stroke={
-                                                true ? '#dc7046' : '#57534e'
-                                            }
+                                            stroke="#dc7046"
                                             strokeWidth="1.5"
                                             strokeLinejoin="round"
-                                            fill={
-                                                true
-                                                    ? 'rgba(220,112,70,0.1)'
-                                                    : 'none'
-                                            }
+                                            fill="rgba(220,112,70,0.1)"
                                         />
                                     </svg>
                                 ),
