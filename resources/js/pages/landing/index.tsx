@@ -1,4 +1,5 @@
 import { Heading, Input } from '@/components';
+import KasanaMobileAppMockup from '@/components/organisms/mobilie-app-mock';
 import { Button } from '@/components/ui/button';
 import { Head } from '@inertiajs/react';
 import {
@@ -16,7 +17,7 @@ export default function LandingPage() {
     return (
         <>
             <Head title="Welcome to Homey!" />
-            <div className="flex h-screen flex-col items-center bg-linear-to-br">
+            <div className="flex min-h-9/12 flex-col items-center justify-center bg-linear-to-br">
                 <header className="w-full">
                     <div className="mx-auto flex items-center justify-between px-4 py-6 md:max-w-6xl">
                         <div className="flex items-center">
@@ -47,16 +48,18 @@ export default function LandingPage() {
                     </div>
                 </header>
 
-                <section className="w-full md:mt-10">
-                    <div className="mx-auto flex flex-col items-center justify-between space-y-10 px-4 py-6 md:max-w-6xl">
-                        <div className="flex flex-col items-center">
-                            <div className="mb-8 flex translate-y-0 items-center rounded-full border border-terracotta-400/15 bg-terracotta-800/25 px-5 py-1.5 text-xs font-semibold tracking-wider text-terracotta-400 opacity-100 transition-all duration-750 starting:translate-y-6 starting:opacity-0">
-                                <span className="mr-3">
-                                    <SparklesIcon size="16" />
-                                </span>
-                                <span>AI-powered home management</span>
+                <section className="flex w-full flex-1 items-center md:mt-10">
+                    <div className="mx-auto grid grid-cols-1 items-center justify-center gap-12 space-y-10 px-4 py-6 md:max-w-6xl lg:grid-cols-2">
+                        <div className="flex flex-col">
+                            <div className="mb-10">
+                                <div className="inline-flex translate-y-0 items-center rounded-full border border-terracotta-400/15 bg-terracotta-800/25 px-5 py-1.5 text-xs font-semibold tracking-wider text-terracotta-400 opacity-100 transition-all duration-750 starting:translate-y-6 starting:opacity-0">
+                                    <span className="mr-3">
+                                        <SparklesIcon size="16" />
+                                    </span>
+                                    <span>AI-powered home management</span>
+                                </div>
                             </div>
-                            <h1 className="max-w-3xl translate-y-0 text-center font-display text-6xl leading-14 font-bold opacity-100 transition-all delay-150 duration-750 starting:translate-y-6 starting:opacity-0">
+                            <h1 className="max-w-3xl translate-y-0 font-display text-6xl leading-14 font-bold opacity-100 transition-all delay-150 duration-750 starting:translate-y-6 starting:opacity-0">
                                 Your cleaning schedule,{' '}
                                 <span className="bg-linear-to-r from-terracotta-400 to-orange-400 bg-clip-text text-transparent">
                                     created by AI
@@ -64,37 +67,44 @@ export default function LandingPage() {
                                 in 2 minutes
                             </h1>
 
-                            <p className="mt-4 max-w-2xl translate-y-0 text-center text-lg text-muted-foreground opacity-100 transition-all delay-300 duration-750 starting:translate-y-6 starting:opacity-0">
+                            <p className="mt-4 max-w-2xl translate-y-0 text-lg text-muted-foreground opacity-100 transition-all delay-300 duration-750 starting:translate-y-6 starting:opacity-0">
                                 Tell Kasana about your home, your family, and
                                 your standards. Our AI builds a personalized
                                 cleaning plan — with task assignments,
                                 schedules, and streaks to keep you going.
                             </p>
-                        </div>
 
-                        <div className="flex w-full max-w-md translate-y-0 flex-col items-center space-y-6 opacity-100 transition-all delay-500 duration-750 starting:translate-y-6 starting:opacity-0">
-                            <Input
-                                className="w-full"
-                                icon={Mail}
-                                type="text"
-                                name="name"
-                                placeholder="your@email.com"
-                                required
-                                tabIndex={1}
-                                autoComplete="name"
-                            />
-                            <Button size="lg" className="text-md font-semibold">
-                                <div className="flex items-center px-2">
-                                    Join the Waitlist <ArrowRight />
-                                </div>
-                            </Button>
-                            <span className="text-xs text-muted-foreground">
-                                Free to use. No ads. No data selling. Ever.
-                            </span>
+                            <div className="mt-20 flex w-full max-w-md translate-y-0 flex-col space-y-6 opacity-100 transition-all delay-500 duration-750 starting:translate-y-6 starting:opacity-0">
+                                <Input
+                                    className="w-full"
+                                    icon={Mail}
+                                    type="text"
+                                    name="name"
+                                    placeholder="your@email.com"
+                                    required
+                                    tabIndex={1}
+                                    autoComplete="name"
+                                />
+                                <Button
+                                    size="lg"
+                                    className="text-md font-semibold"
+                                >
+                                    <div className="flex items-center px-2">
+                                        Join the Waitlist <ArrowRight />
+                                    </div>
+                                </Button>
+                                <span className="text-xs text-muted-foreground">
+                                    Free to use. No ads. No data selling. Ever.
+                                </span>
+                            </div>
+                        </div>
+                        <div className="flex items-center justify-center">
+                            <KasanaMobileAppMockup />
                         </div>
                     </div>
                 </section>
-
+            </div>
+            <div className="flex h-screen flex-col items-center bg-linear-to-br">
                 <section className="my-4 w-full md:my-10">
                     <div className="mx-auto flex w-full items-center justify-center space-y-10 px-4 py-6 md:max-w-6xl">
                         <div className="grid gap-6 md:grid-cols-3">
