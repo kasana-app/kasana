@@ -9,7 +9,7 @@ import { ChevronRight, LoaderCircle } from 'lucide-react';
 import { useState } from 'react';
 
 export interface HouseholdTypeCreateProps {
-    onboarding: HouseholdOnboarding;
+    householdOnboarding: HouseholdOnboarding;
     householdTypes: HouseholdTypeOption[];
     currentStep: number;
     backUrl?: string;
@@ -25,7 +25,7 @@ const householdTypeDescriptions: Record<string, string> = {
 };
 
 export default function Create({
-    onboarding,
+    householdOnboarding,
     householdTypes,
     currentStep,
     backUrl,
@@ -44,7 +44,7 @@ export default function Create({
                 onBack={() => backUrl && router.visit(backUrl)}
             >
                 <Form
-                    {...onboardingHouseholdType.store.form(onboarding.id)}
+                    {...onboardingHouseholdType.store.form(householdOnboarding)}
                     disableWhileProcessing
                     className="flex min-h-full flex-1 flex-col"
                 >
