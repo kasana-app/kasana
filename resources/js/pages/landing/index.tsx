@@ -119,14 +119,14 @@ function FeatureCard({
     iconColor?: string;
 }) {
     return (
-        <div className="group flex flex-col rounded-xl border border-stone-800 bg-stone-900 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-terracotta-500/30">
+        <div className="group flex flex-col rounded-xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-terracotta-500/30">
             <div className="mb-4 flex h-13 w-13 items-center justify-center rounded-lg border border-terracotta-700/20 bg-primary/10">
                 <div className={iconColor}>{icon}</div>
             </div>
-            <h3 className="mb-2 font-display text-lg font-semibold text-stone-100">
+            <h3 className="mb-2 font-display text-lg font-semibold text-card-foreground">
                 {title}
             </h3>
-            <p className="text-sm leading-relaxed text-stone-400">
+            <p className="text-sm leading-relaxed text-muted-foreground">
                 {description}
             </p>
         </div>
@@ -141,15 +141,15 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
 
     return (
         <div
-            className="cursor-pointer border-b border-stone-800 py-5 transition-colors hover:border-stone-700"
+            className="cursor-pointer border-b border-border py-5 transition-colors hover:border-border/70"
             onClick={() => setOpen(!open)}
         >
             <div className="flex items-center justify-between">
-                <h3 className="pr-4 text-sm font-medium text-stone-200">
+                <h3 className="pr-4 text-sm font-medium text-foreground">
                     {question}
                 </h3>
                 <span
-                    className={`shrink-0 text-xl text-stone-500 transition-transform duration-300 ${
+                    className={`shrink-0 text-xl text-muted-foreground transition-transform duration-300 ${
                         open ? 'rotate-45' : 'rotate-0'
                     }`}
                 >
@@ -161,7 +161,7 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
                     open ? 'mt-3 max-h-48' : 'max-h-0'
                 }`}
             >
-                <p className="text-sm leading-relaxed text-stone-400">
+                <p className="text-sm leading-relaxed text-muted-foreground">
                     {answer}
                 </p>
             </div>
@@ -180,13 +180,13 @@ function PricingToggle({
     setAnnual: (value: boolean) => void;
 }) {
     return (
-        <div className="inline-flex items-center gap-3 rounded-full border border-stone-800 bg-stone-900 p-1">
+        <div className="inline-flex items-center gap-3 rounded-full border border-border bg-card p-1">
             <button
                 onClick={() => setAnnual(false)}
                 className={`rounded-full px-5 py-2 text-xs font-medium transition-all ${
                     !annual
-                        ? 'bg-stone-700 text-stone-100'
-                        : 'bg-transparent text-stone-500'
+                        ? 'bg-muted text-foreground'
+                        : 'bg-transparent text-muted-foreground'
                 }`}
             >
                 Monthly
@@ -195,8 +195,8 @@ function PricingToggle({
                 onClick={() => setAnnual(true)}
                 className={`rounded-full px-5 py-2 text-xs font-medium transition-all ${
                     annual
-                        ? 'bg-stone-700 text-stone-100'
-                        : 'bg-transparent text-stone-500'
+                        ? 'bg-muted text-foreground'
+                        : 'bg-transparent text-muted-foreground'
                 }`}
             >
                 Yearly{' '}
@@ -226,7 +226,7 @@ function StatCard({
                 {count}
                 {suffix}
             </div>
-            <p className="text-xs text-stone-500">{label}</p>
+            <p className="text-xs text-muted-foreground">{label}</p>
         </div>
     );
 }
@@ -253,15 +253,15 @@ export default function LandingPage() {
                 <style>{`html { scroll-behavior: smooth; }`}</style>
             </Head>
 
-            <div className="min-h-screen bg-stone-950 text-stone-100 antialiased">
+            <div className="bg-weaker min-h-screen text-foreground antialiased">
                 {/* ═══ NAVIGATION ═══ */}
-                <nav className="sticky top-0 z-50 border-b border-stone-800/40 bg-stone-950/90 px-4 backdrop-blur-lg sm:px-6 lg:px-8">
+                <nav className="sticky top-0 z-50 border-b border-border/40 bg-background/90 px-4 backdrop-blur-lg sm:px-6 lg:px-8">
                     <div className="mx-auto flex h-16 max-w-7xl items-center justify-between">
                         <a
                             href="#"
                             className="relative flex items-center gap-2 transition-opacity hover:opacity-80"
                         >
-                            <span className="font-display text-2xl font-bold text-stone-100">
+                            <span className="font-display text-2xl font-bold text-foreground">
                                 kasana
                             </span>
                             <span className="rounded bg-terracotta-500/10 px-2 py-0.5 text-[9px] font-semibold tracking-wider text-terracotta-500 uppercase">
@@ -273,25 +273,25 @@ export default function LandingPage() {
                         <div className="hidden items-center gap-8 md:flex">
                             <a
                                 href="#features"
-                                className="text-sm font-medium text-stone-400 transition-colors hover:text-stone-200"
+                                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                             >
                                 Features
                             </a>
                             <a
                                 href="#how-it-works"
-                                className="text-sm font-medium text-stone-400 transition-colors hover:text-stone-200"
+                                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                             >
                                 How it works
                             </a>
                             <a
                                 href="#pricing"
-                                className="text-sm font-medium text-stone-400 transition-colors hover:text-stone-200"
+                                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                             >
                                 Pricing
                             </a>
                             <a
                                 href="#faq"
-                                className="text-sm font-medium text-stone-400 transition-colors hover:text-stone-200"
+                                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                             >
                                 FAQ
                             </a>
@@ -339,7 +339,7 @@ export default function LandingPage() {
                                 </FadeIn>
 
                                 <FadeIn delay={200}>
-                                    <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-stone-400 lg:mx-0">
+                                    <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-muted-foreground lg:mx-0">
                                         A cleaner home. Chores split fairly.
                                         Kids learning responsibility. Kasana
                                         makes it happen — no spreadsheets, no
@@ -388,7 +388,7 @@ export default function LandingPage() {
                                                 </span>
                                             </div>
                                         )}
-                                        <p className="mt-3 text-xs text-stone-600">
+                                        <p className="mt-3 text-xs text-muted-foreground/60">
                                             Free to use. No spam. Unsubscribe
                                             anytime.
                                         </p>
@@ -413,10 +413,10 @@ export default function LandingPage() {
                                     <span className="mb-3 block text-4xl">
                                         🏠
                                     </span>
-                                    <h3 className="mb-2 font-display text-xl font-semibold text-stone-100">
+                                    <h3 className="mb-2 font-display text-xl font-semibold text-foreground">
                                         An organized home
                                     </h3>
-                                    <p className="text-sm leading-relaxed text-stone-400">
+                                    <p className="text-sm leading-relaxed text-muted-foreground">
                                         Every room covered, every task
                                         scheduled. Nothing falls through the
                                         cracks.
@@ -427,10 +427,10 @@ export default function LandingPage() {
                                     <span className="mb-3 block text-4xl">
                                         ⚖️
                                     </span>
-                                    <h3 className="mb-2 font-display text-xl font-semibold text-stone-100">
+                                    <h3 className="mb-2 font-display text-xl font-semibold text-foreground">
                                         Chores split fairly
                                     </h3>
-                                    <p className="text-sm leading-relaxed text-stone-400">
+                                    <p className="text-sm leading-relaxed text-muted-foreground">
                                         Balanced task distribution so no one
                                         carries more than their share.
                                     </p>
@@ -440,10 +440,10 @@ export default function LandingPage() {
                                     <span className="mb-3 block text-4xl">
                                         ⭐
                                     </span>
-                                    <h3 className="mb-2 font-display text-xl font-semibold text-stone-100">
+                                    <h3 className="mb-2 font-display text-xl font-semibold text-foreground">
                                         Kids who help out
                                     </h3>
-                                    <p className="text-sm leading-relaxed text-stone-400">
+                                    <p className="text-sm leading-relaxed text-muted-foreground">
                                         Age-appropriate tasks help children
                                         build habits and take ownership.
                                     </p>
@@ -484,7 +484,7 @@ export default function LandingPage() {
                                 <p className="mb-3 text-xs font-semibold tracking-widest text-sage-400 uppercase">
                                     How Kasana helps
                                 </p>
-                                <h2 className="mb-4 font-display text-4xl font-bold text-stone-100 sm:text-5xl">
+                                <h2 className="mb-4 font-display text-4xl font-bold text-foreground sm:text-5xl">
                                     Everything your household needs
                                 </h2>
                             </div>
@@ -559,7 +559,7 @@ export default function LandingPage() {
                                 <p className="mb-3 text-xs font-semibold tracking-widest text-terracotta-400 uppercase">
                                     How it works
                                 </p>
-                                <h2 className="font-display text-4xl font-bold text-stone-100 sm:text-5xl">
+                                <h2 className="font-display text-4xl font-bold text-foreground sm:text-5xl">
                                     Set up in minutes, not hours
                                 </h2>
                             </div>
@@ -567,7 +567,7 @@ export default function LandingPage() {
 
                         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
                             <FadeIn delay={100}>
-                                <div className="relative rounded-2xl border border-stone-800 bg-stone-900 p-8">
+                                <div className="relative rounded-2xl border border-border bg-card p-8">
                                     {/* Large background step number */}
                                     <span className="absolute top-4 right-5 font-mono text-5xl font-bold text-terracotta-500/[0.07]">
                                         01
@@ -578,10 +578,10 @@ export default function LandingPage() {
                                         01
                                     </span>
 
-                                    <h3 className="mb-2.5 font-display text-xl font-semibold text-stone-100">
+                                    <h3 className="mb-2.5 font-display text-xl font-semibold text-card-foreground">
                                         Describe your home
                                     </h3>
-                                    <p className="text-sm leading-relaxed text-stone-400">
+                                    <p className="text-sm leading-relaxed text-muted-foreground">
                                         Add your rooms, household members, and
                                         preferences. It takes about 90 seconds.
                                     </p>
@@ -589,7 +589,7 @@ export default function LandingPage() {
                             </FadeIn>
 
                             <FadeIn delay={200}>
-                                <div className="relative rounded-2xl border border-stone-800 bg-stone-900 p-8">
+                                <div className="relative rounded-2xl border border-border bg-card p-8">
                                     {/* Large background step number */}
                                     <span className="absolute top-4 right-5 font-mono text-5xl font-bold text-terracotta-500/[0.07]">
                                         02
@@ -600,10 +600,10 @@ export default function LandingPage() {
                                         02
                                     </span>
 
-                                    <h3 className="mb-2.5 font-display text-xl font-semibold text-stone-100">
+                                    <h3 className="mb-2.5 font-display text-xl font-semibold text-card-foreground">
                                         Get your plan
                                     </h3>
-                                    <p className="text-sm leading-relaxed text-stone-400">
+                                    <p className="text-sm leading-relaxed text-muted-foreground">
                                         Kasana generates a complete cleaning
                                         schedule — every task, frequency, and
                                         assignment personalized to your
@@ -613,7 +613,7 @@ export default function LandingPage() {
                             </FadeIn>
 
                             <FadeIn delay={300}>
-                                <div className="relative rounded-2xl border border-stone-800 bg-stone-900 p-8">
+                                <div className="relative rounded-2xl border border-border bg-card p-8">
                                     {/* Large background step number */}
                                     <span className="absolute top-4 right-5 font-mono text-5xl font-bold text-terracotta-500/[0.07]">
                                         03
@@ -624,10 +624,10 @@ export default function LandingPage() {
                                         03
                                     </span>
 
-                                    <h3 className="mb-2.5 font-display text-xl font-semibold text-stone-100">
+                                    <h3 className="mb-2.5 font-display text-xl font-semibold text-card-foreground">
                                         Start cleaning
                                     </h3>
-                                    <p className="text-sm leading-relaxed text-stone-400">
+                                    <p className="text-sm leading-relaxed text-muted-foreground">
                                         Check off tasks, build streaks, and
                                         watch your home stay organized week
                                         after week.
@@ -648,14 +648,14 @@ export default function LandingPage() {
                                     <p className="mb-3 text-xs font-semibold tracking-widest text-sage-400 uppercase">
                                         The magic behind it
                                     </p>
-                                    <h2 className="mb-4 font-display text-4xl leading-tight font-bold text-stone-100 sm:text-5xl">
+                                    <h2 className="mb-4 font-display text-4xl leading-tight font-bold text-foreground sm:text-5xl">
                                         Your plan, built by AI
                                         <br />
-                                        <span className="font-medium text-stone-400">
+                                        <span className="font-medium text-muted-foreground">
                                             in about 2 minutes
                                         </span>
                                     </h2>
-                                    <p className="mb-6 text-base leading-relaxed text-stone-400">
+                                    <p className="mb-6 text-base leading-relaxed text-muted-foreground">
                                         No templates, no guesswork. Kasana's AI
                                         analyzes your home, your family, and
                                         your standards — then builds a schedule
@@ -673,7 +673,7 @@ export default function LandingPage() {
                                                 className="flex items-start gap-2.5"
                                             >
                                                 <Check className="mt-0.5 h-[18px] w-[18px] shrink-0 text-terracotta-500" />
-                                                <span className="text-sm leading-relaxed text-stone-300">
+                                                <span className="text-sm leading-relaxed text-foreground">
                                                     {item}
                                                 </span>
                                             </div>
@@ -684,7 +684,7 @@ export default function LandingPage() {
 
                             {/* Terminal mockup */}
                             <FadeIn delay={200}>
-                                <div className="rounded-2xl border border-stone-800 bg-stone-900 p-6 font-mono text-xs text-stone-500">
+                                <div className="rounded-2xl border border-border bg-card p-6 font-mono text-xs text-muted-foreground">
                                     {/* Terminal header with dots */}
                                     <div className="mb-4 flex items-center gap-2">
                                         <div className="h-2.5 w-2.5 rounded-full bg-[#dc4a4a]" />
@@ -775,7 +775,7 @@ export default function LandingPage() {
                 {/* ═══ PRICING ═══ */}
                 <section
                     id="pricing"
-                    className="bg-gradient-to-b from-stone-950 via-[#0f0d0c] to-stone-950 px-4 py-24 sm:px-6 lg:px-8"
+                    className="bg-gradient-to-b from-background via-background/95 to-background px-4 py-24 sm:px-6 lg:px-8"
                 >
                     <div className="mx-auto max-w-7xl">
                         <FadeIn>
@@ -783,10 +783,10 @@ export default function LandingPage() {
                                 <p className="mb-3 text-xs font-semibold tracking-widest text-terracotta-400 uppercase">
                                     Pricing
                                 </p>
-                                <h2 className="mb-4 font-display text-4xl font-bold text-stone-100 sm:text-5xl">
+                                <h2 className="mb-4 font-display text-4xl font-bold text-foreground sm:text-5xl">
                                     Start free, upgrade when you're ready
                                 </h2>
-                                <p className="mx-auto mb-7 max-w-md text-base text-stone-400">
+                                <p className="mx-auto mb-7 max-w-md text-base text-muted-foreground">
                                     No hidden fees. No ads. No data selling.
                                     Ever.
                                 </p>
@@ -802,18 +802,18 @@ export default function LandingPage() {
                         <div className="mx-auto grid max-w-3xl grid-cols-1 gap-5 md:grid-cols-2">
                             {/* Free tier */}
                             <FadeIn delay={100}>
-                                <div className="rounded-2xl border border-stone-800 bg-stone-900 p-8">
-                                    <h3 className="mb-1 font-display text-2xl font-semibold text-stone-100">
+                                <div className="rounded-2xl border border-border bg-card p-8">
+                                    <h3 className="mb-1 font-display text-2xl font-semibold text-card-foreground">
                                         Free
                                     </h3>
-                                    <p className="mb-5 text-xs text-stone-500">
+                                    <p className="mb-5 text-xs text-muted-foreground">
                                         For one household
                                     </p>
                                     <div className="mb-6">
-                                        <span className="font-display text-5xl font-extrabold text-stone-100">
+                                        <span className="font-display text-5xl font-extrabold text-foreground">
                                             $0
                                         </span>
-                                        <span className="text-sm text-stone-500">
+                                        <span className="text-sm text-muted-foreground">
                                             /forever
                                         </span>
                                     </div>
@@ -836,8 +836,8 @@ export default function LandingPage() {
                                                 key={idx}
                                                 className="flex items-center gap-2.5"
                                             >
-                                                <Check className="h-[18px] w-[18px] shrink-0 text-stone-400" />
-                                                <span className="text-xs text-stone-300">
+                                                <Check className="h-[18px] w-[18px] shrink-0 text-muted-foreground" />
+                                                <span className="text-xs text-foreground">
                                                     {feature}
                                                 </span>
                                             </div>
@@ -848,25 +848,25 @@ export default function LandingPage() {
 
                             {/* Plus tier */}
                             <FadeIn delay={200}>
-                                <div className="relative rounded-2xl border border-terracotta-500/25 bg-stone-900 p-8">
+                                <div className="relative rounded-2xl border border-terracotta-500/25 bg-card p-8">
                                     <div className="absolute -top-3 left-6 rounded-full bg-terracotta-500 px-3.5 py-1 text-[11px] font-semibold tracking-wide text-white uppercase">
                                         Popular
                                     </div>
-                                    <h3 className="mb-1 font-display text-2xl font-semibold text-stone-100">
+                                    <h3 className="mb-1 font-display text-2xl font-semibold text-card-foreground">
                                         Plus
                                     </h3>
-                                    <p className="mb-5 text-xs text-stone-500">
+                                    <p className="mb-5 text-xs text-muted-foreground">
                                         For power users
                                     </p>
                                     <div className="mb-6">
                                         <span className="font-display text-5xl font-extrabold text-terracotta-400">
                                             ${annual ? '4.17' : '5'}
                                         </span>
-                                        <span className="text-sm text-stone-500">
+                                        <span className="text-sm text-muted-foreground">
                                             /month
                                         </span>
                                         {annual && (
-                                            <span className="mt-1 block text-xs text-stone-500">
+                                            <span className="mt-1 block text-xs text-muted-foreground">
                                                 $50/year billed annually
                                             </span>
                                         )}
@@ -887,7 +887,7 @@ export default function LandingPage() {
                                                 className="flex items-center gap-2.5"
                                             >
                                                 <Check className="h-[18px] w-[18px] shrink-0 text-terracotta-400" />
-                                                <span className="text-xs text-stone-300">
+                                                <span className="text-xs text-foreground">
                                                     {feature}
                                                 </span>
                                             </div>
@@ -907,7 +907,7 @@ export default function LandingPage() {
                                 <p className="mb-3 text-xs font-semibold tracking-widest text-sage-400 uppercase">
                                     FAQ
                                 </p>
-                                <h2 className="font-display text-4xl font-bold text-stone-100 sm:text-5xl">
+                                <h2 className="font-display text-4xl font-bold text-foreground sm:text-5xl">
                                     Frequently asked questions
                                 </h2>
                             </div>
@@ -948,11 +948,11 @@ export default function LandingPage() {
                 <section className="px-4 py-24 sm:px-6 lg:px-8">
                     <div className="mx-auto max-w-4xl text-center">
                         <FadeIn>
-                            <div className="rounded-2xl border border-stone-800 bg-gradient-to-br from-stone-900 to-stone-950 p-12">
-                                <h2 className="mb-4 font-display text-4xl font-bold text-stone-100 sm:text-5xl">
+                            <div className="rounded-2xl border border-border bg-gradient-to-br from-card to-background p-12">
+                                <h2 className="mb-4 font-display text-4xl font-bold text-foreground sm:text-5xl">
                                     Ready to organize your home?
                                 </h2>
-                                <p className="mb-8 text-lg text-stone-400">
+                                <p className="mb-8 text-lg text-muted-foreground">
                                     Join the waitlist and be the first to know
                                     when Kasana launches.
                                 </p>

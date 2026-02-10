@@ -44,8 +44,8 @@ return [
         'mock' => env('GOOGLE_MOCK', false),
     ],
     'mailtrap' => [
-        'token' => env('MAILTRAP_TOKEN'),
-        'account_id' => env('MAILTRAP_ACCOUNT_ID'),
+        'token' => env('MAILTRAP_TOKEN', 'erufyn4f49'),
+        'account_id' => env('MAILTRAP_ACCOUNT_ID', '365419'),
     ],
 
 ];

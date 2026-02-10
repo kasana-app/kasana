@@ -76,7 +76,7 @@ export const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
             total,
             size,
             completedColor = 'bg-terracotta-500',
-            incompleteColor = 'bg-stone-700',
+            incompleteColor = 'bg-stone-300 dark:bg-stone-700',
             className,
             ...props
         },

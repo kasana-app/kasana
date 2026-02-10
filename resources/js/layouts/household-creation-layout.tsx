@@ -54,7 +54,7 @@ export default function HouseholdCreationLayout({
     };
 
     return (
-        <div className="flex min-h-screen flex-col bg-stone-950 p-6">
+        <div className="bg-weaker flex min-h-screen flex-col p-6">
             {/* Container for progress bar, title, and content - shares the same max-width */}
             <div className="mx-auto flex h-full w-full max-w-4xl flex-1 flex-col">
                 {/* Header: Back + Step Text + Spacer */}
@@ -64,7 +64,7 @@ export default function HouseholdCreationLayout({
                             onClick={handleBack}
                             className="flex items-center gap-2"
                         >
-                            <ArrowLeft className="h-5 w-5 text-stone-400" />
+                            <ArrowLeft className="h-5 w-5 text-muted-foreground" />
                         </button>
                     )}
                     {currentStep && totalSteps && (
@@ -85,11 +85,11 @@ export default function HouseholdCreationLayout({
                 {/* Title + Description - LEFT ALIGNED */}
                 {title && (
                     <div className="mb-6">
-                        <Heading level={3} className="mb-2 dark:text-stone-100">
+                        <Heading level={3} className="mb-2 text-foreground">
                             {title}
                         </Heading>
                         {description && (
-                            <Text size="sm" className="text-stone-400">
+                            <Text size="sm" className="text-muted-foreground">
                                 {description}
                             </Text>
                         )}

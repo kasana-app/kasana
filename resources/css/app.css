@@ -256,3 +256,14 @@
         @apply font-display;
     }
 }
+
+@layer utilities {
+    /* Background utility classes for subtle backgrounds */
+    .bg-weak {
+        @apply bg-stone-100 dark:bg-stone-900;
+    }
+
+    .bg-weaker {
+        @apply bg-stone-50 dark:bg-stone-950;
+    }
+}
