@@ -67,4 +67,14 @@ final class HouseholdOnboardingFactory extends Factory
             'current_step' => HouseholdOnboardingStep::Home,
         ]);
     }
+
+    /**
+     * Set onboarding to a name step.
+     */
+    public function onNameStep(): self
+    {
+        return $this->state(fn (array $attributes): array => [
+            'current_step' => HouseholdOnboardingStep::Name,
+        ]);
+    }
 }

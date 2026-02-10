@@ -6,6 +6,7 @@ use App\Enums\HouseholdOnboardingStep;
 use App\Models\HouseholdOnboarding;
 use App\Models\HouseholdOnboardingHomeType;
 use App\Models\HouseholdOnboardingHouseType;
+use App\Models\HouseholdOnboardingName;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 
@@ -105,6 +106,22 @@ test('has home type relationship', function (): void {
 
     expect($onboarding->homeType)->toBeInstanceOf(HouseholdOnboardingHomeType::class)
         ->and($onboarding->homeType->id)->toBe($homeType->id);
+});
+
+test('has name relationship', function (): void {
+    /** @var HouseholdOnboarding $onboarding */
+    $onboarding = HouseholdOnboarding::factory()->createQuietly();
+
+    /** @var HouseholdOnboardingName $name */
+    $name = HouseholdOnboardingName::factory()
+        ->for($onboarding)
+        ->createQuietly();
+
+    $onboarding->refresh();
+
+    expect($onboarding->name)->toBeInstanceOf(HouseholdOnboardingName::class)
+        ->and($onboarding->name->id)->toBe($name->id)
+        ->and($onboarding->name->name)->toBeString();
 });
 
 test('allows multiple active onboardings per user', function (): void {
