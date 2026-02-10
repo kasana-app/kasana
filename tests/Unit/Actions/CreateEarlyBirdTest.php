@@ -15,6 +15,10 @@ beforeEach(
      */
     function (): void {
         $this->mailTrapConnector = resolve(MailTrapConnector::class);
+
+        // Bind to container so all instances use this mock
+        $this->instance(MailTrapConnector::class, $this->mailTrapConnector);
+
         $this->mailTrapService = new MailTrapService($this->mailTrapConnector);
         $this->action = new CreateEarlyBird($this->mailTrapService);
     });

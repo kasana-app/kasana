@@ -8,7 +8,7 @@ use App\Models\User;
 use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 
-test('successfully creates early bird with valid email',
+beforeEach(
     /**
      * @throws Throwable
      */
@@ -19,6 +19,15 @@ test('successfully creates early bird with valid email',
             CreateNewContactRequest::class => MockResponse::fixture('mailtrap/new_contact_created'),
         ]));
 
+        // CRITICAL: Bind to container so ALL HTTP requests use this mocked instance
+        $this->instance(MailTrapConnector::class, $mailTrapConnector);
+    });
+
+test('successfully creates early bird with valid email',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
         $response = $this->fromRoute('home')
             ->post(route('early-bird.store'), [
                 'email' => 'test@example.com',
@@ -32,12 +41,6 @@ test('sends email to MailTrap service',
      * @throws Throwable
      */
     function (): void {
-        /** @var MailTrapConnector $mailTrapConnector */
-        $mailTrapConnector = resolve(MailTrapConnector::class);
-        $mailTrapConnector->withMockClient(new MockClient([
-            CreateNewContactRequest::class => MockResponse::fixture('mailtrap/new_contact_created'),
-        ]));
-
         $email = 'test@example.com';
 
         $response = $this->fromRoute('home')
@@ -46,8 +49,6 @@ test('sends email to MailTrap service',
             ]);
 
         $response->assertRedirectToRoute('home');
-
-        // Verify the request was sent (we can't inspect the mock client as it's a different instance)
     });
 
 test('requires email field',
@@ -95,20 +96,12 @@ test('converts email to lowercase',
      * @throws Throwable
      */
     function (): void {
-        /** @var MailTrapConnector $mailTrapConnector */
-        $mailTrapConnector = resolve(MailTrapConnector::class);
-        $mailTrapConnector->withMockClient(new MockClient([
-            CreateNewContactRequest::class => MockResponse::fixture('mailtrap/new_contact_created'),
-        ]));
-
         $response = $this->fromRoute('home')
             ->post(route('early-bird.store'), [
                 'email' => 'TEST@EXAMPLE.COM',
             ]);
 
         $response->assertRedirectToRoute('home');
-
-        // Email will be converted to lowercase by the validation rule
     });
 
 test('rejects email longer than 255 characters',
@@ -151,12 +144,6 @@ test('accepts various valid email formats',
      * @throws Throwable
      */
     function (string $email): void {
-        /** @var MailTrapConnector $mailTrapConnector */
-        $mailTrapConnector = resolve(MailTrapConnector::class);
-        $mailTrapConnector->withMockClient(new MockClient([
-            CreateNewContactRequest::class => MockResponse::fixture('mailtrap/new_contact_created'),
-        ]));
-
         $response = $this->fromRoute('home')
             ->post(route('early-bird.store'), [
                 'email' => $email,
