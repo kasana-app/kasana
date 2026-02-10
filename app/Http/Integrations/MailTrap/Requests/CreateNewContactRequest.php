@@ -22,10 +22,10 @@ final class CreateNewContactRequest extends Request implements HasBody
      * @param  array<int, int>|null  $listIds
      */
     public function __construct(
-        private string $email,
-        private ?string $firstName = null,
-        private ?string $lastName = null,
-        private ?array $listIds = []
+        private readonly string $email,
+        private readonly ?string $firstName = null,
+        private readonly ?string $lastName = null,
+        private readonly ?array $listIds = []
     ) {}
 
     /**

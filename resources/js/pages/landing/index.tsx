@@ -1,7 +1,8 @@
 import { Input } from '@/components';
 import KasanaMobileAppMockup from '@/components/organisms/mobilie-app-mock';
 import { Button } from '@/components/ui/button';
-import { Head } from '@inertiajs/react';
+import earlyBird from '@/routes/early-bird';
+import { Head, router } from '@inertiajs/react';
 import {
     ArrowRight,
     Check,
@@ -13,7 +14,7 @@ import {
     Star,
     Users,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 // ─── Internal Components ────────────────────────────────────────────────
 
@@ -239,9 +240,11 @@ export default function LandingPage() {
 
     const handleSubmit = (e?: React.FormEvent) => {
         e?.preventDefault();
+
         if (email.includes('@')) {
             setSubmitted(true);
         }
+        router.post(earlyBird.store.url(), { email });
     };
 
     return (

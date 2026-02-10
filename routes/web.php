@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\EarlyBirdController;
 use App\Http\Controllers\HouseholdOnboardingController;
 use App\Http\Controllers\HouseholdOnboardingHomeTypeController;
 use App\Http\Controllers\HouseholdOnboardingHouseholdTypeController;
@@ -70,6 +71,9 @@ Route::middleware('guest')->group(function (): void {
         ->name('register');
     Route::post('register', [UserController::class, 'store'])
         ->name('register.store');
+
+    Route::post('early-bird', [EarlyBirdController::class, 'store'])
+        ->name('early-bird.store');
 
     // User Password...
     Route::get('reset-password/{token}', [UserPasswordController::class, 'create'])
