@@ -9,7 +9,8 @@
         "test:lint": "eslint . && prettier --check resources/",
         "test:types": "tsc --noEmit",
         "storybook": "storybook dev -p 6006",
-        "build-storybook": "storybook build"
+        "build-storybook": "storybook build",
+        "favicons": "node scripts/generate-favicons.js"
     },
     "devDependencies": {
         "@chromatic-com/storybook": "^5.0.1",
@@ -34,6 +35,7 @@
         "prettier": "^3.8.1",
         "prettier-plugin-organize-imports": "^4.3.0",
         "prettier-plugin-tailwindcss": "^0.7.2",
+        "sharp": "^0.34.5",
         "storybook": "^10.2.8",
         "typescript-eslint": "^8.55.0",
         "vitest": "^4.0.18"
