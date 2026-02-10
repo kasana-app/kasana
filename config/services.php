@@ -43,5 +43,9 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URI', env('APP_URL').'/auth/google/callback'),
         'mock' => env('GOOGLE_MOCK', false),
     ],
+    'mailtrap' => [
+        'token' => env('MAILTRAP_TOKEN'),
+        'account_id' => env('MAILTRAP_ACCOUNT_ID'),
+    ],
 
 ];

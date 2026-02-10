@@ -1,0 +1,53 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Integrations\MailTrap\Requests;
+
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Http\Request;
+use Saloon\Traits\Body\HasJsonBody;
+
+final class CreateNewContactRequest extends Request implements HasBody
+{
+    use HasJsonBody;
+
+    /**
+     * The HTTP method of the request
+     */
+    protected Method $method = Method::POST;
+
+    /**
+     * @param  array<int, int>|null  $list_ids
+     */
+    public function __construct(
+        private string $email,
+        private ?string $firstName = null,
+        private ?string $lastName = null,
+        private ?array $listIds = []
+    ) {}
+
+    /**
+     * The endpoint for the request
+     */
+    public function resolveEndpoint(): string
+    {
+        return '/contacts';
+    }
+
+    /**
+     * @return array<string, string|null>
+     */
+    public function defaultBody(): array
+    {
+        return [
+            'contact' => [
+                'email' => $this->email,
+                'first_name' => $this->firstName,
+                'last_name' => $this->lastName,
+                'list_ids' => $this->listIds,
+            ],
+        ];
+    }
+}
