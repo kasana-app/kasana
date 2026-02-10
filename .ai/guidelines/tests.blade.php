@@ -61,7 +61,6 @@
 use App\Actions\UpdateHousehold;
 use App\Data\UpdateHouseholdData;
 use App\Models\Household;
-use Illuminate\Validation\ValidationException;
 
 beforeEach(function (): void {
     $this->updateHousehold = app(UpdateHousehold::class);
@@ -309,3 +308,148 @@ test('existing feature works', function (): void {
 **ALWAYS run:**
 - `composer test:lint` to check code style
 - `composer test` to run the full test suite
+
+## Model Testing Requirements
+
+### Mandatory Tests for Every Model
+
+Every model test file MUST include these tests in this exact order:
+
+#### 1. Basic Model Creation Test
+```php
+test('creates model name',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var ModelName $model */
+        $model = ModelName::factory()->createQuietly([
+            'some_field' => 'Some Value',
+        ]);
+
+        expect($model->some_field)->toBe('Some Value')
+            ->and($model->id)->toBeString()
+            ->and($model->created_at)->toBeInstanceOf(\Carbon\CarbonImmutable::class);
+    });
+```
+
+#### 2. Relationship Tests (if applicable)
+```php
+test('belongs to parent model',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var ParentModel $parent */
+        $parent = ParentModel::factory()->createQuietly();
+
+        /** @var ChildModel $child */
+        $child = ChildModel::factory()->createQuietly([
+            'parent_id' => $parent->id,
+        ]);
+
+        expect($child->parent)->toBeInstanceOf(ParentModel::class)
+            ->and($child->parent->id)->toBe($parent->id);
+    });
+```
+
+#### 3. Cast Attributes Test
+```php
+test('casts attributes correctly',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var ModelName $model */
+        $model = ModelName::factory()->createQuietly();
+
+        expect($model->id)->toBeString()
+            ->and($model->created_at)->toBeInstanceOf(\Carbon\CarbonImmutable::class)
+            ->and($model->updated_at)->toBeInstanceOf(\Carbon\CarbonImmutable::class);
+    });
+```
+
+#### 4. UUID Test
+```php
+test('uses uuid for primary key',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var ModelName $model */
+        $model = ModelName::factory()->createQuietly();
+
+        expect($model->id)
+            ->toBeString()
+            ->toBeUuid();
+    });
+```
+
+#### 5. **CRITICAL: toArray() Field Order Test - MANDATORY FOR EVERY MODEL**
+
+**THIS TEST IS REQUIRED FOR EVERY MODEL - NO EXCEPTIONS**
+
+```php
+test('to array has all fields in correct order',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var ModelName $model */
+        $model = ModelName::factory()->createQuietly()->refresh();
+
+        expect(array_keys($model->toArray()))
+            ->toBe([
+                'id',
+                'created_at',
+                'updated_at',
+                'foreign_key_id',  // Foreign keys after timestamps
+                'regular_field_1',
+                'regular_field_2',
+                // ... all fields in database column order
+            ]);
+    });
+```
+
+**Why this test is CRITICAL:**
+- Ensures API responses are consistent
+- Catches missing or extra fields in serialization
+- Validates `$hidden`, `$visible`, and `$appends` properties
+- Detects accidental exposure of sensitive fields
+- **PREVENTS BREAKING CHANGES** in API contracts
+
+**Field order in toArray():**
+1. `id` (primary key)
+2. `created_at`
+3. `updated_at`
+4. Foreign key fields
+5. Regular fields (in database column order)
+
+### Common Model Testing Mistakes
+
+❌ **WRONG - Missing toArray() test:**
+```php
+test('uses uuid for primary key', function (): void { /* ... */ });
+// END OF FILE - MISSING toArray() test!
+```
+
+✅ **CORRECT - All mandatory tests present:**
+```php
+test('creates model', function (): void { /* ... */ });
+test('belongs to parent', function (): void { /* ... */ });
+test('casts attributes correctly', function (): void { /* ... */ });
+test('uses uuid for primary key', function (): void { /* ... */ });
+test('to array has all fields in correct order', function (): void { /* ... */ }); // ✅ MUST BE LAST
+```
+
+❌ **WRONG - No refresh() before toArray():**
+```php
+$model = ModelName::factory()->createQuietly();
+expect(array_keys($model->toArray()))->toBe([...]); // ❌ Missing refresh()
+```
+
+✅ **CORRECT - Always refresh() before toArray():**
+```php
+$model = ModelName::factory()->createQuietly()->refresh(); // ✅
+expect(array_keys($model->toArray()))->toBe([...]);
+```

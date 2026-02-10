@@ -93,10 +93,10 @@ test('to array has all fields in correct order',
      * @throws Throwable
      */
     function (): void {
-        /** @var HouseholdOnboardingName $name */
-        $name = HouseholdOnboardingName::factory()->createQuietly()->refresh();
+        /** @var HouseholdOnboardingName $householdOnboardingName */
+        $householdOnboardingName = HouseholdOnboardingName::factory()->createQuietly()->refresh();
 
-        expect(array_keys($name->toArray()))
+        expect(array_keys($householdOnboardingName->toArray()))
             ->toBe([
                 'id',
                 'created_at',

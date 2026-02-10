@@ -35,6 +35,31 @@ test('authenticated user can view home type page',
             );
     });
 
+test('backUrl points to previous step',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var User $user */
+        $user = User::factory()->createQuietly();
+
+        /** @var HouseholdOnboarding $onboarding */
+        $onboarding = HouseholdOnboarding::factory()->createQuietly([
+            'user_id' => $user->id,
+            'current_step' => HouseholdOnboardingStep::Home,
+        ]);
+
+        $this->actingAs($user);
+
+        $response = $this->get(route('onboarding.home-type.create', ['householdOnboarding' => $onboarding]));
+
+        $expectedBackUrl = HouseholdOnboardingStep::Home->previous()?->url(['householdOnboarding' => $onboarding]);
+
+        $response->assertInertia(fn ($page) => $page
+            ->where('backUrl', $expectedBackUrl)
+        );
+    });
+
 test('home type page passes all home types with icons',
     /**
      * @throws Throwable
@@ -234,7 +259,7 @@ test('home type submission redirects to dashboard when onboarding complete',
             'type' => HomeType::House->value,
         ]);
 
-        $response->assertRedirect(route('onboarding.household-type.create', [
+        $response->assertRedirect(route('onboarding.household-name.create', [
             'householdOnboarding' => $onboarding,
         ]));
     });

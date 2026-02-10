@@ -20,6 +20,7 @@ final class HouseholdOnboardingNameFactory extends Factory
      */
     public function definition(): array
     {
+        /** @var array<int, string> $nameTemplates */
         $nameTemplates = [
             'The %s Family',
             '%s House',
@@ -29,6 +30,7 @@ final class HouseholdOnboardingNameFactory extends Factory
             'Casa %s',
         ];
 
+        /** @var string $template */
         $template = fake()->randomElement($nameTemplates);
         $lastName = fake()->lastName();
 

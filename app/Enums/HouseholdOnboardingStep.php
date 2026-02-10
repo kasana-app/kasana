@@ -9,8 +9,9 @@ use App\Data\OnboardingStepMetadata;
 enum HouseholdOnboardingStep: string
 {
     case Start = 'start';
-    case Type = 'type';
     case Home = 'home';
+    case Name = 'name';
+    case Type = 'type';
 
     public function metadata(): OnboardingStepMetadata
     {
@@ -20,6 +21,12 @@ enum HouseholdOnboardingStep: string
                 component: 'household-onboarding/create',
                 title: 'What type of household is it?',
                 description: 'This helps AI understand your space better',
+            ),
+            self::Name => new OnboardingStepMetadata(
+                route: 'onboarding.household-name.create',
+                component: 'onboarding/household-name/create',
+                title: 'What should we call your household?',
+                description: 'Give your household a memorable name',
             ),
             self::Home => new OnboardingStepMetadata(
                 route: 'onboarding.home-type.create',
@@ -61,7 +68,8 @@ enum HouseholdOnboardingStep: string
     {
         return match ($this) {
             self::Start => self::Home,
-            self::Home => self::Type,
+            self::Home => self::Name,
+            self::Name => self::Type,
             self::Type => null,
         };
     }
@@ -73,8 +81,9 @@ enum HouseholdOnboardingStep: string
     {
         return match ($this) {
             self::Start => null,
-            self::Type => self::Home,
             self::Home => self::Start,
+            self::Name => self::Home,
+            self::Type => self::Name,
         };
     }
 

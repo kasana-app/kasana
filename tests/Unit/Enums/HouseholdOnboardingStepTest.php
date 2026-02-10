@@ -16,6 +16,16 @@ test('returns metadata for Start step', function (): void {
         ->and($metadata->description)->toBe('This helps AI understand your space better');
 });
 
+test('returns metadata for Name step', function (): void {
+    $metadata = HouseholdOnboardingStep::Name->metadata();
+
+    expect($metadata)->toBeInstanceOf(OnboardingStepMetadata::class)
+        ->and($metadata->route)->toBe('onboarding.household-name.create')
+        ->and($metadata->component)->toBe('onboarding/household-name/create')
+        ->and($metadata->title)->toBe('What should we call your household?')
+        ->and($metadata->description)->toBe('Give your household a memorable name');
+});
+
 test('returns metadata for Home step', function (): void {
     $metadata = HouseholdOnboardingStep::Home->metadata();
 
@@ -36,28 +46,28 @@ test('returns metadata for Type step', function (): void {
         ->and($metadata->description)->toBeString();
 });
 
-test('Start step next is Type', function (): void {
+test('Start step next is Home', function (): void {
     expect(HouseholdOnboardingStep::Start->next())
         ->toBe(HouseholdOnboardingStep::Home);
 });
 
-test('Type step next is Home', function (): void {
+test('Home step next is Name', function (): void {
+    expect(HouseholdOnboardingStep::Home->next())
+        ->toBe(HouseholdOnboardingStep::Name);
+});
+
+test('Name step next is Type', function (): void {
+    expect(HouseholdOnboardingStep::Name->next())
+        ->toBe(HouseholdOnboardingStep::Type);
+});
+
+test('Type step next is null', function (): void {
     expect(HouseholdOnboardingStep::Type->next())
         ->toBeNull();
 });
 
-test('Home step next is null', function (): void {
-    expect(HouseholdOnboardingStep::Home->next())
-        ->toBe(HouseholdOnboardingStep::Type);
-});
-
 test('Start step previous is null', function (): void {
     expect(HouseholdOnboardingStep::Start->previous())->toBeNull();
-});
-
-test('Type step previous is Start', function (): void {
-    expect(HouseholdOnboardingStep::Type->previous())
-        ->toBe(HouseholdOnboardingStep::Home);
 });
 
 test('Home step previous is Start', function (): void {
@@ -65,20 +75,33 @@ test('Home step previous is Start', function (): void {
         ->toBe(HouseholdOnboardingStep::Start);
 });
 
+test('Name step previous is Home', function (): void {
+    expect(HouseholdOnboardingStep::Name->previous())
+        ->toBe(HouseholdOnboardingStep::Home);
+});
+
+test('Type step previous is Name', function (): void {
+    expect(HouseholdOnboardingStep::Type->previous())
+        ->toBe(HouseholdOnboardingStep::Name);
+});
+
 test('Start step is first', function (): void {
     expect(HouseholdOnboardingStep::Start->isFirst())->toBeTrue()
+        ->and(HouseholdOnboardingStep::Name->isFirst())->toBeFalse()
         ->and(HouseholdOnboardingStep::Home->isFirst())->toBeFalse()
         ->and(HouseholdOnboardingStep::Type->isFirst())->toBeFalse();
 });
 
-test('Home step is last', function (): void {
+test('Type step is last', function (): void {
     expect(HouseholdOnboardingStep::Type->isLast())->toBeTrue()
         ->and(HouseholdOnboardingStep::Home->isLast())->toBeFalse()
+        ->and(HouseholdOnboardingStep::Name->isLast())->toBeFalse()
         ->and(HouseholdOnboardingStep::Start->isLast())->toBeFalse();
 });
 
 test('returns route name for each step', function (): void {
     expect(HouseholdOnboardingStep::Start->routeName())->toBe('onboarding.household.create')
+        ->and(HouseholdOnboardingStep::Name->routeName())->toBe('onboarding.household-name.create')
         ->and(HouseholdOnboardingStep::Home->routeName())->toBe('onboarding.home-type.create')
         ->and(HouseholdOnboardingStep::Type->routeName())->toBe('onboarding.household-type.create');
 });

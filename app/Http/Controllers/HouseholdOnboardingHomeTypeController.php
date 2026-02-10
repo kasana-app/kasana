@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\SaveHouseholdOnboardingHomeType;
 use App\Enums\HomeType;
+use App\Enums\HouseholdOnboardingStep;
 use App\Http\Requests\StoreHomeTypeRequest;
 use App\Models\HouseholdOnboarding;
 use Illuminate\Http\RedirectResponse;
@@ -21,6 +22,7 @@ final readonly class HouseholdOnboardingHomeTypeController
     public function create(
         HouseholdOnboarding $householdOnboarding,
     ): Response {
+        $previousStep = HouseholdOnboardingStep::Home->previous();
 
         return Inertia::render('household-onboarding-home-type/create', [
             'householdOnboarding' => $householdOnboarding,
@@ -31,7 +33,7 @@ final readonly class HouseholdOnboardingHomeTypeController
                 'icon' => $homeType->icon()->value,
             ])->values(),
             'currentStep' => 1,
-            'backUrl' => route('dashboard'),
+            'backUrl' => $previousStep?->url(['householdOnboarding' => $householdOnboarding]),
         ]);
     }
 
