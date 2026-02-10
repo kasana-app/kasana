@@ -19,7 +19,7 @@ final class CreateNewContactRequest extends Request implements HasBody
     protected Method $method = Method::POST;
 
     /**
-     * @param  array<int, int>|null  $list_ids
+     * @param  array<int, int>|null  $listIds
      */
     public function __construct(
         private string $email,
@@ -37,7 +37,7 @@ final class CreateNewContactRequest extends Request implements HasBody
     }
 
     /**
-     * @return array<string, string|null>
+     * @return array<string, array<string, string|array<int, int>|null>>
      */
     public function defaultBody(): array
     {
