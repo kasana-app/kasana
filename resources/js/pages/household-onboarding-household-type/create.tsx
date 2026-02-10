@@ -76,7 +76,7 @@ export default function Create({
                             />
 
                             {errors.type && (
-                                <p className="mt-4 text-center text-sm text-red-400">
+                                <p className="mt-4 text-center text-sm text-destructive">
                                     {errors.type}
                                 </p>
                             )}

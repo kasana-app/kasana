@@ -80,7 +80,7 @@ export default function CreateHouseholdOnboardingHomeTypePage({
                             {errors.type && (
                                 <Text
                                     size="sm"
-                                    className="mt-4 text-center text-red-400"
+                                    className="mt-4 text-center text-destructive"
                                 >
                                     {errors.type}
                                 </Text>

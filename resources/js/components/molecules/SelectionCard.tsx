@@ -60,7 +60,7 @@ export const SelectionCard: React.FC<SelectionCardProps> = ({
                 'relative flex flex-col items-center gap-3 rounded-lg border-2 p-5 transition-all',
                 selected
                     ? 'border-terracotta-500 bg-terracotta-500/15'
-                    : 'border-stone-700 bg-stone-800',
+                    : 'border-border bg-card',
                 className,
             )}
         >
@@ -80,7 +80,7 @@ export const SelectionCard: React.FC<SelectionCardProps> = ({
 
             {/* Label and description */}
             <div className="space-y-1">
-                <Heading level={6} className="text-stone-100">
+                <Heading level={6} className="text-foreground">
                     {label}
                 </Heading>
                 {description && (
