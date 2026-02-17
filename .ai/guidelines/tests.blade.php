@@ -6,7 +6,8 @@
 - **All tests must pass before committing**
 - use `composer test:lint` to check code style
 - Use `composer test` to run all the test suite
-- **ALWAYS use `test('description', function () { ... });` syntax** - NEVER use `it()`.
+- **ALWAYS use `test('description', function ():void { ... });` syntax** - NEVER use `it()`.
+- **New tests must be added at the TOP of the file** - Don't append to the bottom
 
 ## Test Structure
 
@@ -56,31 +57,32 @@
 **ALWAYS resolve Actions from container** - NEVER use `new`:
 
 @verbatim
-<code-snippet name="Action Test with beforeEach" lang="php">
-<?php
-use App\Actions\UpdateHousehold;
-use App\Data\UpdateHouseholdData;
-use App\Models\Household;
+    <code-snippet name="Action Test with beforeEach" lang="php">
+        <?php
 
-beforeEach(function (): void {
-    $this->updateHousehold = app(UpdateHousehold::class);
-});
+        use App\Actions\UpdateHousehold;
+        use App\Data\UpdateHouseholdData;
+        use App\Models\Household;
 
-test('updates organization with all fields', function (): void {
-    /** @var Household $household */
-    $household = Household::factory()
-        ->create();
+        beforeEach(function (): void {
+            $this->updateHousehold = app(UpdateHousehold::class);
+        });
 
-    $data = UpdateHouseholdData::from([
-        'name' => 'New Name',
-    ]);
+        test('updates organization with all fields', function (): void {
+            /** @var Household $household */
+            $household = Household::factory()
+                ->create();
 
-    $result = $this->updateHousehold->handle($organization, $data);
+            $data = UpdateHouseholdData::from([
+                'name' => 'New Name',
+            ]);
 
-    expect($result->name)->toBe('New Name');
-});
-?>
-</code-snippet>
+            $result = $this->updateHousehold->handle($organization, $data);
+
+            expect($result->name)->toBe('New Name');
+        });
+        ?>
+    </code-snippet>
 @endverbatim
 
 ❌ **WRONG - Don't use new:**
@@ -130,11 +132,11 @@ $this->updateHousehold = app(UpdateHousehold::class); // ✅ Container resolves 
 
         test('creates office', function (): void {
         $data = CreateOfficeData::from([
-        'country_id' => $this->country->id,  // ✅ Reusing from beforeEach
+        'country_id' => $this->country->id, // ✅ Reusing from beforeEach
         'name' => 'HQ',
         ]);
 
-        $office = $this->action->handle($data);  // ✅ Reusing from beforeEach
+        $office = $this->action->handle($data); // ✅ Reusing from beforeEach
 
         expect($office->name)->toBe('HQ');
         });
@@ -318,71 +320,71 @@ Every model test file MUST include these tests in this exact order:
 #### 1. Basic Model Creation Test
 ```php
 test('creates model name',
-    /**
-     * @throws Throwable
-     */
-    function (): void {
-        /** @var ModelName $model */
-        $model = ModelName::factory()->createQuietly([
-            'some_field' => 'Some Value',
-        ]);
+/**
+* @throws Throwable
+*/
+function (): void {
+/** @var ModelName $model */
+$model = ModelName::factory()->createQuietly([
+'some_field' => 'Some Value',
+]);
 
-        expect($model->some_field)->toBe('Some Value')
-            ->and($model->id)->toBeString()
-            ->and($model->created_at)->toBeInstanceOf(\Carbon\CarbonImmutable::class);
-    });
+expect($model->some_field)->toBe('Some Value')
+->and($model->id)->toBeString()
+->and($model->created_at)->toBeInstanceOf(\Carbon\CarbonImmutable::class);
+});
 ```
 
 #### 2. Relationship Tests (if applicable)
 ```php
 test('belongs to parent model',
-    /**
-     * @throws Throwable
-     */
-    function (): void {
-        /** @var ParentModel $parent */
-        $parent = ParentModel::factory()->createQuietly();
+/**
+* @throws Throwable
+*/
+function (): void {
+/** @var ParentModel $parent */
+$parent = ParentModel::factory()->createQuietly();
 
-        /** @var ChildModel $child */
-        $child = ChildModel::factory()->createQuietly([
-            'parent_id' => $parent->id,
-        ]);
+/** @var ChildModel $child */
+$child = ChildModel::factory()->createQuietly([
+'parent_id' => $parent->id,
+]);
 
-        expect($child->parent)->toBeInstanceOf(ParentModel::class)
-            ->and($child->parent->id)->toBe($parent->id);
-    });
+expect($child->parent)->toBeInstanceOf(ParentModel::class)
+->and($child->parent->id)->toBe($parent->id);
+});
 ```
 
 #### 3. Cast Attributes Test
 ```php
 test('casts attributes correctly',
-    /**
-     * @throws Throwable
-     */
-    function (): void {
-        /** @var ModelName $model */
-        $model = ModelName::factory()->createQuietly();
+/**
+* @throws Throwable
+*/
+function (): void {
+/** @var ModelName $model */
+$model = ModelName::factory()->createQuietly();
 
-        expect($model->id)->toBeString()
-            ->and($model->created_at)->toBeInstanceOf(\Carbon\CarbonImmutable::class)
-            ->and($model->updated_at)->toBeInstanceOf(\Carbon\CarbonImmutable::class);
-    });
+expect($model->id)->toBeString()
+->and($model->created_at)->toBeInstanceOf(\Carbon\CarbonImmutable::class)
+->and($model->updated_at)->toBeInstanceOf(\Carbon\CarbonImmutable::class);
+});
 ```
 
 #### 4. UUID Test
 ```php
 test('uses uuid for primary key',
-    /**
-     * @throws Throwable
-     */
-    function (): void {
-        /** @var ModelName $model */
-        $model = ModelName::factory()->createQuietly();
+/**
+* @throws Throwable
+*/
+function (): void {
+/** @var ModelName $model */
+$model = ModelName::factory()->createQuietly();
 
-        expect($model->id)
-            ->toBeString()
-            ->toBeUuid();
-    });
+expect($model->id)
+->toBeString()
+->toBeUuid();
+});
 ```
 
 #### 5. **CRITICAL: toArray() Field Order Test - MANDATORY FOR EVERY MODEL**
@@ -391,24 +393,24 @@ test('uses uuid for primary key',
 
 ```php
 test('to array has all fields in correct order',
-    /**
-     * @throws Throwable
-     */
-    function (): void {
-        /** @var ModelName $model */
-        $model = ModelName::factory()->createQuietly()->refresh();
+/**
+* @throws Throwable
+*/
+function (): void {
+/** @var ModelName $model */
+$model = ModelName::factory()->createQuietly()->refresh();
 
-        expect(array_keys($model->toArray()))
-            ->toBe([
-                'id',
-                'created_at',
-                'updated_at',
-                'foreign_key_id',  // Foreign keys after timestamps
-                'regular_field_1',
-                'regular_field_2',
-                // ... all fields in database column order
-            ]);
-    });
+expect(array_keys($model->toArray()))
+->toBe([
+'id',
+'created_at',
+'updated_at',
+'foreign_key_id',  // Foreign keys after timestamps
+'regular_field_1',
+'regular_field_2',
+// ... all fields in database column order
+]);
+});
 ```
 
 **Why this test is CRITICAL:**
