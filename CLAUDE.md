@@ -40,7 +40,8 @@ final readonly class CreateFavorite
 
 - Models are unguarded by default, so you can mass assign any attributes without needing to specify them in a `$fillable` property.
 - **ALWAYS** cast all attributes.
-- **ALWAYS** use uuids for primary keys, and use the trai `HasUuids`.
+- **ALWAYS** use uuids for primary keys, and use the trait `HasUuids`.
+- **ALWAYS** type hint all properties and methods, properties must type hint whith property-read.
 
 === .ai/app.queries rules ===
 
@@ -424,7 +425,8 @@ Target audience: Singles, couples, families, roommates — anyone managing a sha
 - **All tests must pass before committing**
 - use `composer test:lint` to check code style
 - Use `composer test` to run all the test suite
-- **ALWAYS use `test('description', function () { ... });` syntax** - NEVER use `it()`.
+- **ALWAYS use `test('description', function ():void { ... });` syntax** - NEVER use `it()`.
+- **New tests must be added at the TOP of the file** - Don't append to the bottom
 
 ## Test Structure
 
@@ -473,32 +475,32 @@ Target audience: Singles, couples, families, roommates — anyone managing a sha
 
 **ALWAYS resolve Actions from container** - NEVER use `new`:
 
-<code-snippet name="Action Test with beforeEach" lang="php">
-<?php
-use App\Actions\UpdateHousehold;
-use App\Data\UpdateHouseholdData;
-use App\Models\Household;
-use Illuminate\Validation\ValidationException;
+    <code-snippet name="Action Test with beforeEach" lang="php">
+        <?php
 
-beforeEach(function (): void {
-    $this->updateHousehold = app(UpdateHousehold::class);
-});
+        use App\Actions\UpdateHousehold;
+        use App\Data\UpdateHouseholdData;
+        use App\Models\Household;
 
-test('updates organization with all fields', function (): void {
-    /** @var Household $household */
-    $household = Household::factory()
-        ->create();
+        beforeEach(function (): void {
+            $this->updateHousehold = app(UpdateHousehold::class);
+        });
 
-    $data = UpdateHouseholdData::from([
-        'name' => 'New Name',
-    ]);
+        test('updates organization with all fields', function (): void {
+            /** @var Household $household */
+            $household = Household::factory()
+                ->create();
 
-    $result = $this->updateHousehold->handle($organization, $data);
+            $data = UpdateHouseholdData::from([
+                'name' => 'New Name',
+            ]);
 
-    expect($result->name)->toBe('New Name');
-});
-?>
-</code-snippet>
+            $result = $this->updateHousehold->handle($organization, $data);
+
+            expect($result->name)->toBe('New Name');
+        });
+        ?>
+    </code-snippet>
 
 ❌ **WRONG - Don't use new:**
 ```php
@@ -545,11 +547,11 @@ $this->updateHousehold = app(UpdateHousehold::class); // ✅ Container resolves 
 
         test('creates office', function (): void {
         $data = CreateOfficeData::from([
-        'country_id' => $this->country->id,  // ✅ Reusing from beforeEach
+        'country_id' => $this->country->id, // ✅ Reusing from beforeEach
         'name' => 'HQ',
         ]);
 
-        $office = $this->action->handle($data);  // ✅ Reusing from beforeEach
+        $office = $this->action->handle($data); // ✅ Reusing from beforeEach
 
         expect($office->name)->toBe('HQ');
         });
@@ -723,6 +725,155 @@ test('existing feature works', function (): void {
 **ALWAYS run:**
 - `composer test:lint` to check code style
 - `composer test` to run the full test suite
+
+## Model Testing Requirements
+
+### Mandatory Tests for Every Model
+
+Every model test file MUST include these tests in this exact order:
+
+#### 1. Basic Model Creation Test
+
+```php
+test('creates model name',
+/**
+* @throws Throwable
+*/
+function (): void {
+/** @var ModelName $model */
+$model = ModelName::factory()->createQuietly([
+'some_field' => 'Some Value',
+]);
+
+expect($model->some_field)->toBe('Some Value')
+->and($model->id)->toBeString()
+->and($model->created_at)->toBeInstanceOf(\Carbon\CarbonImmutable::class);
+});
+```
+
+#### 2. Relationship Tests (if applicable)
+
+```php
+test('belongs to parent model',
+/**
+* @throws Throwable
+*/
+function (): void {
+/** @var ParentModel $parent */
+$parent = ParentModel::factory()->createQuietly();
+
+/** @var ChildModel $child */
+$child = ChildModel::factory()->createQuietly([
+'parent_id' => $parent->id,
+]);
+
+expect($child->parent)->toBeInstanceOf(ParentModel::class)
+->and($child->parent->id)->toBe($parent->id);
+});
+```
+
+#### 3. Cast Attributes Test
+
+```php
+test('casts attributes correctly',
+/**
+* @throws Throwable
+*/
+function (): void {
+/** @var ModelName $model */
+$model = ModelName::factory()->createQuietly();
+
+expect($model->id)->toBeString()
+->and($model->created_at)->toBeInstanceOf(\Carbon\CarbonImmutable::class)
+->and($model->updated_at)->toBeInstanceOf(\Carbon\CarbonImmutable::class);
+});
+```
+
+#### 4. UUID Test
+
+```php
+test('uses uuid for primary key',
+/**
+* @throws Throwable
+*/
+function (): void {
+/** @var ModelName $model */
+$model = ModelName::factory()->createQuietly();
+
+expect($model->id)
+->toBeString()
+->toBeUuid();
+});
+```
+
+#### 5. **CRITICAL: toArray() Field Order Test - MANDATORY FOR EVERY MODEL**
+
+**THIS TEST IS REQUIRED FOR EVERY MODEL - NO EXCEPTIONS**
+
+```php
+test('to array has all fields in correct order',
+/**
+* @throws Throwable
+*/
+function (): void {
+/** @var ModelName $model */
+$model = ModelName::factory()->createQuietly()->refresh();
+
+expect(array_keys($model->toArray()))
+->toBe([
+'id',
+'created_at',
+'updated_at',
+'foreign_key_id',  // Foreign keys after timestamps
+'regular_field_1',
+'regular_field_2',
+// ... all fields in database column order
+]);
+});
+```
+
+**Why this test is CRITICAL:**
+- Ensures API responses are consistent
+- Catches missing or extra fields in serialization
+- Validates `$hidden`, `$visible`, and `$appends` properties
+- Detects accidental exposure of sensitive fields
+- **PREVENTS BREAKING CHANGES** in API contracts
+
+**Field order in toArray():**
+1. `id` (primary key)
+2. `created_at`
+3. `updated_at`
+4. Foreign key fields
+5. Regular fields (in database column order)
+
+### Common Model Testing Mistakes
+
+❌ **WRONG - Missing toArray() test:**
+```php
+test('uses uuid for primary key', function (): void { /* ... */ });
+// END OF FILE - MISSING toArray() test!
+```
+
+✅ **CORRECT - All mandatory tests present:**
+```php
+test('creates model', function (): void { /* ... */ });
+test('belongs to parent', function (): void { /* ... */ });
+test('casts attributes correctly', function (): void { /* ... */ });
+test('uses uuid for primary key', function (): void { /* ... */ });
+test('to array has all fields in correct order', function (): void { /* ... */ }); // ✅ MUST BE LAST
+```
+
+❌ **WRONG - No refresh() before toArray():**
+```php
+$model = ModelName::factory()->createQuietly();
+expect(array_keys($model->toArray()))->toBe([...]); // ❌ Missing refresh()
+```
+
+✅ **CORRECT - Always refresh() before toArray():**
+```php
+$model = ModelName::factory()->createQuietly()->refresh(); // ✅
+expect(array_keys($model->toArray()))->toBe([...]);
+```
 
 === .ai/wayfinder rules ===
 
@@ -993,7 +1144,9 @@ This application is a Laravel application and its main Laravel ecosystems packag
 - laravel/socialite (SOCIALITE) - v5
 - laravel/wayfinder (WAYFINDER) - v0
 - larastan/larastan (LARASTAN) - v3
+- laravel/boost (BOOST) - v2
 - laravel/mcp (MCP) - v0
+- laravel/pail (PAIL) - v1
 - laravel/pint (PINT) - v1
 - pestphp/pest (PEST) - v4
 - phpunit/phpunit (PHPUNIT) - v12
@@ -1060,6 +1213,7 @@ This project has domain-specific skills available. You MUST activate the relevan
 
 - You should use the `tinker` tool when you need to execute PHP to debug code or query Eloquent models directly.
 - Use the `database-query` tool when you only need to read from the database.
+- Use the `database-schema` tool to inspect table structure before writing migrations or models.
 
 ## Reading Browser Logs With the `browser-logs` Tool
 
@@ -1090,7 +1244,7 @@ This project has domain-specific skills available. You MUST activate the relevan
 ## Constructors
 
 - Use PHP 8 constructor property promotion in `__construct()`.
-    - <code-snippet>public function __construct(public GitHub $github) { }</code-snippet>
+    - `public function __construct(public GitHub $github) { }`
 - Do not allow empty `__construct()` methods with zero parameters unless the constructor is private.
 
 ## Type Declarations
@@ -1098,12 +1252,13 @@ This project has domain-specific skills available. You MUST activate the relevan
 - Always use explicit return type declarations for methods and functions.
 - Use appropriate PHP type hints for method parameters.
 
-<code-snippet name="Explicit Return Types and Method Params" lang="php">
+<!-- Explicit Return Types and Method Params -->
+```php
 protected function isAccessible(User $user, ?string $path = null): bool
 {
     ...
 }
-</code-snippet>
+```
 
 ## Enums
 
@@ -1136,7 +1291,7 @@ protected function isAccessible(User $user, ?string $path = null): bool
 # Inertia
 
 - Inertia creates fully client-side rendered SPAs without modern SPA complexity, leveraging existing server-side patterns.
-- Components live in `resources/js/Pages` (unless specified in `vite.config.js`). Use `Inertia::render()` for server-side routing instead of Blade views.
+- Components live in `resources/js/pages` (unless specified in `vite.config.js`). Use `Inertia::render()` for server-side routing instead of Blade views.
 - ALWAYS use `search-docs` tool for version-specific Inertia documentation and updated code examples.
 - IMPORTANT: Activate `inertia-react-development` when working with Inertia client-side patterns.
 
@@ -1278,4 +1433,5 @@ Wayfinder generates TypeScript functions for Laravel routes. Import from `@/acti
 - Fortify is a headless authentication backend that provides authentication routes and controllers for Laravel applications.
 - IMPORTANT: Always use the `search-docs` tool for detailed Laravel Fortify patterns and documentation.
 - IMPORTANT: Activate `developing-with-fortify` skill when working with Fortify authentication features.
+
 </laravel-boost-guidelines>
