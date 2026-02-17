@@ -11,6 +11,7 @@ enum HouseholdOnboardingStep: string
     case Start = 'start';
     case Home = 'home';
     case Name = 'name';
+    case Rooms = 'rooms';
     case Type = 'type';
 
     public function metadata(): OnboardingStepMetadata
@@ -33,6 +34,12 @@ enum HouseholdOnboardingStep: string
                 component: 'onboarding/home-type/create',
                 title: 'What type of home is it?',
                 description: 'Different homes have different cleaning needs',
+            ),
+            self::Rooms => new OnboardingStepMetadata(
+                route: 'onboarding.rooms.create',
+                component: 'onboarding/household-rooms/create',
+                title: 'How many rooms does your home have?',
+                description: 'We\'ll use this to build your cleaning schedule',
             ),
             self::Type => new OnboardingStepMetadata(
                 route: 'onboarding.household-type.create',
@@ -69,7 +76,8 @@ enum HouseholdOnboardingStep: string
         return match ($this) {
             self::Start => self::Name,
             self::Name => self::Home,
-            self::Home => self::Type,
+            self::Home => self::Rooms,
+            self::Rooms => self::Type,
             self::Type => null,
         };
     }
@@ -83,7 +91,8 @@ enum HouseholdOnboardingStep: string
             self::Start => null,
             self::Name => self::Start,
             self::Home => self::Name,
-            self::Type => self::Home,
+            self::Rooms => self::Home,
+            self::Type => self::Rooms,
         };
     }
 

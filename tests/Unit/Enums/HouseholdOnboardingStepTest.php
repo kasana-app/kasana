@@ -56,8 +56,13 @@ test('Name step next is Home', function (): void {
         ->toBe(HouseholdOnboardingStep::Home);
 });
 
-test('Home step next is Type', function (): void {
+test('Home step next is Rooms', function (): void {
     expect(HouseholdOnboardingStep::Home->next())
+        ->toBe(HouseholdOnboardingStep::Rooms);
+});
+
+test('Rooms step next is Type', function (): void {
+    expect(HouseholdOnboardingStep::Rooms->next())
         ->toBe(HouseholdOnboardingStep::Type);
 });
 
@@ -80,20 +85,27 @@ test('Home step previous is Name', function (): void {
         ->toBe(HouseholdOnboardingStep::Name);
 });
 
-test('Type step previous is Home', function (): void {
-    expect(HouseholdOnboardingStep::Type->previous())
+test('Rooms step previous is Home', function (): void {
+    expect(HouseholdOnboardingStep::Rooms->previous())
         ->toBe(HouseholdOnboardingStep::Home);
+});
+
+test('Type step previous is Rooms', function (): void {
+    expect(HouseholdOnboardingStep::Type->previous())
+        ->toBe(HouseholdOnboardingStep::Rooms);
 });
 
 test('Start step is first', function (): void {
     expect(HouseholdOnboardingStep::Start->isFirst())->toBeTrue()
         ->and(HouseholdOnboardingStep::Name->isFirst())->toBeFalse()
         ->and(HouseholdOnboardingStep::Home->isFirst())->toBeFalse()
+        ->and(HouseholdOnboardingStep::Rooms->isFirst())->toBeFalse()
         ->and(HouseholdOnboardingStep::Type->isFirst())->toBeFalse();
 });
 
 test('Type step is last', function (): void {
     expect(HouseholdOnboardingStep::Type->isLast())->toBeTrue()
+        ->and(HouseholdOnboardingStep::Rooms->isLast())->toBeFalse()
         ->and(HouseholdOnboardingStep::Home->isLast())->toBeFalse()
         ->and(HouseholdOnboardingStep::Name->isLast())->toBeFalse()
         ->and(HouseholdOnboardingStep::Start->isLast())->toBeFalse();
@@ -103,7 +115,18 @@ test('returns route name for each step', function (): void {
     expect(HouseholdOnboardingStep::Start->routeName())->toBe('onboarding.household.create')
         ->and(HouseholdOnboardingStep::Name->routeName())->toBe('onboarding.household-name.create')
         ->and(HouseholdOnboardingStep::Home->routeName())->toBe('onboarding.home-type.create')
+        ->and(HouseholdOnboardingStep::Rooms->routeName())->toBe('onboarding.rooms.create')
         ->and(HouseholdOnboardingStep::Type->routeName())->toBe('onboarding.household-type.create');
+});
+
+test('returns metadata for Rooms step', function (): void {
+    $metadata = HouseholdOnboardingStep::Rooms->metadata();
+
+    expect($metadata)->toBeInstanceOf(OnboardingStepMetadata::class)
+        ->and($metadata->route)->toBe('onboarding.rooms.create')
+        ->and($metadata->component)->toBe('onboarding/household-rooms/create')
+        ->and($metadata->title)->toBe('How many rooms does your home have?')
+        ->and($metadata->description)->toBeString();
 });
 
 test('generates url for step without parameters', function (): void {

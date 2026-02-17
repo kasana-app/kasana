@@ -259,7 +259,7 @@ test('home type submission redirects to dashboard when onboarding complete',
             'type' => HomeType::House->value,
         ]);
 
-        $response->assertRedirect(route('onboarding.household-type.create', [
+        $response->assertRedirect(route('onboarding.rooms.create', [
             'householdOnboarding' => $onboarding,
         ]));
     });
