@@ -3,33 +3,147 @@
 declare(strict_types=1);
 
 use App\Enums\HouseholdOnboardingStep;
+use App\Enums\RoomCategory;
 use App\Models\HouseholdOnboarding;
+use App\Models\HouseholdOnboardingRooms;
 use App\Models\User;
 
-test('guest cannot access rooms page',
+test('rooms submission saves rooms and redirects to next step',
     /**
      * @throws Throwable
      */
     function (): void {
+        /** @var User $user */
+        $user = User::factory()->createQuietly();
+
         /** @var HouseholdOnboarding $onboarding */
-        $onboarding = HouseholdOnboarding::factory()->createQuietly();
+        $onboarding = HouseholdOnboarding::factory()->createQuietly([
+            'user_id' => $user->id,
+            'current_step' => HouseholdOnboardingStep::Rooms,
+        ]);
+
+        $this->actingAs($user);
+
+        $response = $this->post(route('onboarding.rooms.store', ['householdOnboarding' => $onboarding]), [
+            'rooms' => [
+                ['category' => RoomCategory::LivingRoom->value, 'name' => 'Living Room', 'quantity' => 1],
+                ['category' => RoomCategory::Kitchen->value, 'name' => 'Kitchen', 'quantity' => 1],
+            ],
+        ]);
+
+        $response->assertRedirect(route('onboarding.household-type.create', [
+            'householdOnboarding' => $onboarding,
+        ]));
+
+        $this->assertDatabaseHas('household_onboarding_rooms', [
+            'household_onboarding_id' => $onboarding->id,
+        ]);
+    });
+
+test('rooms submission is idempotent',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var User $user */
+        $user = User::factory()->createQuietly();
+
+        /** @var HouseholdOnboarding $onboarding */
+        $onboarding = HouseholdOnboarding::factory()->createQuietly([
+            'user_id' => $user->id,
+            'current_step' => HouseholdOnboardingStep::Rooms,
+        ]);
+
+        $this->actingAs($user);
+
+        $rooms = [
+            ['category' => RoomCategory::LivingRoom->value, 'name' => 'Living Room', 'quantity' => 1],
+        ];
+
+        $this->post(route('onboarding.rooms.store', ['householdOnboarding' => $onboarding]), [
+            'rooms' => $rooms,
+        ]);
+
+        $this->post(route('onboarding.rooms.store', ['householdOnboarding' => $onboarding]), [
+            'rooms' => $rooms,
+        ]);
+
+        $this->assertDatabaseCount('household_onboarding_rooms', 1);
+    });
+
+test('create page pre-fills saved rooms when going back',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var User $user */
+        $user = User::factory()->createQuietly();
+
+        /** @var HouseholdOnboarding $onboarding */
+        $onboarding = HouseholdOnboarding::factory()->createQuietly([
+            'user_id' => $user->id,
+            'current_step' => HouseholdOnboardingStep::Rooms,
+        ]);
+
+        HouseholdOnboardingRooms::factory()->createQuietly([
+            'household_onboarding_id' => $onboarding->id,
+        ]);
+
+        $this->actingAs($user);
 
         $response = $this->get(route('onboarding.rooms.create', ['householdOnboarding' => $onboarding]));
 
-        $response->assertRedirect(route('login'));
+        $response->assertInertia(fn ($page) => $page
+            ->has('savedRooms')
+        );
     });
 
-test('guest cannot submit rooms',
+test('create page passes currentStep as 3',
     /**
      * @throws Throwable
      */
     function (): void {
+        /** @var User $user */
+        $user = User::factory()->createQuietly();
+
         /** @var HouseholdOnboarding $onboarding */
-        $onboarding = HouseholdOnboarding::factory()->createQuietly();
+        $onboarding = HouseholdOnboarding::factory()->createQuietly([
+            'user_id' => $user->id,
+            'current_step' => HouseholdOnboardingStep::Rooms,
+        ]);
 
-        $response = $this->post(route('onboarding.rooms.store', ['householdOnboarding' => $onboarding]), []);
+        $this->actingAs($user);
 
-        $response->assertRedirect(route('login'));
+        $response = $this->get(route('onboarding.rooms.create', ['householdOnboarding' => $onboarding]));
+
+        $response->assertInertia(fn ($page) => $page
+            ->where('currentStep', 3)
+        );
+    });
+
+test('create page passes backUrl pointing to home type step',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var User $user */
+        $user = User::factory()->createQuietly();
+
+        /** @var HouseholdOnboarding $onboarding */
+        $onboarding = HouseholdOnboarding::factory()->createQuietly([
+            'user_id' => $user->id,
+            'current_step' => HouseholdOnboardingStep::Rooms,
+        ]);
+
+        $this->actingAs($user);
+
+        $response = $this->get(route('onboarding.rooms.create', ['householdOnboarding' => $onboarding]));
+
+        $expectedBackUrl = HouseholdOnboardingStep::Rooms->previous()?->url(['householdOnboarding' => $onboarding]);
+
+        $response->assertInertia(fn ($page) => $page
+            ->where('backUrl', $expectedBackUrl)
+        );
     });
 
 test('authenticated user can view rooms page',
@@ -57,7 +171,7 @@ test('authenticated user can view rooms page',
             );
     });
 
-test('authenticated user can submit valid rooms',
+test('rooms submission updates onboarding step to rooms',
     /**
      * @throws Throwable
      */
@@ -68,18 +182,21 @@ test('authenticated user can submit valid rooms',
         /** @var HouseholdOnboarding $onboarding */
         $onboarding = HouseholdOnboarding::factory()->createQuietly([
             'user_id' => $user->id,
+            'current_step' => HouseholdOnboardingStep::Type,
         ]);
 
         $this->actingAs($user);
 
-        $response = $this->post(route('onboarding.rooms.store', ['householdOnboarding' => $onboarding]), [
+        $this->post(route('onboarding.rooms.store', ['householdOnboarding' => $onboarding]), [
             'rooms' => [
-                ['category' => 4, 'name' => 'Living Room', 'quantity' => 1],
-                ['category' => 1, 'name' => 'Kitchen', 'quantity' => 1],
+                ['category' => RoomCategory::Kitchen->value, 'name' => 'Kitchen', 'quantity' => 1],
             ],
         ]);
 
-        $response->assertRedirect(route('dashboard'));
+        $this->assertDatabaseHas('household_onboardings', [
+            'id' => $onboarding->id,
+            'current_step' => HouseholdOnboardingStep::Rooms->value,
+        ]);
     });
 
 test('rooms submission requires rooms array',
@@ -100,4 +217,30 @@ test('rooms submission requires rooms array',
         $response = $this->post(route('onboarding.rooms.store', ['householdOnboarding' => $onboarding]), []);
 
         $response->assertSessionHasErrors('rooms');
+    });
+
+test('guest cannot access rooms page',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var HouseholdOnboarding $onboarding */
+        $onboarding = HouseholdOnboarding::factory()->createQuietly();
+
+        $response = $this->get(route('onboarding.rooms.create', ['householdOnboarding' => $onboarding]));
+
+        $response->assertRedirect(route('login'));
+    });
+
+test('guest cannot submit rooms',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var HouseholdOnboarding $onboarding */
+        $onboarding = HouseholdOnboarding::factory()->createQuietly();
+
+        $response = $this->post(route('onboarding.rooms.store', ['householdOnboarding' => $onboarding]), []);
+
+        $response->assertRedirect(route('login'));
     });

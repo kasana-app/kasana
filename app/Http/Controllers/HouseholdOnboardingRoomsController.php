@@ -4,25 +4,54 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Actions\SaveHouseholdOnboardingRooms;
+use App\Enums\HouseholdOnboardingStep;
 use App\Http\Requests\StoreRoomsRequest;
 use App\Models\HouseholdOnboarding;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
+use Throwable;
+
+use function assert;
+use function to_route;
 
 final readonly class HouseholdOnboardingRoomsController
 {
     public function create(HouseholdOnboarding $householdOnboarding): Response
     {
+        $previousStep = HouseholdOnboardingStep::Rooms->previous();
+
         return Inertia::render('household-onboarding-rooms/create', [
             'householdOnboarding' => $householdOnboarding,
+            'currentStep' => 3,
+            'backUrl' => $previousStep?->url(['householdOnboarding' => $householdOnboarding]),
+            'savedRooms' => $householdOnboarding->rooms?->rooms,
         ]);
     }
 
+    /**
+     * @throws Throwable
+     */
     public function store(
         StoreRoomsRequest $storeRoomsRequest,
         HouseholdOnboarding $householdOnboarding,
+        SaveHouseholdOnboardingRooms $saveHouseholdOnboardingRooms,
     ): RedirectResponse {
-        return to_route('dashboard');
+        /** @var array<int, array{category: int, name: string, quantity: int}> $rooms */
+        $rooms = $storeRoomsRequest->input('rooms');
+
+        $householdOnboardingRooms = $saveHouseholdOnboardingRooms->handle(
+            householdOnboarding: $householdOnboarding,
+            rooms: $rooms,
+        );
+
+        $nextStep = $householdOnboardingRooms->householdOnboarding->current_step->next();
+
+        assert($nextStep !== null, 'Rooms step must have a next step');
+
+        return to_route($nextStep->routeName(), [
+            'householdOnboarding' => $householdOnboarding->id,
+        ]);
     }
 }
