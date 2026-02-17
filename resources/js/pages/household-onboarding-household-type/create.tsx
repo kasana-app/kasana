@@ -5,7 +5,7 @@ import HouseholdCreationLayout from '@/layouts/household-creation-layout';
 import onboardingHouseholdType from '@/routes/onboarding/household-type';
 import type { HouseholdOnboarding, HouseholdTypeOption } from '@/types';
 import { Form, Head, router } from '@inertiajs/react';
-import { ChevronRight, LoaderCircle } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 
 export interface HouseholdTypeCreateProps {
@@ -43,16 +43,28 @@ export default function Create({
                 currentStep={currentStep}
                 title="Who lives here?"
                 description="We'll tailor the cleaning load accordingly"
-                totalSteps={3}
+                totalSteps={4}
                 showBack={!!backUrl}
                 onBack={() => backUrl && router.visit(backUrl)}
+                footer={
+                    <Button
+                        type="submit"
+                        form="household-type-form"
+                        className="w-full"
+                        size="lg"
+                        disabled={selectedType === null}
+                    >
+                        Continue <ChevronRight />
+                    </Button>
+                }
             >
                 <Form
                     {...onboardingHouseholdType.store.form(householdOnboarding)}
+                    id="household-type-form"
                     disableWhileProcessing
                     className="flex min-h-full flex-1 flex-col"
                 >
-                    {({ processing, errors }) => (
+                    {({ errors }) => (
                         <>
                             <div className="grid grid-cols-2 gap-3">
                                 {householdTypes.map((type) => (
@@ -84,22 +96,6 @@ export default function Create({
                                     {errors.type}
                                 </p>
                             )}
-
-                            <div className="mt-auto pt-8">
-                                <Button
-                                    type="submit"
-                                    className="w-full"
-                                    size="lg"
-                                    disabled={
-                                        processing || selectedType === null
-                                    }
-                                >
-                                    {processing && (
-                                        <LoaderCircle className="h-4 w-4 animate-spin" />
-                                    )}
-                                    Continue <ChevronRight />
-                                </Button>
-                            </div>
                         </>
                     )}
                 </Form>

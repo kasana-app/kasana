@@ -139,8 +139,26 @@ export default function CreateHouseholdOnboardingRoomsPage({
                 totalSteps={4}
                 showBack={!!backUrl}
                 onBack={() => backUrl && router.visit(backUrl)}
+                footer={
+                    <Button
+                        type="submit"
+                        form="rooms-form"
+                        className="w-full"
+                        size="lg"
+                        disabled={processing || data.rooms.length === 0}
+                    >
+                        {processing && (
+                            <LoaderCircle className="h-4 w-4 animate-spin" />
+                        )}
+                        Continue <ChevronRight />
+                    </Button>
+                }
             >
-                <form onSubmit={submit} className="flex flex-1 flex-col">
+                <form
+                    id="rooms-form"
+                    onSubmit={submit}
+                    className="flex flex-1 flex-col"
+                >
                     <div className="flex flex-col gap-2">
                         {data.rooms.map((room, index) => (
                             <div
@@ -214,20 +232,6 @@ export default function CreateHouseholdOnboardingRoomsPage({
                             {errors.rooms}
                         </p>
                     )}
-
-                    <div className="mt-auto pt-8">
-                        <Button
-                            type="submit"
-                            className="w-full"
-                            size="lg"
-                            disabled={processing || data.rooms.length === 0}
-                        >
-                            {processing && (
-                                <LoaderCircle className="h-4 w-4 animate-spin" />
-                            )}
-                            Continue <ChevronRight />
-                        </Button>
-                    </div>
                 </form>
             </HouseholdCreationLayout>
         </>

@@ -3,7 +3,7 @@ import { Text } from '@/components/atoms/Text';
 import { ProgressBar } from '@/components/molecules/ProgressBar';
 import { router } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
-import { type PropsWithChildren } from 'react';
+import { type PropsWithChildren, type ReactNode } from 'react';
 
 /**
  * HouseholdCreationLayout
@@ -34,10 +34,13 @@ interface HouseholdCreationLayoutProps {
     currentStep?: number;
     /** Total number of steps */
     totalSteps?: number;
+    /** Fixed footer content (e.g. Continue button) — always visible above mobile browser chrome */
+    footer?: ReactNode;
 }
 
 export default function HouseholdCreationLayout({
     children,
+    footer,
     title,
     description,
     showBack = true,
@@ -54,7 +57,7 @@ export default function HouseholdCreationLayout({
     };
 
     return (
-        <div className="bg-weaker flex min-h-screen flex-col p-6">
+        <div className="bg-weaker flex min-h-svh flex-col p-6">
             {/* Container for progress bar, title, and content - shares the same max-width */}
             <div className="mx-auto flex h-full w-full max-w-4xl flex-1 flex-col">
                 {/* Header: Back + Step Text + Spacer */}
@@ -100,6 +103,9 @@ export default function HouseholdCreationLayout({
                 <div className="flex flex-1 flex-col overflow-y-auto">
                     {children}
                 </div>
+
+                {/* Footer — rendered outside the scroll area so it's always visible */}
+                {footer && <div className="pt-6">{footer}</div>}
             </div>
         </div>
     );
