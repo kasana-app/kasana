@@ -3,7 +3,7 @@ import { Text } from '@/components/atoms/Text';
 import { ProgressBar } from '@/components/molecules/ProgressBar';
 import { router } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
-import { type PropsWithChildren } from 'react';
+import { type PropsWithChildren, type ReactNode } from 'react';
 
 /**
  * HouseholdCreationLayout
@@ -34,10 +34,13 @@ interface HouseholdCreationLayoutProps {
     currentStep?: number;
     /** Total number of steps */
     totalSteps?: number;
+    /** Fixed footer content (e.g. Continue button) — always visible above mobile browser chrome */
+    footer?: ReactNode;
 }
 
 export default function HouseholdCreationLayout({
     children,
+    footer,
     title,
     description,
     showBack = true,
@@ -54,9 +57,9 @@ export default function HouseholdCreationLayout({
     };
 
     return (
-        <div className="bg-weaker flex min-h-screen flex-col p-6">
-            {/* Container for progress bar, title, and content - shares the same max-width */}
-            <div className="mx-auto flex h-full w-full max-w-4xl flex-1 flex-col">
+        <div className="bg-weaker flex h-svh flex-col">
+            {/* Scrollable main area */}
+            <div className="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col px-6 pt-6">
                 {/* Header: Back + Step Text + Spacer */}
                 <div className="mb-2 flex items-center justify-between">
                     {showBack && (
@@ -96,11 +99,20 @@ export default function HouseholdCreationLayout({
                     </div>
                 )}
 
-                {/* Scrollable Content Area - grows to fill space, scrolls if overflow */}
-                <div className="flex flex-1 flex-col overflow-y-auto">
+                {/* Scrollable Content Area - min-h-0 is required for Chrome flex+overflow to work */}
+                {/* pb-16 ensures content scrolls fully clear of the footer gradient before hitting bottom */}
+                <div className="flex min-h-0 flex-1 flex-col overflow-y-auto pb-16">
                     {children}
                 </div>
             </div>
+
+            {/* Footer — pinned to bottom of viewport, always visible above mobile browser chrome. */}
+            {footer && (
+                <div className="relative mx-auto w-full max-w-4xl px-6 pt-6 pb-6">
+                    <div className="pointer-events-none absolute -top-12 right-0 left-0 h-12 bg-gradient-to-t from-stone-50 to-transparent dark:from-stone-950" />
+                    {footer}
+                </div>
+            )}
         </div>
     );
 }

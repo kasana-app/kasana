@@ -5,14 +5,15 @@ import { Button } from '@/components/ui/button';
 import HouseholdCreationLayout from '@/layouts/household-creation-layout';
 import onboardingHomeType from '@/routes/onboarding/home-type';
 import type { HomeTypeOption, HouseholdOnboarding } from '@/types';
-import { Form, Head } from '@inertiajs/react';
-import { ChevronRight, LoaderCircle } from 'lucide-react';
+import { Form, Head, router } from '@inertiajs/react';
+import { ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 
 export interface HomeTypeCreateProps {
     householdOnboarding: HouseholdOnboarding;
     homeTypes: HomeTypeOption[];
     currentStep: number;
+    totalSteps: number;
     backUrl?: string;
     selectedType?: number | null;
 }
@@ -28,6 +29,7 @@ export default function CreateHouseholdOnboardingHomeTypePage({
     householdOnboarding,
     homeTypes,
     currentStep,
+    totalSteps,
     backUrl,
     selectedType: initialSelectedType,
 }: HomeTypeCreateProps) {
@@ -42,20 +44,28 @@ export default function CreateHouseholdOnboardingHomeTypePage({
                 currentStep={currentStep}
                 title="What type of household is it?"
                 description="This helps AI understand your space better"
-                totalSteps={3}
+                totalSteps={totalSteps}
                 showBack={!!backUrl}
-                onBack={() => {
-                    if (backUrl) {
-                        window.location.href = backUrl;
-                    }
-                }}
+                onBack={() => backUrl && router.visit(backUrl)}
+                footer={
+                    <Button
+                        type="submit"
+                        form="home-type-form"
+                        className="w-full py-6"
+                        size="lg"
+                        disabled={selectedType === null}
+                    >
+                        Continue <ChevronRight />
+                    </Button>
+                }
             >
                 <Form
                     {...onboardingHomeType.store.form(householdOnboarding.id)}
+                    id="home-type-form"
                     disableWhileProcessing
                     className="flex flex-1 flex-col"
                 >
-                    {({ processing, errors }) => (
+                    {({ errors }) => (
                         <>
                             <div className="grid grid-cols-2 gap-3">
                                 {homeTypes.map((type) => (
@@ -89,22 +99,6 @@ export default function CreateHouseholdOnboardingHomeTypePage({
                                     {errors.type}
                                 </Text>
                             )}
-
-                            <div className="mt-auto pt-8">
-                                <Button
-                                    type="submit"
-                                    className="w-full py-6"
-                                    size="lg"
-                                    disabled={
-                                        processing || selectedType === null
-                                    }
-                                >
-                                    {processing && (
-                                        <LoaderCircle className="h-4 w-4 animate-spin" />
-                                    )}
-                                    Continue <ChevronRight />
-                                </Button>
-                            </div>
                         </>
                     )}
                 </Form>

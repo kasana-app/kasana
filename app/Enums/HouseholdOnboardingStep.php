@@ -14,6 +14,14 @@ enum HouseholdOnboardingStep: string
     case Rooms = 'rooms';
     case Type = 'type';
 
+    /**
+     * Total number of steps, excluding the Start step.
+     */
+    public static function totalSteps(): int
+    {
+        return count(self::orderedSteps());
+    }
+
     public function metadata(): OnboardingStepMetadata
     {
         return match ($this) {
@@ -48,6 +56,17 @@ enum HouseholdOnboardingStep: string
                 description: 'This helps us customize your cleaning schedule',
             )
         };
+    }
+
+    /**
+     * The 1-indexed position of this step in the flow, excluding Start.
+     * Returns null for Start since it is not a numbered step.
+     */
+    public function stepNumber(): ?int
+    {
+        $index = array_search($this, self::orderedSteps(), strict: true);
+
+        return $index !== false ? $index + 1 : null;
     }
 
     /**
@@ -110,5 +129,24 @@ enum HouseholdOnboardingStep: string
     public function isLast(): bool
     {
         return $this === self::Type;
+    }
+
+    /**
+     * Build the ordered list of steps by walking next() from Start,
+     * excluding Start itself.
+     *
+     * @return list<self>
+     */
+    private static function orderedSteps(): array
+    {
+        $steps = [];
+        $current = self::Start->next();
+
+        while ($current instanceof HouseholdOnboardingStep) {
+            $steps[] = $current;
+            $current = $current->next();
+        }
+
+        return $steps;
     }
 }

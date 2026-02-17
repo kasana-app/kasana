@@ -25,7 +25,8 @@ final readonly class HouseholdOnboardingRoomsController
 
         return Inertia::render('household-onboarding-rooms/create', [
             'householdOnboarding' => $householdOnboarding,
-            'currentStep' => 3,
+            'currentStep' => HouseholdOnboardingStep::Rooms->stepNumber(),
+            'totalSteps' => HouseholdOnboardingStep::totalSteps(),
             'backUrl' => $previousStep?->url(['householdOnboarding' => $householdOnboarding]),
             'savedRooms' => $householdOnboarding->rooms?->rooms,
             'roomCategories' => collect(RoomCategory::cases())->map(fn (RoomCategory $roomCategory): array => [

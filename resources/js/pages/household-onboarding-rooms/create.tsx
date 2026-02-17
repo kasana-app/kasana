@@ -28,6 +28,7 @@ interface SavedRoom {
 export interface RoomsCreateProps {
     householdOnboarding: HouseholdOnboarding;
     currentStep: number;
+    totalSteps: number;
     backUrl?: string;
     savedRooms?: SavedRoom[] | null;
     roomCategories: RoomCategory[];
@@ -78,6 +79,7 @@ function initialRooms(
 export default function CreateHouseholdOnboardingRoomsPage({
     householdOnboarding,
     currentStep,
+    totalSteps,
     backUrl,
     savedRooms,
     roomCategories,
@@ -136,11 +138,29 @@ export default function CreateHouseholdOnboardingRoomsPage({
                 currentStep={currentStep}
                 title="How many rooms does your home have?"
                 description="We'll use this to build your cleaning schedule"
-                totalSteps={4}
+                totalSteps={totalSteps}
                 showBack={!!backUrl}
                 onBack={() => backUrl && router.visit(backUrl)}
+                footer={
+                    <Button
+                        type="submit"
+                        form="rooms-form"
+                        className="w-full"
+                        size="lg"
+                        disabled={processing || data.rooms.length === 0}
+                    >
+                        {processing && (
+                            <LoaderCircle className="h-4 w-4 animate-spin" />
+                        )}
+                        Continue <ChevronRight />
+                    </Button>
+                }
             >
-                <form onSubmit={submit} className="flex flex-1 flex-col">
+                <form
+                    id="rooms-form"
+                    onSubmit={submit}
+                    className="flex flex-1 flex-col"
+                >
                     <div className="flex flex-col gap-2">
                         {data.rooms.map((room, index) => (
                             <div
@@ -214,20 +234,6 @@ export default function CreateHouseholdOnboardingRoomsPage({
                             {errors.rooms}
                         </p>
                     )}
-
-                    <div className="mt-auto pt-8">
-                        <Button
-                            type="submit"
-                            className="w-full"
-                            size="lg"
-                            disabled={processing || data.rooms.length === 0}
-                        >
-                            {processing && (
-                                <LoaderCircle className="h-4 w-4 animate-spin" />
-                            )}
-                            Continue <ChevronRight />
-                        </Button>
-                    </div>
                 </form>
             </HouseholdCreationLayout>
         </>
