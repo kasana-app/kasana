@@ -57,9 +57,9 @@ export default function HouseholdCreationLayout({
     };
 
     return (
-        <div className="bg-weaker flex h-svh flex-col p-6">
-            {/* Container for progress bar, title, and content - shares the same max-width */}
-            <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col overflow-hidden">
+        <div className="bg-weaker flex h-svh flex-col">
+            {/* Scrollable main area */}
+            <div className="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col px-6 pt-6">
                 {/* Header: Back + Step Text + Spacer */}
                 <div className="mb-2 flex items-center justify-between">
                     {showBack && (
@@ -100,18 +100,19 @@ export default function HouseholdCreationLayout({
                 )}
 
                 {/* Scrollable Content Area - min-h-0 is required for Chrome flex+overflow to work */}
-                <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+                {/* pb-16 ensures content scrolls fully clear of the footer gradient before hitting bottom */}
+                <div className="flex min-h-0 flex-1 flex-col overflow-y-auto pb-16">
                     {children}
                 </div>
-
-                {/* Footer — always visible outside the scroll area. The gradient overlaps upward into the scroll zone as a scroll hint. */}
-                {footer && (
-                    <div className="relative pt-6">
-                        <div className="pointer-events-none absolute -top-12 right-0 left-0 h-12 bg-gradient-to-t from-stone-50 to-transparent dark:from-stone-950" />
-                        {footer}
-                    </div>
-                )}
             </div>
+
+            {/* Footer — pinned to bottom of viewport, always visible above mobile browser chrome. */}
+            {footer && (
+                <div className="relative mx-auto w-full max-w-4xl px-6 pt-6 pb-6">
+                    <div className="pointer-events-none absolute -top-12 right-0 left-0 h-12 bg-gradient-to-t from-stone-50 to-transparent dark:from-stone-950" />
+                    {footer}
+                </div>
+            )}
         </div>
     );
 }
