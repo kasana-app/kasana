@@ -67,9 +67,9 @@ enum HouseholdOnboardingStep: string
     public function next(): ?self
     {
         return match ($this) {
-            self::Start => self::Home,
-            self::Home => self::Name,
-            self::Name => self::Type,
+            self::Start => self::Name,
+            self::Name => self::Home,
+            self::Home => self::Type,
             self::Type => null,
         };
     }
@@ -81,9 +81,9 @@ enum HouseholdOnboardingStep: string
     {
         return match ($this) {
             self::Start => null,
-            self::Home => self::Start,
-            self::Name => self::Home,
-            self::Type => self::Name,
+            self::Name => self::Start,
+            self::Home => self::Name,
+            self::Type => self::Home,
         };
     }
 
