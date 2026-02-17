@@ -7,6 +7,7 @@ use App\Http\Controllers\HouseholdOnboardingController;
 use App\Http\Controllers\HouseholdOnboardingHomeTypeController;
 use App\Http\Controllers\HouseholdOnboardingHouseholdTypeController;
 use App\Http\Controllers\HouseholdOnboardingNameController;
+use App\Http\Controllers\HouseholdOnboardingRoomsController;
 use App\Http\Controllers\HouseholdSelectorController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\SessionController;
@@ -139,6 +140,11 @@ Route::middleware(['auth'])->prefix('onboarding')->name('onboarding.')->group(fu
         ->name('home-type.create');
     Route::post('/household/{householdOnboarding}/home-type', [HouseholdOnboardingHomeTypeController::class, 'store'])
         ->name('home-type.store');
+
+    Route::get('/household/{householdOnboarding}/rooms', [HouseholdOnboardingRoomsController::class, 'create'])
+        ->name('rooms.create');
+    Route::post('/household/{householdOnboarding}/rooms', [HouseholdOnboardingRoomsController::class, 'store'])
+        ->name('rooms.store');
 
     Route::get('/household/{householdOnboarding}/household-type', [HouseholdOnboardingHouseholdTypeController::class, 'create'])
         ->name('household-type.create');

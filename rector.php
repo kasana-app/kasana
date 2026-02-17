@@ -48,6 +48,9 @@ return RectorConfig::configure()
         AddHasFactoryToModelsRector::class => [
             __DIR__.'/app/Models/*',
         ],
+        Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPublicMethodParameterRector::class => [
+            __DIR__.'/app/Http/Controllers/HouseholdOnboardingRoomsController.php',
+        ],
     ])
     ->withPreparedSets(
         deadCode: true,
