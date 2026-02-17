@@ -99,20 +99,18 @@ export default function HouseholdCreationLayout({
                     </div>
                 )}
 
-                {/* Scroll area + gradient fade hint — relative wrapper lets the gradient overlay the bottom of the scroll zone */}
-                <div className="relative flex min-h-0 flex-1 flex-col">
-                    <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-                        {children}
-                    </div>
-
-                    {/* Gradient fade — signals to the user that content continues below */}
-                    {footer && (
-                        <div className="pointer-events-none absolute right-0 bottom-0 left-0 h-16 bg-gradient-to-t from-stone-50 to-transparent dark:from-stone-950" />
-                    )}
+                {/* Scrollable Content Area - min-h-0 is required for Chrome flex+overflow to work */}
+                <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+                    {children}
                 </div>
 
-                {/* Footer — rendered outside the scroll area so it's always visible */}
-                {footer && <div className="pt-6">{footer}</div>}
+                {/* Footer — always visible outside the scroll area. The gradient overlaps upward into the scroll zone as a scroll hint. */}
+                {footer && (
+                    <div className="relative pt-6">
+                        <div className="pointer-events-none absolute -top-12 right-0 left-0 h-12 bg-gradient-to-t from-stone-50 to-transparent dark:from-stone-950" />
+                        {footer}
+                    </div>
+                )}
             </div>
         </div>
     );
