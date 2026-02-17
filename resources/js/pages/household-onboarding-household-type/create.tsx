@@ -13,6 +13,7 @@ export interface HouseholdTypeCreateProps {
     householdTypes: HouseholdTypeOption[];
     currentStep: number;
     backUrl?: string;
+    selectedType?: number | null;
 }
 
 const householdTypeDescriptions: Record<string, string> = {
@@ -29,8 +30,11 @@ export default function Create({
     householdTypes,
     currentStep,
     backUrl,
+    selectedType: initialSelectedType,
 }: HouseholdTypeCreateProps) {
-    const [selectedType, setSelectedType] = useState<number | null>(null);
+    const [selectedType, setSelectedType] = useState<number | null>(
+        initialSelectedType ?? null,
+    );
 
     return (
         <>

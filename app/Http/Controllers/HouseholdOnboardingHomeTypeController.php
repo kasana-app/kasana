@@ -32,8 +32,9 @@ final readonly class HouseholdOnboardingHomeTypeController
                 'label' => $homeType->label(),
                 'icon' => $homeType->icon()->value,
             ])->values(),
-            'currentStep' => 1,
+            'currentStep' => 2,
             'backUrl' => $previousStep?->url(['householdOnboarding' => $householdOnboarding]),
+            'selectedType' => $householdOnboarding->homeType?->type?->value,
         ]);
     }
 
