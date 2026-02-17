@@ -31,6 +31,7 @@ final readonly class HouseholdOnboardingHouseholdTypeController
             ])->values(),
             'currentStep' => 3,
             'backUrl' => $previousStep?->url(['householdOnboarding' => $householdOnboarding]),
+            'selectedType' => $householdOnboarding->houseType?->type?->value,
         ]);
     }
 

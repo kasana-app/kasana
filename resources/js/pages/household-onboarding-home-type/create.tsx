@@ -14,6 +14,7 @@ export interface HomeTypeCreateProps {
     homeTypes: HomeTypeOption[];
     currentStep: number;
     backUrl?: string;
+    selectedType?: number | null;
 }
 
 const homeTypeDescriptions: Record<string, string> = {
@@ -28,8 +29,11 @@ export default function CreateHouseholdOnboardingHomeTypePage({
     homeTypes,
     currentStep,
     backUrl,
+    selectedType: initialSelectedType,
 }: HomeTypeCreateProps) {
-    const [selectedType, setSelectedType] = useState<number | null>(null);
+    const [selectedType, setSelectedType] = useState<number | null>(
+        initialSelectedType ?? null,
+    );
 
     return (
         <>

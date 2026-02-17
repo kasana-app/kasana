@@ -30,8 +30,8 @@ test('creates household onboarding and redirects to first step',
             ->and($onboarding->current_step)->toBe(HouseholdOnboardingStep::Start)
             ->and($onboarding->completed_at)->toBeNull();
 
-        // Start -> Home (next step)
-        $response->assertRedirect(route('onboarding.home-type.create', [
+        // Start -> Name (next step)
+        $response->assertRedirect(route('onboarding.household-name.create', [
             'householdOnboarding' => $onboarding->id,
         ]));
     });

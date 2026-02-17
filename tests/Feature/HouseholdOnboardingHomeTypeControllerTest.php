@@ -31,7 +31,7 @@ test('authenticated user can view home type page',
                 ->has('householdOnboarding')
                 ->has('homeTypes')
                 ->has('homeTypes.0.icon')
-                ->where('currentStep', 1)
+                ->where('currentStep', 3)
             );
     });
 
@@ -259,7 +259,7 @@ test('home type submission redirects to dashboard when onboarding complete',
             'type' => HomeType::House->value,
         ]);
 
-        $response->assertRedirect(route('onboarding.household-name.create', [
+        $response->assertRedirect(route('onboarding.household-type.create', [
             'householdOnboarding' => $onboarding,
         ]));
     });
