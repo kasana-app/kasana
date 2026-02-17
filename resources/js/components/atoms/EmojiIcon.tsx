@@ -68,7 +68,23 @@ export type EmojiType =
     | 'man' // Male member
     | 'woman' // Female member
     | 'child' // Child member
-    | 'people'; // Generic people
+    | 'people' // Generic people
+    // Room Categories
+    | 'kitchen'
+    | 'bathroom'
+    | 'bedroom'
+    | 'living-room'
+    | 'laundry'
+    | 'general'
+    | 'outdoor'
+    | 'pet'
+    | 'balcony'
+    | 'garage'
+    | 'office'
+    | 'garden'
+    | 'pool'
+    | 'dining-room'
+    | 'storage';
 
 const EMOJI_MAP: Record<EmojiType, string> = {
     // Gamification
@@ -105,6 +121,22 @@ const EMOJI_MAP: Record<EmojiType, string> = {
     woman: '👩',
     child: '👧',
     people: '👥',
+    // Room Categories
+    kitchen: '🍳',
+    bathroom: '🚿',
+    bedroom: '🛏️',
+    'living-room': '🛋️',
+    laundry: '👕',
+    general: '🏠',
+    outdoor: '🌳',
+    pet: '🐾',
+    balcony: '🌿',
+    garage: '🚗',
+    office: '💼',
+    garden: '🌱',
+    pool: '🏊',
+    'dining-room': '🍽️',
+    storage: '📦',
 };
 
 const EMOJI_LABELS: Record<EmojiType, string> = {
@@ -142,6 +174,22 @@ const EMOJI_LABELS: Record<EmojiType, string> = {
     woman: 'Woman',
     child: 'Child',
     people: 'People',
+    // Room Categories
+    kitchen: 'Kitchen',
+    bathroom: 'Bathroom',
+    bedroom: 'Bedroom',
+    'living-room': 'Living Room',
+    laundry: 'Laundry',
+    general: 'General',
+    outdoor: 'Outdoor',
+    pet: 'Pet',
+    balcony: 'Balcony',
+    garage: 'Garage',
+    office: 'Office',
+    garden: 'Garden',
+    pool: 'Pool',
+    'dining-room': 'Dining Room',
+    storage: 'Storage',
 };
 
 export interface EmojiIconProps

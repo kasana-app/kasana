@@ -45,6 +45,12 @@ return [
         7 => 'Outdoor',
         8 => 'Pet Area',
         9 => 'Balcony',
+        10 => 'Garage',
+        11 => 'Office',
+        12 => 'Garden',
+        13 => 'Pool',
+        14 => 'Dining Room',
+        15 => 'Storage',
     ],
     'task_category' => [
         1 => 'Cleaning',

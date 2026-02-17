@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\SaveHouseholdOnboardingRooms;
 use App\Enums\HouseholdOnboardingStep;
+use App\Enums\RoomCategory;
 use App\Http\Requests\StoreRoomsRequest;
 use App\Models\HouseholdOnboarding;
 use Illuminate\Http\RedirectResponse;
@@ -27,6 +28,12 @@ final readonly class HouseholdOnboardingRoomsController
             'currentStep' => 3,
             'backUrl' => $previousStep?->url(['householdOnboarding' => $householdOnboarding]),
             'savedRooms' => $householdOnboarding->rooms?->rooms,
+            'roomCategories' => collect(RoomCategory::cases())->map(fn (RoomCategory $roomCategory): array => [
+                'value' => $roomCategory->value,
+                'name' => $roomCategory->name,
+                'label' => $roomCategory->label(),
+                'icon' => $roomCategory->icon()->value,
+            ])->values(),
         ]);
     }
 

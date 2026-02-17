@@ -2,11 +2,38 @@
 
 declare(strict_types=1);
 
+use App\Enums\EmojiIcon;
 use App\Enums\HouseholdOnboardingStep;
 use App\Enums\RoomCategory;
 use App\Models\HouseholdOnboarding;
 use App\Models\HouseholdOnboardingRooms;
 use App\Models\User;
+
+test('create page passes all room categories with icons',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var User $user */
+        $user = User::factory()->createQuietly();
+
+        /** @var HouseholdOnboarding $onboarding */
+        $onboarding = HouseholdOnboarding::factory()->createQuietly([
+            'user_id' => $user->id,
+            'current_step' => HouseholdOnboardingStep::Rooms,
+        ]);
+
+        $this->actingAs($user);
+
+        $response = $this->get(route('onboarding.rooms.create', ['householdOnboarding' => $onboarding]));
+
+        $response->assertInertia(fn ($page) => $page
+            ->has('roomCategories', count(RoomCategory::cases()))
+            ->where('roomCategories.0.value', RoomCategory::Kitchen->value)
+            ->where('roomCategories.0.name', 'Kitchen')
+            ->where('roomCategories.0.icon', EmojiIcon::Kitchen->value)
+        );
+    });
 
 test('rooms submission saves rooms and redirects to next step',
     /**
