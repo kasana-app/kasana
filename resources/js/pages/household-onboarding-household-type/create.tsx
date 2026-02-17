@@ -12,6 +12,7 @@ export interface HouseholdTypeCreateProps {
     householdOnboarding: HouseholdOnboarding;
     householdTypes: HouseholdTypeOption[];
     currentStep: number;
+    totalSteps: number;
     backUrl?: string;
     selectedType?: number | null;
 }
@@ -29,6 +30,7 @@ export default function Create({
     householdOnboarding,
     householdTypes,
     currentStep,
+    totalSteps,
     backUrl,
     selectedType: initialSelectedType,
 }: HouseholdTypeCreateProps) {
@@ -43,7 +45,7 @@ export default function Create({
                 currentStep={currentStep}
                 title="Who lives here?"
                 description="We'll tailor the cleaning load accordingly"
-                totalSteps={4}
+                totalSteps={totalSteps}
                 showBack={!!backUrl}
                 onBack={() => backUrl && router.visit(backUrl)}
                 footer={

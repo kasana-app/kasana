@@ -31,7 +31,8 @@ test('authenticated user can view household type page',
                 ->has('householdOnboarding')
                 ->has('householdTypes')
                 ->has('householdTypes.0.icon')
-                ->where('currentStep', 4)
+                ->where('currentStep', HouseholdOnboardingStep::Type->stepNumber())
+                ->where('totalSteps', HouseholdOnboardingStep::totalSteps())
             );
     });
 

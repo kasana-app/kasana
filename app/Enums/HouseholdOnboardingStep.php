@@ -14,6 +14,14 @@ enum HouseholdOnboardingStep: string
     case Rooms = 'rooms';
     case Type = 'type';
 
+    /**
+     * Total number of steps, excluding the Start step.
+     */
+    public static function totalSteps(): int
+    {
+        return count(self::cases()) - 1;
+    }
+
     public function metadata(): OnboardingStepMetadata
     {
         return match ($this) {
@@ -48,6 +56,22 @@ enum HouseholdOnboardingStep: string
                 description: 'This helps us customize your cleaning schedule',
             )
         };
+    }
+
+    /**
+     * The 1-indexed position of this step, excluding the Start step.
+     * Returns null for Start since it is not a numbered step.
+     */
+    public function stepNumber(): ?int
+    {
+        $numbered = array_values(array_filter(
+            self::cases(),
+            fn (self $step): bool => $step !== self::Start,
+        ));
+
+        $index = array_search($this, $numbered, strict: true);
+
+        return $index !== false ? $index + 1 : null;
     }
 
     /**

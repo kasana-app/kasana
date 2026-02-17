@@ -144,7 +144,8 @@ test('create page passes currentStep as 3',
         $response = $this->get(route('onboarding.rooms.create', ['householdOnboarding' => $onboarding]));
 
         $response->assertInertia(fn ($page) => $page
-            ->where('currentStep', 3)
+            ->where('currentStep', HouseholdOnboardingStep::Rooms->stepNumber())
+            ->where('totalSteps', HouseholdOnboardingStep::totalSteps())
         );
     });
 

@@ -13,6 +13,7 @@ export interface HomeTypeCreateProps {
     householdOnboarding: HouseholdOnboarding;
     homeTypes: HomeTypeOption[];
     currentStep: number;
+    totalSteps: number;
     backUrl?: string;
     selectedType?: number | null;
 }
@@ -28,6 +29,7 @@ export default function CreateHouseholdOnboardingHomeTypePage({
     householdOnboarding,
     homeTypes,
     currentStep,
+    totalSteps,
     backUrl,
     selectedType: initialSelectedType,
 }: HomeTypeCreateProps) {
@@ -42,7 +44,7 @@ export default function CreateHouseholdOnboardingHomeTypePage({
                 currentStep={currentStep}
                 title="What type of household is it?"
                 description="This helps AI understand your space better"
-                totalSteps={3}
+                totalSteps={totalSteps}
                 showBack={!!backUrl}
                 onBack={() => {
                     if (backUrl) {

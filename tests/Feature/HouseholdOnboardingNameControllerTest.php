@@ -29,7 +29,8 @@ test('authenticated user can view household name page',
             ->assertInertia(fn ($page) => $page
                 ->component('household-onboarding-name/create')
                 ->has('householdOnboarding')
-                ->where('currentStep', 1)
+                ->where('currentStep', HouseholdOnboardingStep::Name->stepNumber())
+                ->where('totalSteps', HouseholdOnboardingStep::totalSteps())
             );
     });
 

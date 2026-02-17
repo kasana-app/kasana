@@ -28,6 +28,7 @@ interface SavedRoom {
 export interface RoomsCreateProps {
     householdOnboarding: HouseholdOnboarding;
     currentStep: number;
+    totalSteps: number;
     backUrl?: string;
     savedRooms?: SavedRoom[] | null;
     roomCategories: RoomCategory[];
@@ -78,6 +79,7 @@ function initialRooms(
 export default function CreateHouseholdOnboardingRoomsPage({
     householdOnboarding,
     currentStep,
+    totalSteps,
     backUrl,
     savedRooms,
     roomCategories,
@@ -136,7 +138,7 @@ export default function CreateHouseholdOnboardingRoomsPage({
                 currentStep={currentStep}
                 title="How many rooms does your home have?"
                 description="We'll use this to build your cleaning schedule"
-                totalSteps={4}
+                totalSteps={totalSteps}
                 showBack={!!backUrl}
                 onBack={() => backUrl && router.visit(backUrl)}
                 footer={
