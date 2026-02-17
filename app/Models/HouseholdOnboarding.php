@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property-read HouseholdOnboardingHouseType|null $houseType
  * @property-read HouseholdOnboardingHomeType|null $homeType
  * @property-read HouseholdOnboardingName|null $name
+ * @property-read HouseholdOnboardingRooms|null $rooms
  */
 final class HouseholdOnboarding extends Model
 {
@@ -75,6 +76,14 @@ final class HouseholdOnboarding extends Model
     public function name(): HasOne
     {
         return $this->hasOne(HouseholdOnboardingName::class);
+    }
+
+    /**
+     * @return HasOne<HouseholdOnboardingRooms, $this>
+     */
+    public function rooms(): HasOne
+    {
+        return $this->hasOne(HouseholdOnboardingRooms::class);
     }
 
     public function isComplete(): bool
