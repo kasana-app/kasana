@@ -27,13 +27,13 @@ test('authenticated user can view household name page',
 
         $response->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->component('onboarding/household-name/create')
+                ->component('household-onboarding-name/create')
                 ->has('householdOnboarding')
-                ->where('currentStep', 2)
+                ->where('currentStep', 1)
             );
     });
 
-test('backUrl points to previous step',
+test('back navigation is not available on name step',
     /**
      * @throws Throwable
      */
@@ -51,10 +51,8 @@ test('backUrl points to previous step',
 
         $response = $this->get(route('onboarding.household-name.create', ['householdOnboarding' => $onboarding]));
 
-        $expectedBackUrl = HouseholdOnboardingStep::Name->previous()?->url(['householdOnboarding' => $onboarding]);
-
         $response->assertInertia(fn ($page) => $page
-            ->where('backUrl', $expectedBackUrl)
+            ->missing('backUrl')
         );
     });
 
@@ -162,7 +160,7 @@ test('household name submission redirects to home type page',
             'name' => 'Our Home',
         ]);
 
-        $response->assertRedirect(route('onboarding.household-type.create', [
+        $response->assertRedirect(route('onboarding.home-type.create', [
             'householdOnboarding' => $onboarding,
         ]));
     });

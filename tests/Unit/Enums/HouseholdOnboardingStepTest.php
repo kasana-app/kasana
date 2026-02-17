@@ -46,18 +46,18 @@ test('returns metadata for Type step', function (): void {
         ->and($metadata->description)->toBeString();
 });
 
-test('Start step next is Home', function (): void {
+test('Start step next is Name', function (): void {
     expect(HouseholdOnboardingStep::Start->next())
-        ->toBe(HouseholdOnboardingStep::Home);
-});
-
-test('Home step next is Name', function (): void {
-    expect(HouseholdOnboardingStep::Home->next())
         ->toBe(HouseholdOnboardingStep::Name);
 });
 
-test('Name step next is Type', function (): void {
+test('Name step next is Home', function (): void {
     expect(HouseholdOnboardingStep::Name->next())
+        ->toBe(HouseholdOnboardingStep::Home);
+});
+
+test('Home step next is Type', function (): void {
+    expect(HouseholdOnboardingStep::Home->next())
         ->toBe(HouseholdOnboardingStep::Type);
 });
 
@@ -70,19 +70,19 @@ test('Start step previous is null', function (): void {
     expect(HouseholdOnboardingStep::Start->previous())->toBeNull();
 });
 
-test('Home step previous is Start', function (): void {
-    expect(HouseholdOnboardingStep::Home->previous())
+test('Name step previous is Start', function (): void {
+    expect(HouseholdOnboardingStep::Name->previous())
         ->toBe(HouseholdOnboardingStep::Start);
 });
 
-test('Name step previous is Home', function (): void {
-    expect(HouseholdOnboardingStep::Name->previous())
-        ->toBe(HouseholdOnboardingStep::Home);
+test('Home step previous is Name', function (): void {
+    expect(HouseholdOnboardingStep::Home->previous())
+        ->toBe(HouseholdOnboardingStep::Name);
 });
 
-test('Type step previous is Name', function (): void {
+test('Type step previous is Home', function (): void {
     expect(HouseholdOnboardingStep::Type->previous())
-        ->toBe(HouseholdOnboardingStep::Name);
+        ->toBe(HouseholdOnboardingStep::Home);
 });
 
 test('Start step is first', function (): void {
