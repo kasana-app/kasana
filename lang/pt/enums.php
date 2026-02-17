@@ -39,6 +39,12 @@ return [
         7 => 'Exterior',
         8 => 'Área dos Animais',
         9 => 'Varanda',
+        10 => 'Garagem',
+        11 => 'Escritório',
+        12 => 'Jardim',
+        13 => 'Piscina',
+        14 => 'Sala de Jantar',
+        15 => 'Arrumos',
     ],
     'task_category' => [
         1 => 'Limpeza',

@@ -40,6 +40,22 @@ enum EmojiIcon: string
     case Woman = 'woman';
     case Child = 'child';
     case People = 'people';
+    // Room Categories
+    case Kitchen = 'kitchen';
+    case Bathroom = 'bathroom';
+    case Bedroom = 'bedroom';
+    case LivingRoom = 'living-room';
+    case Laundry = 'laundry';
+    case General = 'general';
+    case Outdoor = 'outdoor';
+    case Pet = 'pet';
+    case Balcony = 'balcony';
+    case Garage = 'garage';
+    case Office = 'office';
+    case Garden = 'garden';
+    case Pool = 'pool';
+    case DiningRoom = 'dining-room';
+    case Storage = 'storage';
 
     public function emoji(): string
     {
@@ -74,6 +90,21 @@ enum EmojiIcon: string
             self::Woman => '👩',
             self::Child => '👧',
             self::People => '👥',
+            self::Kitchen => '🍳',
+            self::Bathroom => '🚿',
+            self::Bedroom => '🛏️',
+            self::LivingRoom => '🛋️',
+            self::Laundry => '👕',
+            self::General => '🏠',
+            self::Outdoor => '🌳',
+            self::Pet => '🐾',
+            self::Balcony => '🌿',
+            self::Garage => '🚗',
+            self::Office => '💼',
+            self::Garden => '🌱',
+            self::Pool => '🏊',
+            self::DiningRoom => '🍽️',
+            self::Storage => '📦',
         };
     }
 }

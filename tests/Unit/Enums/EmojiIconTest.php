@@ -7,7 +7,7 @@ use App\Enums\EmojiIcon;
 test('has all expected emoji icon cases', function (): void {
     $cases = EmojiIcon::cases();
 
-    expect($cases)->toHaveCount(30)
+    expect($cases)->toHaveCount(45)
         ->and($cases)->toContain(EmojiIcon::Fire)
         ->and($cases)->toContain(EmojiIcon::Star)
         ->and($cases)->toContain(EmojiIcon::Trophy)
