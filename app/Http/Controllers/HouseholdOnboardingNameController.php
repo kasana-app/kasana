@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Actions\SaveHouseholdOnboardingName;
-use App\Enums\HouseholdOnboardingStep;
 use App\Http\Requests\StoreHouseholdNameRequest;
 use App\Models\HouseholdOnboarding;
 use Illuminate\Http\RedirectResponse;
@@ -21,12 +20,9 @@ final readonly class HouseholdOnboardingNameController
     public function create(
         HouseholdOnboarding $householdOnboarding,
     ): Response {
-        $previousStep = HouseholdOnboardingStep::Name->previous();
-
-        return Inertia::render('onboarding/household-name/create', [
+        return Inertia::render('household-onboarding-name/create', [
             'householdOnboarding' => $householdOnboarding,
-            'currentStep' => 2,
-            'backUrl' => $previousStep?->url(['householdOnboarding' => $householdOnboarding]),
+            'currentStep' => 1,
             'name' => $householdOnboarding->name?->name,
         ]);
     }

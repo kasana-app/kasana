@@ -10,14 +10,12 @@ import { useState } from 'react';
 export interface HouseholdNameCreateProps {
     householdOnboarding: HouseholdOnboarding;
     currentStep: number;
-    backUrl?: string;
     name?: string;
 }
 
 export default function CreateHouseholdNamePage({
     householdOnboarding,
     currentStep,
-    backUrl,
     name: initialName,
 }: HouseholdNameCreateProps) {
     const [name, setName] = useState<string>(initialName ?? '');
@@ -30,12 +28,7 @@ export default function CreateHouseholdNamePage({
                 title="What should we call your household?"
                 description="Give your household a memorable name"
                 totalSteps={3}
-                showBack={!!backUrl}
-                onBack={() => {
-                    if (backUrl) {
-                        window.location.href = backUrl;
-                    }
-                }}
+                showBack={false}
             >
                 <Form
                     {...onboardingHouseholdName.store.form(
