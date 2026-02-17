@@ -57,9 +57,9 @@ export default function HouseholdCreationLayout({
     };
 
     return (
-        <div className="bg-weaker flex min-h-svh flex-col p-6">
+        <div className="bg-weaker flex h-svh flex-col p-6">
             {/* Container for progress bar, title, and content - shares the same max-width */}
-            <div className="mx-auto flex h-full w-full max-w-4xl flex-1 flex-col">
+            <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col overflow-hidden">
                 {/* Header: Back + Step Text + Spacer */}
                 <div className="mb-2 flex items-center justify-between">
                     {showBack && (
@@ -99,8 +99,8 @@ export default function HouseholdCreationLayout({
                     </div>
                 )}
 
-                {/* Scrollable Content Area - grows to fill space, scrolls if overflow */}
-                <div className="flex flex-1 flex-col overflow-y-auto">
+                {/* Scrollable Content Area - min-h-0 is required for Chrome flex+overflow to work */}
+                <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
                     {children}
                 </div>
 

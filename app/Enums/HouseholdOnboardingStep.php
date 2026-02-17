@@ -142,7 +142,7 @@ enum HouseholdOnboardingStep: string
         $steps = [];
         $current = self::Start->next();
 
-        while ($current !== null) {
+        while ($current instanceof HouseholdOnboardingStep) {
             $steps[] = $current;
             $current = $current->next();
         }

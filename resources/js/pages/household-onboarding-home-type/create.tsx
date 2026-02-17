@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import HouseholdCreationLayout from '@/layouts/household-creation-layout';
 import onboardingHomeType from '@/routes/onboarding/home-type';
 import type { HomeTypeOption, HouseholdOnboarding } from '@/types';
-import { Form, Head } from '@inertiajs/react';
+import { Form, Head, router } from '@inertiajs/react';
 import { ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 
@@ -46,11 +46,7 @@ export default function CreateHouseholdOnboardingHomeTypePage({
                 description="This helps AI understand your space better"
                 totalSteps={totalSteps}
                 showBack={!!backUrl}
-                onBack={() => {
-                    if (backUrl) {
-                        window.location.href = backUrl;
-                    }
-                }}
+                onBack={() => backUrl && router.visit(backUrl)}
                 footer={
                     <Button
                         type="submit"
