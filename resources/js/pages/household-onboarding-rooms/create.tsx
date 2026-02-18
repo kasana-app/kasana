@@ -5,6 +5,7 @@ import onboardingRooms from '@/routes/onboarding/rooms';
 import type { HouseholdOnboarding } from '@/types';
 import { Head, router, useForm } from '@inertiajs/react';
 import { ChevronRight, LoaderCircle, Minus, Plus } from 'lucide-react';
+import { useRef } from 'react';
 
 interface RoomCategory {
     value: number;
@@ -84,10 +85,14 @@ export default function CreateHouseholdOnboardingRoomsPage({
     savedRooms,
     roomCategories,
 }: RoomsCreateProps) {
+    const initialRoomsRef = useRef<Room[]>(
+        initialRooms(roomCategories, savedRooms),
+    );
+
     const { data, setData, post, processing, errors } = useForm<{
         rooms: Room[];
     }>({
-        rooms: initialRooms(roomCategories, savedRooms),
+        rooms: initialRoomsRef.current,
     });
 
     const activeRoomNames = new Set(data.rooms.map((r) => r.name));
@@ -120,9 +125,30 @@ export default function CreateHouseholdOnboardingRoomsPage({
         ]);
     }
 
-    function submit(e: React.FormEvent) {
+    function submit(e: React.SyntheticEvent<HTMLFormElement>) {
         e.preventDefault();
         post(onboardingRooms.store.url(householdOnboarding.id));
+    }
+
+    function handleBack() {
+        if (!backUrl) {
+            return;
+        }
+
+        const unchanged =
+            JSON.stringify(data.rooms) ===
+            JSON.stringify(initialRoomsRef.current);
+
+        if (unchanged) {
+            router.visit(backUrl);
+            return;
+        }
+
+        router.post(
+            onboardingRooms.store.url(householdOnboarding.id),
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            { rooms: data.rooms, navigate_back: true } as any,
+        );
     }
 
     function categoryIcon(categoryValue: number): EmojiType {
@@ -140,7 +166,7 @@ export default function CreateHouseholdOnboardingRoomsPage({
                 description="We'll use this to build your cleaning schedule"
                 totalSteps={totalSteps}
                 showBack={!!backUrl}
-                onBack={() => backUrl && router.visit(backUrl)}
+                onBack={handleBack}
                 footer={
                     <Button
                         type="submit"

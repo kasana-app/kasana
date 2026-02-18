@@ -4,9 +4,8 @@ import { Button } from '@/components/ui/button';
 import HouseholdCreationLayout from '@/layouts/household-creation-layout';
 import onboardingHouseholdType from '@/routes/onboarding/household-type';
 import type { HouseholdOnboarding, HouseholdTypeOption } from '@/types';
-import { Form, Head, router } from '@inertiajs/react';
-import { ChevronRight } from 'lucide-react';
-import { useState } from 'react';
+import { Head, router, useForm } from '@inertiajs/react';
+import { ChevronRight, LoaderCircle } from 'lucide-react';
 
 export interface HouseholdTypeCreateProps {
     householdOnboarding: HouseholdOnboarding;
@@ -34,9 +33,33 @@ export default function Create({
     backUrl,
     selectedType: initialSelectedType,
 }: HouseholdTypeCreateProps) {
-    const [selectedType, setSelectedType] = useState<number | null>(
-        initialSelectedType ?? null,
-    );
+    const { data, setData, post, processing, errors } = useForm<{
+        type: number | string;
+    }>({
+        type: initialSelectedType ?? '',
+    });
+
+    const storeUrl = onboardingHouseholdType.store.url(householdOnboarding);
+
+    function submit(e: React.SyntheticEvent<HTMLFormElement>) {
+        e.preventDefault();
+        post(storeUrl);
+    }
+
+    function handleBack() {
+        if (!backUrl) {
+            return;
+        }
+
+        const unchanged = data.type === (initialSelectedType ?? '');
+
+        if (unchanged) {
+            router.visit(backUrl);
+            return;
+        }
+
+        router.post(storeUrl, { type: data.type, navigate_back: true });
+    }
 
     return (
         <>
@@ -47,60 +70,51 @@ export default function Create({
                 description="We'll tailor the cleaning load accordingly"
                 totalSteps={totalSteps}
                 showBack={!!backUrl}
-                onBack={() => backUrl && router.visit(backUrl)}
+                onBack={handleBack}
                 footer={
                     <Button
                         type="submit"
                         form="household-type-form"
                         className="w-full"
                         size="lg"
-                        disabled={selectedType === null}
+                        disabled={processing || data.type === ''}
                     >
+                        {processing && (
+                            <LoaderCircle className="h-4 w-4 animate-spin" />
+                        )}
                         Continue <ChevronRight />
                     </Button>
                 }
             >
-                <Form
-                    {...onboardingHouseholdType.store.form(householdOnboarding)}
+                <form
                     id="household-type-form"
-                    disableWhileProcessing
+                    onSubmit={submit}
                     className="flex min-h-full flex-1 flex-col"
                 >
-                    {({ errors }) => (
-                        <>
-                            <div className="grid grid-cols-2 gap-3">
-                                {householdTypes.map((type) => (
-                                    <SelectionCard
-                                        key={type.value}
-                                        emoji={type.icon as EmojiType}
-                                        label={type.label}
-                                        description={
-                                            householdTypeDescriptions[
-                                                type.name
-                                            ] || type.name
-                                        }
-                                        selected={selectedType === type.value}
-                                        onSelect={() =>
-                                            setSelectedType(type.value)
-                                        }
-                                    />
-                                ))}
-                            </div>
-
-                            <input
-                                type="hidden"
-                                name="type"
-                                value={selectedType ?? ''}
+                    <div className="grid grid-cols-2 gap-3">
+                        {householdTypes.map((type) => (
+                            <SelectionCard
+                                key={type.value}
+                                emoji={type.icon as EmojiType}
+                                label={type.label}
+                                description={
+                                    householdTypeDescriptions[type.name] ||
+                                    type.name
+                                }
+                                selected={data.type === type.value}
+                                onSelect={() => setData('type', type.value)}
                             />
+                        ))}
+                    </div>
 
-                            {errors.type && (
-                                <p className="mt-4 text-center text-sm text-destructive">
-                                    {errors.type}
-                                </p>
-                            )}
-                        </>
+                    <input type="hidden" name="type" value={data.type} />
+
+                    {errors.type && (
+                        <p className="mt-4 text-center text-sm text-destructive">
+                            {errors.type}
+                        </p>
                     )}
-                </Form>
+                </form>
             </HouseholdCreationLayout>
         </>
     );
