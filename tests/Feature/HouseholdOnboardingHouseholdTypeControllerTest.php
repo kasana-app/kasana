@@ -7,6 +7,32 @@ use App\Enums\HouseholdType;
 use App\Models\HouseholdOnboarding;
 use App\Models\User;
 
+test('household type submission with navigate_back redirects to previous step',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var User $user */
+        $user = User::factory()->createQuietly();
+
+        /** @var HouseholdOnboarding $onboarding */
+        $onboarding = HouseholdOnboarding::factory()->createQuietly([
+            'user_id' => $user->id,
+            'current_step' => HouseholdOnboardingStep::Type,
+        ]);
+
+        $this->actingAs($user);
+
+        $response = $this->post(route('onboarding.household-type.store', ['householdOnboarding' => $onboarding]), [
+            'type' => HouseholdType::Family->value,
+            'navigate_back' => true,
+        ]);
+
+        $expectedUrl = HouseholdOnboardingStep::Type->previous()->url(['householdOnboarding' => $onboarding->id]);
+
+        $response->assertRedirect($expectedUrl);
+    });
+
 test('authenticated user can view household type page',
     /**
      * @throws Throwable

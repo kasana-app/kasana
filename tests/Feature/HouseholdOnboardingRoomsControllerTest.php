@@ -9,6 +9,34 @@ use App\Models\HouseholdOnboarding;
 use App\Models\HouseholdOnboardingRooms;
 use App\Models\User;
 
+test('rooms submission with navigate_back redirects to previous step',
+    /**
+     * @throws Throwable
+     */
+    function (): void {
+        /** @var User $user */
+        $user = User::factory()->createQuietly();
+
+        /** @var HouseholdOnboarding $onboarding */
+        $onboarding = HouseholdOnboarding::factory()->createQuietly([
+            'user_id' => $user->id,
+            'current_step' => HouseholdOnboardingStep::Rooms,
+        ]);
+
+        $this->actingAs($user);
+
+        $response = $this->post(route('onboarding.rooms.store', ['householdOnboarding' => $onboarding]), [
+            'rooms' => [
+                ['category' => RoomCategory::Kitchen->value, 'name' => 'Kitchen', 'quantity' => 1],
+            ],
+            'navigate_back' => true,
+        ]);
+
+        $expectedUrl = HouseholdOnboardingStep::Rooms->previous()->url(['householdOnboarding' => $onboarding->id]);
+
+        $response->assertRedirect($expectedUrl);
+    });
+
 test('create page passes all room categories with icons',
     /**
      * @throws Throwable

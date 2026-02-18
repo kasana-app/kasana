@@ -57,6 +57,14 @@ final readonly class HouseholdOnboardingHomeTypeController
             metadata: $metadata
         );
 
+        if ($storeHomeTypeRequest->boolean('navigate_back')) {
+            $previousStep = HouseholdOnboardingStep::Home->previous();
+
+            assert($previousStep instanceof HouseholdOnboardingStep, 'Home step must have a previous step');
+
+            return redirect($previousStep->url(['householdOnboarding' => $householdOnboarding->id]));
+        }
+
         $nextStep = $saveHouseholdOnboardingHomeType->householdOnboarding->current_step->next();
 
         assert($nextStep !== null, 'Start step must have a next step');

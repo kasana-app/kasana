@@ -49,14 +49,22 @@ final readonly class HouseholdOnboardingRoomsController
         /** @var array<int, array{category: int, name: string, quantity: int}> $rooms */
         $rooms = $storeRoomsRequest->input('rooms');
 
-        $householdOnboardingRooms = $saveHouseholdOnboardingRooms->handle(
+        $saveHouseholdOnboardingRooms->handle(
             householdOnboarding: $householdOnboarding,
             rooms: $rooms,
         );
 
-        $nextStep = $householdOnboardingRooms->householdOnboarding->current_step->next();
+        if ($storeRoomsRequest->boolean('navigate_back')) {
+            $previousStep = HouseholdOnboardingStep::Rooms->previous();
 
-        assert($nextStep !== null, 'Rooms step must have a next step');
+            assert($previousStep instanceof HouseholdOnboardingStep, 'Rooms step must have a previous step');
+
+            return redirect($previousStep->url(['householdOnboarding' => $householdOnboarding->id]));
+        }
+
+        $nextStep = HouseholdOnboardingStep::Rooms->next();
+
+        assert($nextStep instanceof HouseholdOnboardingStep, 'Rooms step must have a next step');
 
         return to_route($nextStep->routeName(), [
             'householdOnboarding' => $householdOnboarding->id,

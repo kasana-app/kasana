@@ -14,6 +14,8 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Throwable;
 
+use function to_route;
+
 final readonly class HouseholdOnboardingHouseholdTypeController
 {
     public function create(
@@ -53,7 +55,14 @@ final readonly class HouseholdOnboardingHouseholdTypeController
             metadata: $metadata
         );
 
-        // Type is the last step, so redirect to dashboard
+        if ($storeHouseholdTypeRequest->boolean('navigate_back')) {
+            $previousStep = HouseholdOnboardingStep::Type->previous();
+
+            assert($previousStep instanceof HouseholdOnboardingStep, 'Type step must have a previous step');
+
+            return redirect($previousStep->url(['householdOnboarding' => $householdOnboarding->id]));
+        }
+
         return to_route('dashboard');
     }
 }
