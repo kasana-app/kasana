@@ -6,6 +6,32 @@ use App\Data\OnboardingStepMetadata;
 use App\Enums\HouseholdOnboardingStep;
 use App\Models\HouseholdOnboarding;
 
+test('step is reachable from itself', function (): void {
+    expect(HouseholdOnboardingStep::Name->isReachableFrom(HouseholdOnboardingStep::Name))->toBeTrue()
+        ->and(HouseholdOnboardingStep::Home->isReachableFrom(HouseholdOnboardingStep::Home))->toBeTrue()
+        ->and(HouseholdOnboardingStep::Type->isReachableFrom(HouseholdOnboardingStep::Type))->toBeTrue();
+});
+
+test('step is reachable from any earlier step', function (): void {
+    expect(HouseholdOnboardingStep::Name->isReachableFrom(HouseholdOnboardingStep::Start))->toBeTrue()
+        ->and(HouseholdOnboardingStep::Home->isReachableFrom(HouseholdOnboardingStep::Name))->toBeTrue()
+        ->and(HouseholdOnboardingStep::Rooms->isReachableFrom(HouseholdOnboardingStep::Home))->toBeTrue()
+        ->and(HouseholdOnboardingStep::Type->isReachableFrom(HouseholdOnboardingStep::Rooms))->toBeTrue();
+});
+
+test('earlier step is reachable from later step', function (): void {
+    expect(HouseholdOnboardingStep::Name->isReachableFrom(HouseholdOnboardingStep::Type))->toBeTrue()
+        ->and(HouseholdOnboardingStep::Home->isReachableFrom(HouseholdOnboardingStep::Rooms))->toBeTrue()
+        ->and(HouseholdOnboardingStep::Start->isReachableFrom(HouseholdOnboardingStep::Type))->toBeTrue();
+});
+
+test('step two or more ahead is not reachable', function (): void {
+    expect(HouseholdOnboardingStep::Home->isReachableFrom(HouseholdOnboardingStep::Start))->toBeFalse()
+        ->and(HouseholdOnboardingStep::Rooms->isReachableFrom(HouseholdOnboardingStep::Name))->toBeFalse()
+        ->and(HouseholdOnboardingStep::Type->isReachableFrom(HouseholdOnboardingStep::Home))->toBeFalse()
+        ->and(HouseholdOnboardingStep::Type->isReachableFrom(HouseholdOnboardingStep::Start))->toBeFalse();
+});
+
 test('returns metadata for Start step', function (): void {
     $metadata = HouseholdOnboardingStep::Start->metadata();
 
