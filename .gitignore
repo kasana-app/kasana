@@ -27,6 +27,7 @@ yarn-error.log
 /.vscode
 /.zed
 /tmp/
+/agents/counselors
 
 *storybook.log
 storybook-static
