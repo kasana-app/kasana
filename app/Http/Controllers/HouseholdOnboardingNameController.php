@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\SaveHouseholdOnboardingName;
 use App\Enums\HouseholdOnboardingStep;
+use App\Http\Concerns\ScopesHouseholdOnboardingAccess;
 use App\Http\Requests\StoreHouseholdNameRequest;
 use App\Models\HouseholdOnboarding;
 use Illuminate\Http\RedirectResponse;
@@ -18,9 +19,17 @@ use function to_route;
 
 final readonly class HouseholdOnboardingNameController
 {
+    use ScopesHouseholdOnboardingAccess;
+
     public function create(
         HouseholdOnboarding $householdOnboarding,
-    ): Response {
+    ): Response|RedirectResponse {
+        $this->authorizeOnboarding($householdOnboarding);
+
+        if (($redirect = $this->ensureAtStep($householdOnboarding, HouseholdOnboardingStep::Name)) instanceof RedirectResponse) {
+            return $redirect;
+        }
+
         return Inertia::render('household-onboarding-name/create', [
             'householdOnboarding' => $householdOnboarding,
             'currentStep' => HouseholdOnboardingStep::Name->stepNumber(),
@@ -37,6 +46,11 @@ final readonly class HouseholdOnboardingNameController
         HouseholdOnboarding $householdOnboarding,
         SaveHouseholdOnboardingName $saveHouseholdOnboardingName
     ): RedirectResponse {
+        $this->authorizeOnboarding($householdOnboarding);
+
+        if (($redirect = $this->ensureAtStep($householdOnboarding, HouseholdOnboardingStep::Name)) instanceof RedirectResponse) {
+            return $redirect;
+        }
 
         $saveHouseholdOnboardingName->handle(
             householdOnboarding: $householdOnboarding,

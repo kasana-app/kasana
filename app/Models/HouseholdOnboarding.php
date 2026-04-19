@@ -95,9 +95,4 @@ final class HouseholdOnboarding extends Model
     {
         return $this->completed_at === null;
     }
-
-    public function markComplete(): void
-    {
-        $this->update(['completed_at' => now()]);
-    }
 }

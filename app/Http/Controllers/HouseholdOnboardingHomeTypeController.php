@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Actions\SaveHouseholdOnboardingHomeType;
 use App\Enums\HomeType;
 use App\Enums\HouseholdOnboardingStep;
+use App\Http\Concerns\ScopesHouseholdOnboardingAccess;
 use App\Http\Requests\StoreHomeTypeRequest;
 use App\Models\HouseholdOnboarding;
 use Illuminate\Http\RedirectResponse;
@@ -19,9 +20,17 @@ use function to_route;
 
 final readonly class HouseholdOnboardingHomeTypeController
 {
+    use ScopesHouseholdOnboardingAccess;
+
     public function create(
         HouseholdOnboarding $householdOnboarding,
-    ): Response {
+    ): Response|RedirectResponse {
+        $this->authorizeOnboarding($householdOnboarding);
+
+        if (($redirect = $this->ensureAtStep($householdOnboarding, HouseholdOnboardingStep::Home)) instanceof RedirectResponse) {
+            return $redirect;
+        }
+
         $previousStep = HouseholdOnboardingStep::Home->previous();
 
         return Inertia::render('household-onboarding-home-type/create', [
@@ -47,6 +56,11 @@ final readonly class HouseholdOnboardingHomeTypeController
         HouseholdOnboarding $householdOnboarding,
         SaveHouseholdOnboardingHomeType $saveHouseholdOnboardingHomeType
     ): RedirectResponse {
+        $this->authorizeOnboarding($householdOnboarding);
+
+        if (($redirect = $this->ensureAtStep($householdOnboarding, HouseholdOnboardingStep::Home)) instanceof RedirectResponse) {
+            return $redirect;
+        }
 
         /** @var array<string, mixed> $metadata */
         $metadata = $storeHomeTypeRequest->input('metadata', []);

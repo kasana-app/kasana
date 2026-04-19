@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Actions\CompleteHouseholdOnboarding;
 use App\Actions\SaveHouseholdOnboardingHouseType;
 use App\Enums\HouseholdOnboardingStep;
 use App\Enums\HouseholdType;
+use App\Http\Concerns\ScopesHouseholdOnboardingAccess;
 use App\Http\Requests\StoreHouseholdTypeRequest;
 use App\Models\HouseholdOnboarding;
 use Illuminate\Http\RedirectResponse;
@@ -18,9 +20,17 @@ use function to_route;
 
 final readonly class HouseholdOnboardingHouseholdTypeController
 {
+    use ScopesHouseholdOnboardingAccess;
+
     public function create(
         HouseholdOnboarding $householdOnboarding
-    ): Response {
+    ): Response|RedirectResponse {
+        $this->authorizeOnboarding($householdOnboarding);
+
+        if (($redirect = $this->ensureAtStep($householdOnboarding, HouseholdOnboardingStep::Type)) instanceof RedirectResponse) {
+            return $redirect;
+        }
+
         $previousStep = HouseholdOnboardingStep::Type->previous();
 
         return Inertia::render('household-onboarding-household-type/create', [
@@ -44,8 +54,15 @@ final readonly class HouseholdOnboardingHouseholdTypeController
     public function store(
         StoreHouseholdTypeRequest $storeHouseholdTypeRequest,
         HouseholdOnboarding $householdOnboarding,
-        SaveHouseholdOnboardingHouseType $saveHouseholdOnboardingHouseType
+        SaveHouseholdOnboardingHouseType $saveHouseholdOnboardingHouseType,
+        CompleteHouseholdOnboarding $completeHouseholdOnboarding,
     ): RedirectResponse {
+        $this->authorizeOnboarding($householdOnboarding);
+
+        if (($redirect = $this->ensureAtStep($householdOnboarding, HouseholdOnboardingStep::Type)) instanceof RedirectResponse) {
+            return $redirect;
+        }
+
         /** @var array<string, mixed> $metadata */
         $metadata = $storeHouseholdTypeRequest->input('metadata', []);
 
@@ -62,6 +79,8 @@ final readonly class HouseholdOnboardingHouseholdTypeController
 
             return redirect($previousStep->url(['householdOnboarding' => $householdOnboarding->id]));
         }
+
+        $completeHouseholdOnboarding->handle($householdOnboarding);
 
         return to_route('dashboard');
     }

@@ -266,6 +266,7 @@ test('rooms submission requires rooms array',
         /** @var HouseholdOnboarding $onboarding */
         $onboarding = HouseholdOnboarding::factory()->createQuietly([
             'user_id' => $user->id,
+            'current_step' => HouseholdOnboardingStep::Rooms,
         ]);
 
         $this->actingAs($user);

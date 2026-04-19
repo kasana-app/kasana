@@ -73,6 +73,7 @@ test('household type page passes all household types with icons',
         /** @var HouseholdOnboarding $onboarding */
         $onboarding = HouseholdOnboarding::factory()->createQuietly([
             'user_id' => $user->id,
+            'current_step' => HouseholdOnboardingStep::Type,
         ]);
 
         $this->actingAs($user);
@@ -182,6 +183,7 @@ test('household type submission requires type field',
         /** @var HouseholdOnboarding $onboarding */
         $onboarding = HouseholdOnboarding::factory()->createQuietly([
             'user_id' => $user->id,
+            'current_step' => HouseholdOnboardingStep::Type,
         ]);
 
         $this->actingAs($user);
@@ -202,6 +204,7 @@ test('household type submission validates enum value',
         /** @var HouseholdOnboarding $onboarding */
         $onboarding = HouseholdOnboarding::factory()->createQuietly([
             'user_id' => $user->id,
+            'current_step' => HouseholdOnboardingStep::Type,
         ]);
 
         $this->actingAs($user);

@@ -124,6 +124,19 @@ enum HouseholdOnboardingStep: string
     }
 
     /**
+     * Determine whether this step is reachable when the onboarding's current_step
+     * is $currentStep. A step is reachable if it is already at or before the
+     * current step (revisits) or is exactly one step forward (the next step).
+     */
+    public function isReachableFrom(self $currentStep): bool
+    {
+        $order = [self::Start, ...self::orderedSteps()];
+
+        return (int) array_search($this, $order, true)
+            <= (int) array_search($currentStep, $order, true) + 1;
+    }
+
+    /**
      * Check if this is the last step.
      */
     public function isLast(): bool

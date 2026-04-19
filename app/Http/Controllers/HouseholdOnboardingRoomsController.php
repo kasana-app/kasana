@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Actions\SaveHouseholdOnboardingRooms;
 use App\Enums\HouseholdOnboardingStep;
 use App\Enums\RoomCategory;
+use App\Http\Concerns\ScopesHouseholdOnboardingAccess;
 use App\Http\Requests\StoreRoomsRequest;
 use App\Models\HouseholdOnboarding;
 use Illuminate\Http\RedirectResponse;
@@ -19,8 +20,16 @@ use function to_route;
 
 final readonly class HouseholdOnboardingRoomsController
 {
-    public function create(HouseholdOnboarding $householdOnboarding): Response
+    use ScopesHouseholdOnboardingAccess;
+
+    public function create(HouseholdOnboarding $householdOnboarding): Response|RedirectResponse
     {
+        $this->authorizeOnboarding($householdOnboarding);
+
+        if (($redirect = $this->ensureAtStep($householdOnboarding, HouseholdOnboardingStep::Rooms)) instanceof RedirectResponse) {
+            return $redirect;
+        }
+
         $previousStep = HouseholdOnboardingStep::Rooms->previous();
 
         return Inertia::render('household-onboarding-rooms/create', [
@@ -46,6 +55,12 @@ final readonly class HouseholdOnboardingRoomsController
         HouseholdOnboarding $householdOnboarding,
         SaveHouseholdOnboardingRooms $saveHouseholdOnboardingRooms,
     ): RedirectResponse {
+        $this->authorizeOnboarding($householdOnboarding);
+
+        if (($redirect = $this->ensureAtStep($householdOnboarding, HouseholdOnboardingStep::Rooms)) instanceof RedirectResponse) {
+            return $redirect;
+        }
+
         /** @var array<int, array{category: int, name: string, quantity: int}> $rooms */
         $rooms = $storeRoomsRequest->input('rooms');
 

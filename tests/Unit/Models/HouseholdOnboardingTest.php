@@ -49,22 +49,6 @@ test('is complete when completed_at is set', function (): void {
         ->and($onboarding->isActive())->toBeFalse();
 });
 
-test('marks as complete', function (): void {
-    /** @var HouseholdOnboarding $onboarding */
-    $onboarding = HouseholdOnboarding::factory()
-        ->active()
-        ->createQuietly();
-
-    expect($onboarding->completed_at)->toBeNull();
-
-    $onboarding->markComplete();
-    $onboarding->refresh();
-
-    expect($onboarding->completed_at)
-        ->toBeInstanceOf(CarbonImmutable::class)
-        ->and($onboarding->isComplete())->toBeTrue();
-});
-
 test('has user relationship', function (): void {
     /** @var User $user */
     $user = User::factory()->createQuietly();
